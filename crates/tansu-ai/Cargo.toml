@@ -1,0 +1,21 @@
+[package]
+name = "tansu-ai"
+version.workspace = true
+edition.workspace = true
+publish = false
+license = "GPL-3.0-or-later"
+description = "Prototype: local summaries and image descriptions with llama.cpp (benchmark CLI)"
+
+[[bin]]
+name = "tansu-ai"
+path = "src/main.rs"
+
+[features]
+default = ["openmp"]
+# OpenMP thread pool (MSVC: vcomp140.dll, part of the VC++ runtime). Off = ggml's own threadpool.
+openmp = ["llama-cpp-2/openmp"]
+# Optional GPU backend (Vulkan: Windows/Linux, AMD/Intel/NVIDIA). Needs the Vulkan SDK at build time.
+vulkan = ["llama-cpp-2/vulkan"]
+
+[dependencies]
+llama-cpp-2 = { version = "0.1.161", default-features = false, features = ["mtmd", "common"] }

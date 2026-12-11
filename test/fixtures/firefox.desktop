@@ -1,0 +1,20 @@
+[Desktop Entry]
+Version=1.0
+# A comment line
+Name=Firefox Web Browser
+Name[fr]=Navigateur Web Firefox
+Comment=Browse the World Wide Web
+GenericName=Web Browser
+Keywords=Internet;WWW;Browser;Web;Explorer
+Exec=firefox %u
+Terminal=false
+Type=Application
+Icon=firefox
+Categories=GNOME;GTK;Network;WebBrowser;
+MimeType=text/html;text/xml;
+StartupNotify=true
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=Open a New Window
+Exec=firefox --new-window %u

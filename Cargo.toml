@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/tansu-core"]
+# Prototype, built on its own until AI summaries ship.
+exclude = ["crates/tansu-ai"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

@@ -1,0 +1,19 @@
+# Build settings for the optional voice feature on Windows only:
+#   cargo build -p tansu-core --release --features voice --config .cargo/voice-windows.toml
+# They are not in config.toml because cargo's [env] cannot be limited to one
+# platform, and these would break builds on macOS and Linux. The default
+# build (no voice) uses none of them.
+[env]
+# whisper.cpp is built with the installed Visual Studio 2022 tools, and its
+# Rust bindings are generated with libclang (from the `libclang` PyPI wheel:
+# pip install --user libclang). Set LIBCLANG_PATH to where it lives; keep your
+# own copy in .cargo/voice-windows.local.toml (ignored by git) and pass that.
+CMAKE_GENERATOR = "Visual Studio 17 2022"
+LIBCLANG_PATH = "C:/path/to/site-packages/clang/native"
+# whisper.cpp with the vector instructions of any PC from the last ten years
+# (AVX2, FMA, F16C). Without them transcription is around fifty times slower.
+GGML_NATIVE = "OFF"
+GGML_AVX = "ON"
+GGML_AVX2 = "ON"
+GGML_FMA = "ON"
+GGML_F16C = "ON"

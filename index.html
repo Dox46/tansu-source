@@ -1,0 +1,591 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: tansu-thumb: tansu-file:; media-src tansu-file:; frame-src tansu-file:; connect-src 'self' tansu-file:; worker-src 'self' blob:" />
+    <title>Tansu</title>
+  </head>
+  <body class="app">
+    <aside id="sidebar" class="sidebar" aria-label="sidebar">
+      <div class="sb-top"><div class="brand"><span class="mark" aria-hidden="true"></span>Tansu</div></div>
+      <nav id="sbNav" class="sb-nav"></nav>
+      <div id="sbFoot" class="sb-foot">
+        <div id="statusLine" class="statusline">
+          <button id="pauseBtn" class="iconbtn small" data-label="pauseIndexing"></button>
+          <span id="status" aria-live="polite"></span>
+        </div>
+        <div class="sb-tools">
+          <button id="themeBtn" class="iconbtn small"></button>
+          <button id="helpBtn" class="iconbtn small" data-icon="CircleHelp" data-label="help"></button>
+          <button id="settingsBtn" class="iconbtn small" data-icon="Settings" data-label="settings"></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="titlebar">
+        <div class="tb-start">
+          <button id="sbToggle" class="iconbtn small" data-icon="PanelLeft" data-label="sbToggle"></button>
+          <h1 id="viewTitle" class="viewtitle" dir="auto"></h1>
+        </div>
+        <div class="field">
+          <span class="ico" data-icon="Search"></span>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" autofocus />
+          <span id="count" class="count"></span>
+          <button id="clearBtn" class="iconbtn small" data-icon="X" data-label="close" hidden></button>
+        </div>
+        <div id="tbMenus" class="tb-end"></div>
+      </header>
+      <div id="fmenu" class="menu fmenu" role="menu" hidden></div>
+
+      <section id="welcome" class="welcome" hidden>
+        <div class="wcol">
+          <div class="wmark" aria-hidden="true"></div>
+          <h1 data-t="welcomeTitle"></h1>
+          <p class="wlead" data-t="welcomeLead"></p>
+          <div class="whead">
+            <h2 data-t="accessTitle"></h2>
+            <p data-t="accessHint"></p>
+          </div>
+          <div class="card">
+            <ul id="wfolders"></ul>
+            <div class="srow">
+              <span data-icon="FolderPlus"></span>
+              <div class="stext"><span data-t="otherFolder"></span><small data-t="otherFolderHint"></small></div>
+              <button type="button" id="wAdd" data-t="choose"></button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="srow">
+              <span data-icon="Image"></span>
+              <div class="stext"><span data-t="photosLabel"></span><small data-t="photosHintFirst"></small></div>
+              <button type="button" id="wPhotos" class="switch" role="switch" aria-checked="false"><i></i></button>
+            </div>
+          </div>
+          <p class="wnote" id="wShortcutRow"><span data-icon="Keyboard"></span><span id="wShortcut"></span></p>
+          <p class="wnote"><span data-icon="ShieldCheck"></span><span data-t="welcomePrivacy"></span></p>
+        </div>
+      </section>
+      <div class="wactions">
+        <button type="button" id="wSkip" class="link" data-t="notNow"></button>
+        <button type="button" id="wGo" class="primary" data-t="allowAccess"></button>
+      </div>
+
+      <div id="split" class="split">
+        <div class="listcol">
+          <main id="results" role="listbox" tabindex="-1"></main>
+          <footer id="miniStatus" class="ministatus"></footer>
+        </div>
+        <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" data-label="resizePane"></div>
+        <aside id="preview" aria-live="polite"></aside>
+      </div>
+    </div>
+    <div id="pvScrim" class="pv-scrim" hidden></div>
+
+    <dialog id="settings" class="viewer setframe">
+      <div class="vw-sheet">
+        <header class="vw-bar">
+          <div class="vw-title"><h2 data-t="settings"></h2></div>
+          <button type="button" id="settingsClose" class="iconbtn small" data-icon="X" data-label="close"></button>
+        </header>
+        <div class="set-body">
+          <nav id="setNav" class="set-nav" aria-label="settings">
+            <button type="button" data-sec="general" data-icon="SlidersHorizontal"><span data-t="secGeneral"></span></button>
+            <button type="button" data-sec="appearance" data-icon="Palette"><span data-t="secAppearance"></span></button>
+            <button type="button" data-sec="search" data-icon="Search"><span data-t="searchSection"></span></button>
+            <button type="button" data-sec="quickbar" data-icon="Command"><span data-t="secQuickBar"></span></button>
+            <button type="button" data-sec="shortcuts" data-icon="Keyboard"><span data-t="secShortcuts"></span></button>
+            <button type="button" data-sec="indexing" data-icon="Gauge"><span data-t="secIndexing"></span></button>
+            <button type="button" data-sec="library" data-icon="Tags"><span data-t="secLibrary"></span></button>
+            <button type="button" data-sec="privacy" data-icon="ShieldCheck"><span data-t="secPrivacy"></span></button>
+            <button type="button" data-sec="about" data-icon="Info"><span data-t="aboutTitle"></span></button>
+          </nav>
+          <div id="setMain" class="set-main">
+
+            <section class="set-sec" data-sec="general">
+              <h2 data-t="secGeneral"></h2>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Languages"></span>
+                  <div class="stext"><span data-t="language"></span><small data-t="languageHint"></small></div>
+                  <label class="selectwrap"><select id="lang"></select><span data-icon="ChevronDown"></span></label>
+                </div>
+                <div class="srow">
+                  <span data-icon="Power"></span>
+                  <div class="stext"><span data-t="startup"></span><small data-t="startupHint"></small></div>
+                  <button type="button" id="startup" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+              </div>
+              <h3 data-t="updatesSection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Download"></span>
+                  <div class="stext"><span id="updTitle"></span><small id="updDetail"></small></div>
+                  <button type="button" id="updBtn"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Layers"></span>
+                  <div class="stext"><span data-t="prerelease"></span><small data-t="prereleaseHint"></small></div>
+                  <button type="button" id="prereleaseSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Sparkle"></span>
+                  <div class="stext"><span data-t="whatsNew"></span><small id="newsLatest"></small></div>
+                  <button type="button" id="newsBtn" data-t="open"></button>
+                </div>
+              </div>
+              <h3 data-t="setBackup"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Upload"></span>
+                  <div class="stext"><span data-t="setExport"></span><small id="setExportHint" data-t="setExportHint"></small></div>
+                  <button type="button" id="setExportBtn" data-t="exportBtn"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Lock"></span>
+                  <div class="stext"><span data-t="setPrivate"></span><small data-t="setPrivateHint"></small></div>
+                  <button type="button" id="setPrivateSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Download"></span>
+                  <div class="stext"><span data-t="setImport"></span><small id="setImportHint" data-t="setImportHint"></small></div>
+                  <button type="button" id="setImportBtn" data-t="importBtn"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="appearance" hidden>
+              <h2 data-t="secAppearance"></h2>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Sun"></span>
+                  <div class="stext"><span data-t="themeLabel"></span><small data-t="themeHint"></small></div>
+                  <div id="themeSeg" class="seg" role="radiogroup">
+                    <button type="button" data-v="system" data-icon="Monitor"><span data-t="themeSystem"></span></button>
+                    <button type="button" data-v="light" data-icon="Sun"><span data-t="themeLight"></span></button>
+                    <button type="button" data-v="dark" data-icon="Moon"><span data-t="themeDark"></span></button>
+                  </div>
+                </div>
+                <div class="srow">
+                  <span data-icon="Palette"></span>
+                  <div class="stext"><span data-t="accentLabel"></span><small id="accentName"></small></div>
+                  <div id="accentSeg" class="swatches" role="radiogroup">
+                    <button type="button" data-v="jade" class="sw sw-jade"></button>
+                    <button type="button" data-v="emerald" class="sw sw-emerald"></button>
+                    <button type="button" data-v="forest" class="sw sw-forest"></button>
+                    <button type="button" data-v="sage" class="sw sw-sage"></button>
+                  </div>
+                </div>
+                <div class="srow">
+                  <span data-icon="ALargeSmall"></span>
+                  <div class="stext"><span data-t="textSize"></span><small data-t="textSizeHint"></small></div>
+                  <div id="sizeSeg" class="seg" role="radiogroup">
+                    <button type="button" data-v="small"><span data-t="sizeSmall"></span></button>
+                    <button type="button" data-v="normal"><span data-t="sizeNormal"></span></button>
+                    <button type="button" data-v="large"><span data-t="sizeLarge"></span></button>
+                  </div>
+                </div>
+              </div>
+              <h3 data-t="listSection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Rows3"></span>
+                  <div class="stext"><span data-t="density"></span><small data-t="densityHint"></small></div>
+                  <div id="densitySeg" class="seg" role="radiogroup">
+                    <button type="button" data-v="comfortable"><span data-t="densityComfortable"></span></button>
+                    <button type="button" data-v="compact"><span data-t="densityCompact"></span></button>
+                  </div>
+                </div>
+                <div class="srow">
+                  <span data-icon="TextQuote"></span>
+                  <div class="stext"><span data-t="showSnippets"></span><small data-t="showSnippetsHint"></small></div>
+                  <button type="button" id="snipSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Tag"></span>
+                  <div class="stext"><span data-t="showLib"></span><small data-t="showLibHint"></small></div>
+                  <button type="button" id="libSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="search" hidden>
+              <h2 data-t="searchSection"></h2>
+              <h3 data-t="folders"></h3>
+              <div class="card">
+                <ul id="roots"></ul>
+                <div class="srow">
+                  <span data-icon="FolderPlus"></span>
+                  <div class="stext"><span data-t="addFolder"></span><small data-t="foldersHint"></small></div>
+                  <button type="button" id="addFolder" class="primary" data-t="addFolder"></button>
+                </div>
+                <ul id="excludedList"></ul>
+                <div class="srow">
+                  <span data-icon="FolderX"></span>
+                  <div class="stext"><span data-t="excludeLabel"></span><small data-t="excludeHint"></small></div>
+                  <button type="button" id="excludeBtn" data-t="excludeBtn"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="RefreshCw"></span>
+                  <div class="stext"><span data-t="rescan"></span><small id="indexInfo"></small><small id="watchInfo"></small></div>
+                  <button type="button" id="rescanBtn" data-t="rescanNow"></button>
+                </div>
+              </div>
+              <h3 data-t="findingSection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Brain"></span>
+                  <div class="stext"><span data-t="meaningLabel"></span><small id="meaningInfo"></small></div>
+                  <button type="button" id="meaningSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Image"></span>
+                  <div class="stext"><span data-t="photosLabel"></span><small id="photosInfo"></small></div>
+                  <button type="button" id="photosSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="ScanText"></span>
+                  <div class="stext"><span data-t="ocrLabel"></span><small id="ocrInfo"></small></div>
+                  <button type="button" id="ocrAdd" data-t="ocrAdd"></button>
+                </div>
+              </div>
+              <h3 data-t="resultsSection"></h3>
+              <div class="card">
+                <div class="srow tall">
+                  <span data-icon="ListFilter"></span>
+                  <div class="stext"><span data-t="kindsLabel"></span><small data-t="kindsHint"></small><div id="kindChips" class="kindchips"></div></div>
+                </div>
+                <div class="srow">
+                  <span data-icon="Layers"></span>
+                  <div class="stext"><span data-t="perGroup"></span><small data-t="perGroupHint"></small></div>
+                  <label class="selectwrap"><select id="perGroup"></select><span data-icon="ChevronDown"></span></label>
+                </div>
+                <div class="srow">
+                  <span data-icon="ArrowUpDown"></span>
+                  <div class="stext"><span data-t="defaultSort"></span><small data-t="defaultSortHint"></small></div>
+                  <label class="selectwrap"><select id="defaultSort"></select><span data-icon="ChevronDown"></span></label>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="quickbar" hidden>
+              <h2 data-t="secQuickBar"></h2>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Keyboard"></span>
+                  <div class="stext"><span data-t="shortcutLabel"></span><small id="shortcutHint"></small></div>
+                  <div class="keyset">
+                    <span id="shortcutKeys" class="keycaps" dir="ltr"></span>
+                    <button type="button" id="shortcutBtn" data-t="shortcutChange"></button>
+                  </div>
+                </div>
+                <div class="srow">
+                  <span data-icon="Rows2"></span>
+                  <div class="stext"><span data-t="lxCompact"></span><small data-t="lxCompactHint"></small></div>
+                  <button type="button" id="lxCompactSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+              </div>
+              <h3 data-t="lxSections"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Sparkle"></span>
+                  <div class="stext"><span data-t="lxBest"></span><small data-t="lxBestHint"></small></div>
+                  <button type="button" id="lxBestSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+                <ul id="lxSections" class="setlist"></ul>
+              </div>
+              <h3 data-t="lxWeb"></h3>
+              <div class="card"><ul id="lxWeb" class="setlist"></ul></div>
+              <h3 data-t="clipSection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="ClipboardList"></span>
+                  <div class="stext"><span data-t="clipLabel"></span><small data-t="clipHint"></small></div>
+                  <button type="button" id="clipSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="History"></span>
+                  <div class="stext"><span data-t="clipKeep"></span><small data-t="clipKeepHint"></small></div>
+                  <label class="selectwrap"><select id="clipKeep"></select><span data-icon="ChevronDown"></span></label>
+                </div>
+                <div class="srow ignrow">
+                  <span data-icon="ShieldCheck"></span>
+                  <div class="stext">
+                    <span data-t="clipIgnore"></span><small data-t="clipIgnoreHint"></small>
+                    <div id="clipIgnoreList" class="ignchips"></div>
+                    <form id="clipIgnoreForm" class="tagform ignform">
+                      <input id="clipIgnoreIn" data-ph="clipIgnorePh" autocomplete="off" spellcheck="false" maxlength="80" />
+                      <button type="submit" data-t="clipIgnoreAdd"></button>
+                    </form>
+                  </div>
+                </div>
+                <div class="srow">
+                  <span data-icon="Timer"></span>
+                  <div class="stext"><span data-t="clipPauseLabel"></span><small id="clipPauseHint" data-t="clipPauseHint"></small></div>
+                  <button type="button" id="clipPauseBtn" data-t="clipPauseBtn"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Eraser"></span>
+                  <div class="stext"><span data-t="clipClear"></span><small data-t="clipClearHint"></small></div>
+                  <button type="button" id="clipClearBtn" data-t="clearBtn"></button>
+                </div>
+              </div>
+              <h3 data-t="emojiSection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Hand"></span>
+                  <div class="stext"><span data-t="toneLabel"></span><small id="toneName"></small></div>
+                  <div id="toneSeg" class="swatches" role="radiogroup">
+                    <button type="button" data-v="0" class="sw tone-0"></button>
+                    <button type="button" data-v="1" class="sw tone-1"></button>
+                    <button type="button" data-v="2" class="sw tone-2"></button>
+                    <button type="button" data-v="3" class="sw tone-3"></button>
+                    <button type="button" data-v="4" class="sw tone-4"></button>
+                    <button type="button" data-v="5" class="sw tone-5"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="shortcuts" hidden>
+              <h2 data-t="secShortcuts"></h2>
+              <h3 data-t="scApp"></h3>
+              <div class="card"><ul id="scApp" class="setlist"></ul></div>
+              <h3 data-t="scItems"></h3>
+              <div class="card"><ul id="scItems" class="setlist"></ul></div>
+              <h3 data-t="scInBar"></h3>
+              <div class="card"><ul id="scBar" class="setlist"></ul></div>
+            </section>
+
+            <section class="set-sec" data-sec="indexing" hidden>
+              <h2 data-t="secIndexing"></h2>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Pause"></span>
+                  <div class="stext"><span data-t="pauseIndexing"></span><small data-t="pauseNowHint"></small></div>
+                  <button type="button" id="pauseSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="BatteryLow"></span>
+                  <div class="stext"><span data-t="pauseBattery"></span><small data-t="pauseBatteryHint"></small></div>
+                  <button type="button" id="batterySwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+                <div class="srow" id="fullscreenRow">
+                  <span data-icon="Gamepad2"></span>
+                  <div class="stext"><span data-t="pauseFullscreen"></span><small data-t="pauseFullscreenHint"></small></div>
+                  <button type="button" id="fullscreenSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+              </div>
+              <h3 data-t="maintenance"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="FileX"></span>
+                  <div class="stext"><span data-t="problemsTitle"></span><small id="problemsInfo"></small></div>
+                  <button type="button" id="problemsBtn" data-t="open"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="RotateCcw"></span>
+                  <div class="stext"><span data-t="rebuildLabel"></span><small data-t="rebuildHint"></small></div>
+                  <button type="button" id="rebuildBtn" data-t="rebuildBtn"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="library" hidden>
+              <h2 data-t="secLibrary"></h2>
+              <h3 data-t="tagsHead"></h3>
+              <p class="set-lead" data-t="tagMgrHint"></p>
+              <div class="card"><ul id="tagMgr" class="setlist"></ul></div>
+              <h3 data-t="libBackup"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Download"></span>
+                  <div class="stext"><span data-t="libExport"></span><small data-t="libExportHint"></small></div>
+                  <button type="button" id="libExportBtn" data-t="exportBtn"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Upload"></span>
+                  <div class="stext"><span data-t="libImport"></span><small id="libImportInfo" data-t="libImportHint"></small></div>
+                  <button type="button" id="libImportBtn" data-t="importBtn"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="privacy" hidden>
+              <h2 data-t="secPrivacy"></h2>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="ShieldCheck"></span>
+                  <div class="stext"><span data-t="localTitle"></span><small data-t="privacy"></small><small data-t="localWhat"></small></div>
+                </div>
+              </div>
+              <h3 data-t="historySection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="History"></span>
+                  <div class="stext"><span data-t="keepHistory"></span><small data-t="keepHistoryHint"></small></div>
+                  <button type="button" id="histSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Eraser"></span>
+                  <div class="stext"><span data-t="clearSearches"></span><small id="histInfo"></small></div>
+                  <button type="button" id="histClearBtn" data-t="clearBtn"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="ClipboardList"></span>
+                  <div class="stext"><span data-t="clipClear"></span><small data-t="clipClearHint"></small></div>
+                  <button type="button" id="clipClearBtn2" data-t="clearBtn"></button>
+                </div>
+              </div>
+              <h3 data-t="aiSection"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Sparkles"></span>
+                  <div class="stext"><span data-t="aiLabel"></span><small data-t="aiHint"></small></div>
+                  <span class="value" data-t="comingSoon"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-sec" data-sec="about" hidden>
+              <h2 data-t="aboutTitle"></h2>
+              <div class="aboutcard">
+                <div class="wmark" aria-hidden="true"></div>
+                <div class="stext"><span class="abname">Tansu</span><small id="version"></small><small data-t="aboutLine"></small></div>
+              </div>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="Globe"></span>
+                  <div class="stext"><span data-t="website"></span><small dir="ltr">dox46.github.io/tansu</small></div>
+                  <button type="button" id="webBtn" data-t="open"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="ScrollText"></span>
+                  <div class="stext"><span data-t="licences"></span><small data-t="licencesHint"></small></div>
+                  <button type="button" id="licBtn" data-t="open"></button>
+                </div>
+                <div class="srow">
+                  <span data-icon="Power"></span>
+                  <div class="stext"><span data-t="trayQuit"></span><small data-t="quitHint"></small></div>
+                  <button type="button" id="quitBtn" data-t="quitBtn"></button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="news">
+      <form method="dialog" class="sheet">
+        <div class="sheethead">
+          <h2 data-t="whatsNew"></h2>
+          <button value="close" class="iconbtn small" data-icon="X" data-label="close"></button>
+        </div>
+        <div id="newsList" class="news"></div>
+      </form>
+    </dialog>
+
+    <dialog id="help">
+      <form method="dialog" class="sheet">
+        <div class="sheethead">
+          <h2 data-t="help"></h2>
+          <button value="close" class="iconbtn small" data-icon="X" data-label="close"></button>
+        </div>
+        <p class="hint" data-t="helpIntro"></p>
+        <dl id="ops" class="ops"></dl>
+        <div class="card">
+          <div class="srow">
+            <span data-icon="FileQuestionMark"></span>
+            <div class="stext"><span data-t="whyTitle"></span><small data-t="whyIntro"></small></div>
+            <button type="button" id="helpWhy" data-t="open"></button>
+          </div>
+          <div class="srow">
+            <span data-icon="FileX"></span>
+            <div class="stext"><span data-t="problemsTitle"></span><small data-t="problemsIntro"></small></div>
+            <button type="button" id="helpProblems" data-t="open"></button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="problems">
+      <form method="dialog" class="sheet">
+        <div class="sheethead">
+          <h2 data-t="problemsTitle"></h2>
+          <button value="close" class="iconbtn small" data-icon="X" data-label="close"></button>
+        </div>
+        <p class="hint" id="probIntro"></p>
+        <div id="probCounts" class="probcounts"></div>
+        <ul id="probList" class="problist"></ul>
+        <div class="probfoot">
+          <button type="button" id="probMore" class="link" data-t="showMore"></button>
+          <button type="button" id="probRetry" class="primary" data-t="tryAgainAll"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="why">
+      <form method="dialog" class="sheet">
+        <div class="sheethead">
+          <h2 data-t="whyTitle"></h2>
+          <button value="close" class="iconbtn small" data-icon="X" data-label="close"></button>
+        </div>
+        <p class="hint" data-t="whyIntro"></p>
+        <div class="whypick">
+          <button type="button" id="whyPick" class="primary" data-icon="FileSearch"><span data-t="whyChoose"></span></button>
+          <small data-t="whyDrop"></small>
+        </div>
+        <div id="whyResult" class="whyres" hidden></div>
+      </form>
+    </dialog>
+
+    <dialog id="confirmBox">
+      <form method="dialog" class="sheet">
+        <h2 id="confirmTitle"></h2>
+        <p class="hint" id="confirmBody"></p>
+        <div class="confirmacts">
+          <button value="cancel" data-t="cancel"></button>
+          <button value="ok" id="confirmOk" class="primary"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="askBox">
+      <form method="dialog" class="sheet">
+        <h2 id="askTitle"></h2>
+        <p class="hint" id="askBody"></p>
+        <input id="askInput" class="askin" autocomplete="off" spellcheck="false" maxlength="200" />
+        <div class="confirmacts">
+          <button value="alt" id="askAlt" hidden></button>
+          <button value="cancel" data-t="cancel"></button>
+          <button value="ok" id="askOk" class="primary"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="viewer" class="viewer">
+      <div class="vw-sheet">
+        <header class="vw-bar">
+          <div class="vw-title"><h2 id="viewerTitle" dir="auto"></h2><small id="viewerPath" dir="ltr"></small></div>
+          <div id="viewerActs" class="vw-acts"></div>
+          <button type="button" id="viewerClose" class="iconbtn small" data-icon="X" data-label="viewerClose"></button>
+        </header>
+        <div id="viewerBody" class="vw-main"></div>
+      </div>
+    </dialog>
+
+    <datalist id="tagOptions"></datalist>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <div id="notice" class="notice" role="status" hidden>
+      <span data-icon="Wrench"></span>
+      <span id="noticeText"></span>
+      <button type="button" id="noticeClose" class="iconbtn small" data-icon="X" data-label="close"></button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

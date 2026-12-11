@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: tansu-thumb:" />
+    <title>Tansu</title>
+  </head>
+  <body class="launcher">
+    <div class="lx-bar">
+      <button id="back" class="lx-back" hidden></button>
+      <span id="barIcon" class="lx-ico"></span>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" />
+      <span id="barExtra" class="lx-extra"></span>
+      <button id="ai" class="lx-ai off" tabindex="-1"><span id="aiLabel"></span><kbd>Tab</kbd></button>
+    </div>
+    <div id="body" class="lx-body" hidden>
+      <div id="list" class="lx-list" role="listbox"></div>
+      <div id="side" class="lx-side" hidden></div>
+    </div>
+    <div id="foot" class="lx-foot" hidden>
+      <button id="homeBtn" class="lx-fbtn lx-home" tabindex="-1"><span class="lx-mark" aria-hidden="true"></span><span id="homeLabel"></span></button>
+      <span id="toast" class="lx-toast" role="status"></span>
+      <button id="primary" class="lx-fbtn" tabindex="-1"></button>
+      <span class="lx-sep"></span>
+      <button id="actionsBtn" class="lx-fbtn" tabindex="-1"></button>
+    </div>
+    <div id="panel" class="lx-panel" role="menu" hidden></div>
+    <script type="module" src="/src/launcher.ts"></script>
+  </body>
+</html>

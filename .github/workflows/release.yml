@@ -1,0 +1,197 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # Started by hand: builds and keeps the installers as workflow artifacts,
+  # without making a release.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Package (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS: Apple Silicon only. ONNX Runtime (meaning and photo search)
+        # ships no prebuilt library for Intel Macs, so an x64 or universal
+        # build would mean compiling it from source (see docs/platforms.md).
+        # Linux: x64 and arm64, each built natively.
+        include:
+          - os: windows-latest
+            dist: dist:win
+          - os: macos-latest
+            dist: dist:mac
+          - os: ubuntu-latest
+            dist: dist:linux
+          - os: ubuntu-24.04-arm
+            dist: dist:linux
+    runs-on: ${{ matrix.os }}
+    env:
+      # Unsigned builds: do not look for a signing certificate.
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config cmake clang
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
+      # dist:* builds the engine (pnpm engine) and the interface first.
+      # Publishing is done by the release job below, not by electron-builder.
+      - name: Build installers
+        run: pnpm run ${{ matrix.dist }} --publish never
+
+      # ---- Tests of what was just built -------------------------------------
+      # Each package is installed as a person would, then the engine inside it
+      # indexes and searches a fixture folder, and the app itself is started
+      # with TANSU_SMOKE (electron/smoke.cjs): engine, main window, settings,
+      # quick bar, apps list, clipboard markers and preview page, no console
+      # errors, then it quits. See docs/platforms.md.
+
+      - name: Test platform code
+        run: node --test test/platform.test.cjs
+
+      - name: Smoke test (Windows installer)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem release\Tansu-Setup-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Tansu.exe | Select-Object -First 1
+          if (-not $exe) { throw "Tansu.exe not installed" }
+          Write-Host "Installed: $($exe.FullName)"
+          node scripts/smoke.mjs engine (Join-Path $exe.DirectoryName 'resources\tansu.exe')
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node scripts/smoke.mjs app $exe.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Smoke test (macOS disk image)
+        if: runner.os == 'macOS'
+        run: |
+          dmg=$(ls release/*.dmg | head -1)
+          mnt=$(mktemp -d)
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mnt"
+          mkdir -p "$RUNNER_TEMP/Applications"
+          ditto "$mnt/Tansu.app" "$RUNNER_TEMP/Applications/Tansu.app"
+          hdiutil detach "$mnt"
+          app="$RUNNER_TEMP/Applications/Tansu.app"
+          # Ad-hoc signed: the signature must be whole, or Apple Silicon Macs
+          # call the downloaded app "damaged".
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv --verbose=2 "$app" 2>&1 | grep -E "Signature|Identifier|TeamIdentifier|Format"
+          lipo -archs "$app/Contents/MacOS/Tansu"
+          lipo -archs "$app/Contents/Resources/tansu"
+          otool -L "$app/Contents/Resources/tansu"
+          /usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" -c "Print :NSAppleEventsUsageDescription" "$app/Contents/Info.plist"
+          # What Gatekeeper says of an unsigned download (expected: rejected,
+          # opened with Open Anyway; see docs/platforms.md).
+          spctl --assess --type execute --verbose "$app" || true
+          node scripts/smoke.mjs engine "$app/Contents/Resources/tansu"
+          node scripts/smoke.mjs app "$app/Contents/MacOS/Tansu"
+
+      - name: Smoke test (Linux .deb and AppImage)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y xvfb xauth dbus-x11 > /dev/null
+          # As on Ubuntu 24.04 desktops: no unprivileged user namespaces, so
+          # Chromium's sandbox must come from the .deb's AppArmor profile or
+          # the setuid helper.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1 || true
+          deb=$(ls release/*.deb | head -1)
+          sudo apt-get install -y "./$deb"
+          dpkg -L tansu | grep -E "^/opt/Tansu/(tansu|resources/tansu|chrome-sandbox)$"
+          ls -l /opt/Tansu/chrome-sandbox
+          node scripts/smoke.mjs engine /opt/Tansu/resources/tansu
+          xvfb-run -a dbus-run-session -- node scripts/smoke.mjs app /opt/Tansu/tansu
+          appimage=$(ls release/*.AppImage | head -1)
+          chmod +x "$appimage"
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a dbus-run-session -- node scripts/smoke.mjs app "$appimage"
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v7
+        with:
+          name: tansu-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
+            release/*.AppImage
+            release/*.deb
+            release/*.blockmap
+            release/latest*.yml
+
+  # The source repository is private: the release (installers, checksums and
+  # the latest*.yml files the updater reads) is created as a draft in the
+  # public repository Dox46/tansu, with the same tag. RELEASES_TOKEN is a
+  # fine-grained token with Contents read and write on Dox46/tansu only.
+  release:
+    name: Draft release in Dox46/tansu
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download installers
+        uses: actions/download-artifact@v8
+        with:
+          path: release
+          pattern: tansu-*
+          merge-multiple: true
+
+      - name: Write SHA256SUMS.txt
+        working-directory: release
+        run: |
+          shopt -s nullglob
+          files=(*.exe *.dmg *.zip *.AppImage *.deb)
+          if [ ${#files[@]} -eq 0 ]; then echo "No installers found" >&2; exit 1; fi
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      # No target_commitish: the tag is created on the default branch of the
+      # public repository, which holds no source.
+      - name: Create draft release
+        uses: softprops/action-gh-release@v3
+        with:
+          repository: Dox46/tansu
+          token: ${{ secrets.RELEASES_TOKEN }}
+          tag_name: ${{ github.ref_name }}
+          draft: true
+          name: Tansu ${{ github.ref_name }}
+          fail_on_unmatched_files: true
+          files: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
+            release/*.AppImage
+            release/*.deb
+            release/*.blockmap
+            release/latest*.yml
+            release/SHA256SUMS.txt

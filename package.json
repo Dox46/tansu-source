@@ -1,0 +1,151 @@
+{
+  "name": "tansu",
+  "productName": "Tansu",
+  "description": "Find any file by what is inside it, in any language",
+  "version": "0.8.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "engine": "cargo build -p tansu-core --release",
+    "ui": "vite",
+    "dev": "pnpm engine && concurrently -k -n ui,app \"vite\" \"wait-on tcp:1420 && cross-env TANSU_DEV_URL=http://localhost:1420 electron .\"",
+    "build:ui": "tsc --noEmit && vite build && node scripts/notices.mjs",
+    "notices": "node scripts/notices.mjs",
+    "start": "pnpm engine && pnpm build:ui && electron .",
+    "dist": "pnpm engine && pnpm build:ui && electron-builder",
+    "dist:win": "pnpm engine && pnpm build:ui && electron-builder --win",
+    "dist:mac": "pnpm engine && pnpm build:ui && electron-builder --mac",
+    "dist:linux": "pnpm engine && pnpm build:ui && electron-builder --linux",
+    "test:platform": "node --test test/platform.test.cjs"
+  },
+  "dependencies": {
+    "docx-preview": "^0.4.1",
+    "electron-updater": "6.8.11",
+    "highlight.js": "^11.12.0",
+    "pdfjs-dist": "^6.5.438",
+    "pptx-preview": "1.0.7",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@fontsource/lora": "5.3.1",
+    "@fontsource/poppins": "5.3.1",
+    "concurrently": "10.1.0",
+    "cross-env": "10.1.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "emojibase-data": "18.0.0",
+    "lucide": "1.89.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "wait-on": "9.0.3"
+  },
+  "build": {
+    "appId": "app.tansu.search",
+    "productName": "Tansu",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "extraResources": [
+        {
+          "from": "build/THIRD-PARTY-NOTICES.txt",
+          "to": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "from": "target/release/tansu.exe",
+          "to": "tansu.exe"
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "build/THIRD-PARTY-NOTICES.txt",
+          "to": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "from": "target/release/tansu",
+          "to": "tansu"
+        }
+      ],
+      "minimumSystemVersion": "13.4",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Tansu listens only while you search by voice.",
+        "NSAppleEventsUsageDescription": "Tansu presses Command-V in the app you were using, to paste what you picked in quick search.",
+        "NSDocumentsFolderUsageDescription": "Tansu reads the files in the folders you choose, to find them by what is inside.",
+        "NSDesktopFolderUsageDescription": "Tansu reads the files in the folders you choose, to find them by what is inside.",
+        "NSDownloadsFolderUsageDescription": "Tansu reads the files in the folders you choose, to find them by what is inside.",
+        "NSRemovableVolumesUsageDescription": "Tansu reads the files in the folders you choose, to find them by what is inside.",
+        "NSNetworkVolumesUsageDescription": "Tansu reads the files in the folders you choose, to find them by what is inside."
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "synopsis": "Find any file by what is inside it",
+      "maintainer": "Dox46",
+      "executableName": "tansu",
+      "desktop": {
+        "entry": {
+          "Name": "Tansu"
+        }
+      },
+      "extraResources": [
+        {
+          "from": "build/THIRD-PARTY-NOTICES.txt",
+          "to": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "from": "target/release/tansu",
+          "to": "tansu"
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Tansu-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Dox46",
+        "repo": "tansu",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron"
+    ]
+  }
+}

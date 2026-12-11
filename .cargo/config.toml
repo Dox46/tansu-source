@@ -1,0 +1,9 @@
+# Nothing platform-specific here: cargo applies [env] on every platform.
+# The Windows-only settings for the optional voice feature (whisper.cpp:
+# CMake generator, libclang, AVX flags) are in voice-windows.toml; pass
+# `--config .cargo/voice-windows.toml` together with `--features voice`.
+
+[env]
+# ONNX Runtime (used for meaning and photo search) needs macOS 13.4 or later;
+# without this the macOS link fails on ___isPlatformVersionAtLeast. Ignored elsewhere.
+MACOSX_DEPLOYMENT_TARGET = "13.4"

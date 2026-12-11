@@ -1,0 +1,65 @@
+[package]
+name = "tansu-core"
+version.workspace = true
+edition.workspace = true
+publish = false
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "tansu_core"
+
+[[bin]]
+name = "tansu"
+path = "src/bin/tansu.rs"
+
+[features]
+# Voice search (speech to text with whisper.cpp). Parked for now: it builds and
+# transcribes correctly, but runs far too slowly on CPU under MSVC. Building it
+# needs CMake, Visual Studio 2022 and libclang; on Windows build it with
+#   cargo build --features voice --config .cargo/voice-windows.toml
+voice = ["dep:whisper-rs", "dep:base64"]
+
+[dependencies]
+anyhow = "1"
+chardetng = "1"
+crossbeam-channel = "0.5"
+encoding_rs = "0.8"
+# One TLS stack everywhere (rustls, as hf-hub below already uses): the
+# default native-tls features pull OpenSSL on Linux, which needs system
+# headers to build. Same features as the defaults otherwise.
+fastembed = { version = "7", default-features = false, features = ["onnx", "image-models", "onig", "hf-hub-rustls-tls", "ort-download-binaries-rustls-tls"] }
+whisper-rs = { version = "0.16", optional = true }
+hf-hub = { version = "0.5", default-features = false, features = ["ureq"] }
+base64 = { version = "0.22", optional = true }
+ignore = "0.4"
+pdf-extract = "0.12"
+lopdf = "0.42"
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+mail-parser = "1.0.4"
+# Plain paths from canonicalize on Windows (no \?\ prefix when not needed),
+# without breaking UNC shares; a no-op elsewhere.
+dunce = "1"
+cfb = "0.17.0"
+calamine = "0.40.0"
+codepage = "0.1"
+# Live change tracking: ReadDirectoryChangesW, FSEvents, inotify.
+notify = { version = "9", default-features = false, features = ["macos_fsevent"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Text in images on macOS: the Vision framework.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSDictionary", "NSEnumerator", "NSError", "NSString", "NSURL", "NSValue"] }
+objc2-vision = { version = "0.3", default-features = false, features = ["std", "VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Data_Pdf", "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage", "Storage_Streams", "Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_WinRT", "Win32_UI_Shell"] }
+
+[dev-dependencies]
+tempfile = "3"

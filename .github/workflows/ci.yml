@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS minutes count ten times against a private repo's allowance:
+        # macOS is built on every release (release.yml) and here only when
+        # the workflow is started by hand.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["windows-latest","macos-latest","ubuntu-latest"]' || '["windows-latest","ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config cmake clang tesseract-ocr
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Test engine
+        run: cargo test -p tansu-core
+
+      - name: Build engine
+        run: cargo build -p tansu-core --release
+
+      # Platform code (.desktop and Info.plist reading, Exec field codes,
+      # private clipboard markers, update modes): plain Node, every system.
+      - name: Test platform code
+        run: node --test test/platform.test.cjs
+
+      - name: Smoke test engine (index and search a fixture folder)
+        shell: bash
+        run: node scripts/smoke.mjs engine "target/release/tansu$([ "$RUNNER_OS" = Windows ] && echo .exe)"
+
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check interface
+        run: pnpm exec tsc --noEmit -p .
+
+      - name: Build interface
+        run: pnpm build:ui

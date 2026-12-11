@@ -1,0 +1,59 @@
+name: Publish site
+
+# The website is served by GitHub Pages from the public repository
+# Dox46/tansu (branch main, folder /). This copies site/ and the public
+# README, LICENSE and .nojekyll there. RELEASES_TOKEN is a fine-grained token
+# with Contents read and write on Dox46/tansu only.
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "public-repo/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time, in order.
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Copy site/ to Dox46/tansu
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          path: source
+
+      - name: Check out Dox46/tansu
+        uses: actions/checkout@v7
+        with:
+          repository: Dox46/tansu
+          token: ${{ secrets.RELEASES_TOKEN }}
+          path: public
+
+      # The site is plain HTML, CSS and JS: no build step.
+      - name: Copy the site and the public files
+        run: |
+          rsync -a --delete \
+            --exclude README.md --exclude LICENSE --exclude .nojekyll \
+            --exclude .git --exclude .github \
+            source/site/ public/
+          cp source/public-repo/README.md source/public-repo/LICENSE source/public-repo/.nojekyll public/
+
+      - name: Commit and push if anything changed
+        working-directory: public
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The site is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish site from ${GITHUB_SHA::7}"
+          git push

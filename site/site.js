@@ -1,0 +1,228 @@
+// Tansu website: media placeholders, video playback, download links.
+// No cookies, no storage, no analytics. The only request to another host is
+// the GitHub API call below, which reads the latest release's file list (names,
+// sizes and SHA-256 checksums).
+(() => {
+  "use strict";
+
+  const RELEASES = "https://github.com/Dox46/tansu/releases/latest";
+  const API = "https://api.github.com/repos/Dox46/tansu/releases/latest";
+  const lang = document.documentElement.lang || "en";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Media: placeholders until the files exist ---------- */
+
+  const missing = (figure) => figure.classList.add("is-missing");
+
+  document.querySelectorAll(".media img").forEach((img) => {
+    const figure = img.closest(".media");
+    if (img.complete && img.naturalWidth === 0) missing(figure);
+    img.addEventListener("error", () => missing(figure));
+  });
+
+  const videos = [...document.querySelectorAll(".media video")];
+  const visible = new Set();
+
+  const play = (video) => {
+    if (reduceMotion.matches || video.dataset.paused === "user") return;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+
+  const setButton = (video) => {
+    const button = video.parentElement.querySelector(".playpause");
+    if (!button) return;
+    const playing = !video.paused;
+    button.setAttribute("aria-pressed", String(!playing));
+    button.setAttribute("aria-label", playing ? button.dataset.pause : button.dataset.play);
+    button.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+  };
+
+  videos.forEach((video) => {
+    const figure = video.closest(".media");
+    // The poster stands for the video: if it is not there yet, show the placeholder.
+    const poster = video.getAttribute("poster");
+    if (poster) {
+      const probe = new Image();
+      probe.onerror = () => missing(figure);
+      probe.src = poster;
+    } else {
+      missing(figure);
+    }
+    const sources = video.querySelectorAll("source");
+    const last = sources[sources.length - 1];
+    if (last) last.addEventListener("error", () => { video.dataset.broken = "1"; figure.classList.add("no-video"); });
+
+    const button = figure.querySelector(".playpause");
+    if (button) {
+      button.addEventListener("click", () => {
+        if (video.paused) {
+          delete video.dataset.paused;
+          video.preload = "auto";
+          const p = video.play();
+          if (p && p.catch) p.catch(() => {});
+        } else {
+          video.dataset.paused = "user";
+          video.pause();
+        }
+      });
+      video.addEventListener("play", () => setButton(video));
+      video.addEventListener("pause", () => setButton(video));
+      setButton(video);
+    }
+  });
+
+  if ("IntersectionObserver" in window && videos.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const video = e.target;
+        if (e.isIntersecting) {
+          visible.add(video);
+          if (video.closest(".is-missing") || video.dataset.broken) continue;
+          video.preload = "auto";
+          play(video);
+        } else {
+          visible.delete(video);
+          if (!video.paused) video.pause();
+        }
+      }
+    }, { threshold: 0.35 });
+    videos.forEach((v) => io.observe(v));
+  }
+
+  reduceMotion.addEventListener?.("change", () => {
+    videos.forEach((v) => (reduceMotion.matches ? v.pause() : visible.has(v) && play(v)));
+  });
+
+  /* ---------- Download: detect the system, then fill exact links ---------- */
+
+  const detectOS = () => {
+    const ua = navigator.userAgent || "";
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const p = (platform + " " + ua).toLowerCase();
+    if (/android|iphone|ipad|ipod/.test(p) || (/mac/.test(p) && navigator.maxTouchPoints > 1)) return "mobile";
+    if (/win/.test(p)) return "win";
+    if (/mac/.test(p)) return "mac";
+    if (/linux|x11|cros|bsd/.test(p)) return "linux";
+    return "other";
+  };
+  const os = detectOS();
+
+  // Hero buttons: label and requirements for this system.
+  document.querySelectorAll("[data-dl]").forEach((el) => {
+    const label = el.querySelector("[data-label]");
+    const text = el.dataset[os] || el.dataset.other;
+    if (label && text) label.textContent = text;
+    if (os === "mobile" || os === "other") el.href = "#download";
+  });
+  document.querySelectorAll("[data-req]").forEach((el) => {
+    const text = el.dataset[os] || el.dataset.other;
+    if (text) el.textContent = text;
+  });
+  document.querySelectorAll("[data-platform]").forEach((el) => {
+    el.classList.toggle("is-current", el.dataset.platform === os);
+  });
+  // Put this system's column first on small screens.
+  const current = document.querySelector('[data-platform].is-current');
+  if (current && window.matchMedia("(max-width: 980px)").matches) current.parentElement.prepend(current);
+
+  const mb = (bytes) => {
+    const n = bytes / 1024 / 1024;
+    return new Intl.NumberFormat(lang, { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n) + (lang === "fr" ? " Mo" : " MB");
+  };
+
+  const pick = (assets) => {
+    const by = (re) => assets.filter((a) => re.test(a.name) && !/\.blockmap$/i.test(a.name));
+    const dmgs = by(/\.dmg$/i);
+    const arm = dmgs.find((a) => /arm64|aarch64/i.test(a.name));
+    const intel = dmgs.find((a) => /x64|x86_64|intel/i.test(a.name) || (!/arm64|aarch64|universal/i.test(a.name) && a !== arm));
+    const universal = dmgs.find((a) => /universal/i.test(a.name));
+    return {
+      win: by(/\.exe$/i)[0],
+      mac: universal || arm || dmgs[0],
+      "mac-intel": universal ? undefined : (arm && intel && intel !== arm ? intel : undefined),
+      linux: by(/\.appimage$/i)[0],
+      deb: by(/\.deb$/i)[0],
+    };
+  };
+
+  const fill = (release) => {
+    if (!release || !Array.isArray(release.assets)) return;
+    const found = pick(release.assets);
+
+    document.querySelectorAll("[data-asset]").forEach((el) => {
+      const asset = found[el.dataset.asset];
+      if (!asset) return;
+      el.href = asset.browser_download_url;
+      el.hidden = false;
+      const size = el.closest(".platform")?.querySelector(`[data-size="${el.dataset.asset}"]`);
+      if (size) size.textContent = asset.name + " · " + mb(asset.size);
+    });
+
+    // SHA-256 of each file, from the "digest" GitHub gives every release asset.
+    const sha = (asset) => {
+      const m = /^sha256:([0-9a-f]{64})$/i.exec((asset && asset.digest) || "");
+      return m ? m[1].toLowerCase() : "";
+    };
+    document.querySelectorAll("[data-hash]").forEach((box) => {
+      const keys = box.dataset.hash.split(/\s+/);
+      const rows = box.querySelector("[data-hash-rows]");
+      const withHash = keys.map((k) => found[k]).filter((a) => sha(a));
+      if (!rows || !withHash.length) return;
+      rows.replaceChildren(...withHash.map((asset, i) => {
+        const row = document.createElement("p");
+        row.className = "hash-row";
+        const label = document.createElement("span");
+        label.className = "hash-label";
+        // The first file is the one named above; others say which file they are.
+        label.textContent = i === 0 && asset === found[keys[0]] ? "SHA-256" : "SHA-256 · " + asset.name;
+        const value = document.createElement("code");
+        value.className = "hash-value";
+        value.textContent = sha(asset);
+        row.append(label, value);
+        return row;
+      }));
+      const cmd = box.querySelector("[data-cmd]");
+      if (cmd) cmd.textContent = cmd.dataset.cmd.replace("{file}", withHash[0].name);
+      box.hidden = false;
+    });
+    const sums = release.assets.find((a) => /^sha256sums(\.txt)?$/i.test(a.name));
+    document.querySelectorAll("[data-sums]").forEach((el) => {
+      if (!sums) return;
+      const link = el.querySelector("a");
+      if (link) link.href = sums.browser_download_url;
+      el.hidden = false;
+    });
+
+    const hero = found[os];
+    if (hero) document.querySelectorAll("[data-dl]").forEach((el) => (el.href = hero.browser_download_url));
+
+    const tag = String(release.tag_name || "").replace(/^v/i, "");
+    const version = document.querySelector("[data-version]");
+    if (version && tag) {
+      let date = "";
+      if (release.published_at) {
+        try {
+          date = new Intl.DateTimeFormat(lang, { year: "numeric", month: "long", day: "numeric" }).format(new Date(release.published_at));
+        } catch (_) { /* keep it empty */ }
+      }
+      version.textContent = (version.dataset.template || "Version {v}")
+        .replace("{v}", tag)
+        .replace("{d}", date)
+        .replace(/\s*[·,]\s*$/, "");
+      version.hidden = false;
+    }
+  };
+
+  if (window.fetch && location.protocol !== "file:" || window.fetch && document.documentElement.dataset.api === "on") {
+    fetch(API, { headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(fill)
+      .catch(() => { /* no release yet, offline or rate limited: the links go to the releases page */ });
+  }
+
+  // Links without a found file keep pointing at the releases page.
+  document.querySelectorAll("[data-asset]:not([href])").forEach((el) => (el.href = RELEASES));
+})();
