@@ -7,6 +7,7 @@ pub mod formats;
 pub mod index;
 pub mod legacy;
 pub mod library;
+pub mod notch;
 pub mod ocr;
 pub mod opendoc;
 pub mod photos;

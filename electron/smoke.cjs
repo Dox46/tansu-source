@@ -7,7 +7,8 @@
 // It checks that the engine starts and answers, that the folder is indexed
 // and the word found (from the engine and from the page), that the main
 // window, settings, quick bar and preview pages load without console errors,
-// and that the quick bar's apps, browsers and clipboard checks answer. The
+// that the notch page loads with its bridge, and that the quick bar's apps,
+// browsers and clipboard checks answer. The
 // result goes to the json file; the exit code is 0 when everything passed.
 
 const { app, BrowserWindow, clipboard, ClipboardItem } = require("electron");
@@ -54,7 +55,7 @@ async function until(what, fn, ms) {
 const hitsFor = (r) => (Array.isArray(r) ? r : Array.isArray(r?.hits) ? r.hits : []);
 const loadedPage = (w) => w && !w.isDestroyed() && !w.webContents.isLoading() && w.webContents.getURL() !== "";
 
-async function run({ engine, getWin, getLauncher, toggleLauncher, extras }) {
+async function run({ engine, getWin, getLauncher, toggleLauncher, extras, notch }) {
   const out = { platform: process.platform, arch: process.arch, version: app.getVersion(), packaged: app.isPackaged, checks: {}, info: {} };
   const check = async (name, fn) => {
     const t = Date.now();
@@ -184,6 +185,8 @@ async function run({ engine, getWin, getLauncher, toggleLauncher, extras }) {
       w.destroy();
       return true;
     });
+    // The notch is off by default: its page is opened for the check only.
+    await check("notch page loads", () => notch.smokeCheck());
     await delay(1500);
     out.info.loaded = [...loaded.keys()];
     await finish();

@@ -291,6 +291,7 @@ html.glass mark { background: light-dark(color-mix(in srgb, var(--accent) 20%, t
 .welcome #wfolders { list-style: none; margin: 0; padding: 0; }
 .wnote { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--soft); }
 .wnote svg { flex: none; color: var(--accent); margin-top: 2px; }
+.wnote[hidden] { display: none; }
 .wactions { display: none; }
 body.welcoming .wactions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: flex-end; align-items: center; gap: 18px;
   padding: 14px max(24px, calc((100% - 600px) / 2)); background: var(--bg); box-shadow: 0 -1px 0 var(--sel-strong); }

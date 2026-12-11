@@ -1249,6 +1249,9 @@ window.tansu.onLauncherShown(async () => {
   if (q.value.trim()) void searchFiles();
 });
 
+// A search handed over from the notch.
+window.tansu.onSetQuery((v) => { q.value = v; q.dispatchEvent(new Event("input")); q.focus(); });
+
 applyLang();
 document.body.dataset.mode = "root";
 $("barIcon").append(ic("Search", 19));

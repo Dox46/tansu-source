@@ -4,6 +4,7 @@
 import { SET, type SetKey } from "./i18n-settings";
 import { X, type XKey } from "./i18n-extras";
 import { LIVE, type LiveKey } from "./i18n-live";
+import { NOTCH, type NotchKey } from "./i18n-notch";
 
 export type Key =
   | "placeholder" | "folders" | "foldersHint" | "addFolder" | "rescan" | "remove" | "language"
@@ -12,7 +13,7 @@ export type Key =
   | "meaningFailed" | "embedding" | "page" | "nameOnly" | "open" | "reveal" | "byName" | "byMeaning" | "settings";
 
 type Dict = Record<Key, string>;
-export type AnyKey = Key | MoreKey | NewKey | OcrKey | LikeKey | LicKey | NavKey | LibKey | DrwKey | ScanKey | SetKey | XKey | LiveKey;
+export type AnyKey = Key | MoreKey | NewKey | OcrKey | LikeKey | LicKey | NavKey | LibKey | DrwKey | ScanKey | SetKey | XKey | LiveKey | NotchKey;
 
 const en: Dict = {
   settings: "Settings",
@@ -2877,7 +2878,7 @@ export function pickLang(saved: string | null): string {
 }
 
 export function translator(lang: string) {
-  const d: Record<string, string> = { ...en, ...moreEn, ...(LANGS[lang]?.dict ?? {}), ...(MORE[lang] ?? {}), ...NEW.en, ...(NEW[lang] ?? {}), ...OCR.en, ...(OCR[lang] ?? {}), ...LIKE.en, ...(LIKE[lang] ?? {}), ...LIC.en, ...(LIC[lang] ?? {}), ...NAV.en, ...(NAV[lang] ?? {}), ...LIB.en, ...(LIB[lang] ?? {}), ...DRW.en, ...(DRW[lang] ?? {}), ...SCAN.en, ...(SCAN[lang] ?? {}), ...SET.en, ...(SET[lang] ?? {}), ...X.en, ...(X[lang] ?? {}), ...LIVE.en, ...(LIVE[lang] ?? {}) };
+  const d: Record<string, string> = { ...en, ...moreEn, ...(LANGS[lang]?.dict ?? {}), ...(MORE[lang] ?? {}), ...NEW.en, ...(NEW[lang] ?? {}), ...OCR.en, ...(OCR[lang] ?? {}), ...LIKE.en, ...(LIKE[lang] ?? {}), ...LIC.en, ...(LIC[lang] ?? {}), ...NAV.en, ...(NAV[lang] ?? {}), ...LIB.en, ...(LIB[lang] ?? {}), ...DRW.en, ...(DRW[lang] ?? {}), ...SCAN.en, ...(SCAN[lang] ?? {}), ...SET.en, ...(SET[lang] ?? {}), ...X.en, ...(X[lang] ?? {}), ...LIVE.en, ...(LIVE[lang] ?? {}), ...NOTCH.en, ...(NOTCH[lang] ?? {}) };
   return (k: AnyKey, vars: Record<string, string | number> = {}) =>
     (d[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => String(vars[v] ?? ""));
 }

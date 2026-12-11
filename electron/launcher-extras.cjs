@@ -21,6 +21,7 @@ const LINUX = process.platform === "linux";
 
 let getLauncher = () => null;
 let getMain = () => null;
+let onClipChanged = () => {};
 const sendToLauncher = (channel, ...args) => {
   const l = getLauncher();
   if (l && !l.isDestroyed()) l.webContents.send(channel, ...args);
@@ -499,6 +500,7 @@ const clip = {
   changed() {
     this.save();
     sendToLauncher("lx-clip-changed");
+    onClipChanged();
   },
 
   async tick(prime) {
@@ -725,9 +727,10 @@ async function pasteIntoFront() {
   return "copied";
 }
 
-function register({ handle, BAR, launcher, main }) {
+function register({ handle, BAR, launcher, main, onClipChanged: clipHook }) {
   getLauncher = launcher;
   getMain = main;
+  if (clipHook) onClipChanged = clipHook;
 
   handle("lx-prefs", BAR, () => ({ ...readPrefs(), engines: WEB_ENGINES, languages: systemLanguages(), pausedUntil: privacy.pausedTill() }));
   handle("lx-set-prefs", BAR, (_e, patch) => writePrefs(patch));

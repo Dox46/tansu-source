@@ -20,6 +20,7 @@ const DEV_URL = process.env.TANSU_DEV_URL;
 const MAC = process.platform === "darwin";
 const LINUX = process.platform === "linux";
 const platform = require("./platform.cjs");
+const notch = require("./notch.cjs");
 // CI smoke test of the packaged app (see electron/smoke.cjs); off otherwise.
 const smoke = process.env.TANSU_SMOKE ? require("./smoke.cjs").attach() : null;
 // Under Wayland, global shortcuts go through the desktop portal (GNOME 48+,
@@ -100,6 +101,7 @@ let restoreCheck = true;
 let restoring = false;
 let lastRepaired = null;
 function onEngineState(s) {
+  notch.onState(s);
   const stats = s?.stats;
   setRoots(stats);
   if (!stats || !Array.isArray(stats.roots) || restoring) return;
@@ -266,8 +268,10 @@ const engine = {
       restoreCheck = true;
       applyPause();
       void refreshRoots();
+      notch.onEngineReady();
       return;
     }
+    if (msg.event) return notch.onEngineEvent(msg);
     const p = this.pending.get(msg.id);
     if (!p) return;
     this.pending.delete(msg.id);
@@ -561,6 +565,7 @@ function senderOf(e) {
   if (win && !win.isDestroyed() && e.sender === win.webContents) return "main";
   if (launcher && !launcher.isDestroyed() && e.sender === launcher.webContents) return "launcher";
   if (peek && !peek.isDestroyed() && e.sender === peek.webContents) return "peek";
+  if (notch.senderIs(e)) return "notch";
   return null;
 }
 
@@ -581,6 +586,7 @@ const ENGINE_METHODS = {
     "tag_rename", "tag_delete", "semantic_enable", "lib_export", "lib_import"]),
   launcher: new Set(["search", "preview", "state", "transcribe"]),
   peek: new Set(["preview", "state"]),
+  notch: new Set(["search", "state"]),
 };
 const FOLDER_CHANGES = new Set(["add_folder", "remove_folder", "exclude_folder", "include_folder"]);
 
@@ -880,8 +886,37 @@ handle("tray-labels", MAIN, (_e, labels) => {
   updateTray();
 });
 const SHARED_WITH_MAIN = new Set(["lx-prefs", "lx-set-prefs", "lx-clip-clear", "lx-clip-pause", "lx-clip-list", "lx-clip-import"]);
-const handleBar = (channel, who, fn) => handle(channel, SHARED_WITH_MAIN.has(channel) ? [...who, "main"] : who, fn);
-require("./launcher-extras.cjs").register({ handle: handleBar, BAR, launcher: () => launcher, main: () => win });
+const SHARED_WITH_NOTCH = new Set(["lx-prefs", "lx-clip-list", "lx-clip-thumb", "lx-clip-copy"]);
+const handleBar = (channel, who, fn) => handle(channel, [
+  ...who, ...(SHARED_WITH_MAIN.has(channel) ? ["main"] : []), ...(SHARED_WITH_NOTCH.has(channel) ? ["notch"] : []),
+], fn);
+require("./launcher-extras.cjs").register({
+  handle: handleBar, BAR, launcher: () => launcher, main: () => win,
+  onClipChanged: () => notch.getWindow()?.webContents.send("notch-clip-changed"),
+});
+
+// The notch hands a search over to the quick bar, typed in.
+function handoff(query) {
+  if (!launcher) createLauncher();
+  const go = () => launcher.webContents.send("set-query", query);
+  if (!launcher.isVisible()) toggleLauncher();
+  else launcher.focus();
+  if (launcher.webContents.isLoading()) launcher.webContents.once("did-finish-load", () => setTimeout(go, 50));
+  else setTimeout(go, 50);
+}
+// Development aid for TANSU_SHOT_NOTCH: the Settings page of the notch.
+async function shotSettings(file) {
+  if (!win) createWindow();
+  win.show();
+  if (win.webContents.isLoading()) await new Promise((r) => win.webContents.once("did-finish-load", r));
+  await new Promise((r) => setTimeout(r, 2500));
+  await win.webContents.executeJavaScript(`document.getElementById("settingsBtn").click(); document.querySelector('[data-sec="notch"]').click();`);
+  await new Promise((r) => setTimeout(r, 1200));
+  fs.writeFileSync(file, (await win.webContents.capturePage()).toPNG());
+}
+notch.register({
+  handle, engine, readPrefs, writePrefs, loadPage, preferences, guardNavigation, senderOf, isServable, platform, summon, handoff, shotSettings,
+});
 
 const firstLine = (e) => String(e?.message ?? e).split(/\r?\n/)[0];
 const RELEASES_URL = "https://github.com/Dox46/tansu/releases/latest";
@@ -1177,12 +1212,13 @@ if (!app.requestSingleInstanceLock()) {
     if (!process.env.TANSU_SHOT) createTray();
     if (process.env.TANSU_SHOT_LAUNCHER) return launcherShot();
     if (!process.env.TANSU_SHOT && !smoke) updates.init();
+    if (process.env.TANSU_SHOT_NOTCH) return;
     createWindow();
     createLauncher();
     bindFirstFreeShortcut();
     try { globalShortcut.register(VOICE_SHORTCUT, voiceShortcut); } catch { /* taken, or not allowed here */ }
     bindItemKeys();
-    smoke?.run({ engine, getWin: () => win, getLauncher: () => launcher, toggleLauncher, extras: require("./launcher-extras.cjs") });
+    smoke?.run({ engine, getWin: () => win, getLauncher: () => launcher, toggleLauncher, extras: require("./launcher-extras.cjs"), notch });
     // macOS has no title bar overlay (its buttons are drawn by the system).
     nativeTheme.on("updated", () => {
       if (!MAC) win?.setTitleBarOverlay(overlay());

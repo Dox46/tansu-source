@@ -518,6 +518,18 @@ impl Service {
                 }
                 Value::Null
             }
+            "media_watch" => {
+                crate::notch::watch_media(p.get("on").and_then(Value::as_bool).unwrap_or(false))?;
+                Value::Null
+            }
+            "media_cmd" => {
+                crate::notch::media_cmd(&s("cmd")?)?;
+                Value::Null
+            }
+            "fullscreen_watch" => {
+                crate::notch::watch_fullscreen(p.get("on").and_then(Value::as_bool).unwrap_or(false));
+                Value::Null
+            }
             "pause_watch" => {
                 if let Some(on) = p.get("fullscreen").and_then(Value::as_bool) {
                     self.set_pause(|g| {
@@ -835,6 +847,11 @@ fn open_or_repair(path: &std::path::Path) -> Result<(rusqlite::Connection, bool)
 }
 
 #[cfg(windows)]
+pub(crate) fn fullscreen_now() -> bool {
+    fullscreen_app()
+}
+
+#[cfg(windows)]
 fn fullscreen_app() -> bool {
     use windows::Win32::UI::Shell::{SHQueryUserNotificationState, QUNS_BUSY, QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN};
     // SAFETY: takes no input and only writes the value it returns.
@@ -881,6 +898,15 @@ pub fn serve(data_dir: PathBuf) -> Result<()> {
         std::thread::Builder::new().name("fullscreen".into()).spawn(move || fs.watch_fullscreen())?;
     }
     let out = Arc::new(Mutex::new(std::io::stdout()));
+    {
+        let out = out.clone();
+        crate::notch::set_emitter(move |v| {
+            if let Ok(mut o) = out.lock() {
+                let _ = writeln!(o, "{v}");
+                let _ = o.flush();
+            }
+        });
+    }
     {
         let mut o = out.lock().map_err(|_| anyhow!("stdout"))?;
         writeln!(o, "{}", json!({"event": "ready"}))?;
