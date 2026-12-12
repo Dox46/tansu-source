@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Centre of the ring in the original 736x1308 artwork. The drips hang below it,
 # so centring on the whole symbol would push the ring up.
 RING_X, RING_Y = 378, 634
-FULL_SIDE = 640   # ring plus the drips
-TIGHT_SIDE = 400  # ring only, for sizes where the drips turn to noise
+FULL_SIDE = 440   # ring plus the top of the drips
+TIGHT_SIDE = 340  # ring only, for sizes where the drips turn to noise
 
 
 def crop(src: Image.Image, side: int) -> Image.Image:

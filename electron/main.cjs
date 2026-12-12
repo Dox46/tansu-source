@@ -363,8 +363,10 @@ function createWindow() {
     else if (!hidden || shownOnce) win.show();
     shownOnce = true;
   });
-  // Development aid: TANSU_SHOT=<png> [TANSU_SHOT_QUERY=<text>] saves a picture of the window and quits.
+  // Development aid: TANSU_SHOT=<png> [TANSU_SHOT_QUERY=<text>] [TANSU_SHOT_SIZE=<w>x<h>] saves a picture of the window and quits.
   if (process.env.TANSU_SHOT) {
+    const size = /^(\d+)x(\d+)$/.exec(process.env.TANSU_SHOT_SIZE || "");
+    if (size) win.setSize(Number(size[1]), Number(size[2]));
     win.webContents.once("did-finish-load", () => {
       const query = process.env.TANSU_SHOT_QUERY;
       setTimeout(async () => {

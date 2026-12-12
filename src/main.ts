@@ -2085,24 +2085,28 @@ function showState(s: AppState) {
   else if (p.phase === "indexing") parts.push(t("indexing", { done: nf().format(p.indexed + p.failed), total: nf().format(p.to_index) }));
   else parts.push(t("ready", { n: nf().format(s.stats.docs) }));
   if (s.stats.failed) {
-    const b = document.createElement("button");
-    b.type = "button";
+    // A span, not a button, so a long status line can end in an ellipsis.
+    const b = document.createElement("span");
     b.className = "statlink";
+    b.role = "button";
+    b.tabIndex = 0;
     b.textContent = t("failed", { n: nf().format(s.stats.failed) });
     b.onclick = openProblems;
+    b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProblems(); } };
     parts.push(b);
   }
   if (s.semantic === "loading") parts.push(t("meaningLoading"));
   else if (s.semantic === "failed") parts.push(t("meaningFailed"));
   else if (s.embedding > 0) parts.push(t("embedding", { n: nf().format(s.embedding) }));
-  else if (s.semantic === "ready") parts.push(t("meaningReady"));
   if (s.photos === "loading") parts.push(t("photosPreparing"));
   else if (s.photos === "ready" && s.photos_done < s.photos_total)
     parts.push(t("photosReading", { done: nf().format(s.photos_done), total: nf().format(s.photos_total) }));
-  status.replaceChildren(...parts.map((x) => {
+  // Two lines at most: what Tansu is doing, then everything else.
+  const lines = parts.length > 1 ? [[parts[0]], parts.slice(1)] : [parts];
+  status.replaceChildren(...lines.map((xs) => {
     const l = document.createElement("span");
     l.className = "sline";
-    l.append(x);
+    xs.forEach((x, i) => l.append(...(i ? [" · ", x] : [x])));
     return l;
   }));
   status.title = [...status.children].map((c) => c.textContent).join("  ·  ") + (s.semantic_error ? `

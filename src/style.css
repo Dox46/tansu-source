@@ -384,7 +384,7 @@ html.glass body.welcoming .wactions { background: light-dark(#f4f4f2, #0a0a0b); 
 ::highlight(find) { background-color: rgb(250 190 60 / .38); color: inherit; }
 ::highlight(find-now) { background-color: rgb(250 170 30); color: #111; }
 
-.statlink { background: transparent; padding: 0; border-radius: 4px; font: inherit; color: inherit; display: inline; }
+.statlink { background: transparent; padding: 0; border-radius: 4px; font: inherit; color: inherit; display: inline; cursor: pointer; }
 .statlink:hover { background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* A file on a drive that is not connected now. */
@@ -484,8 +484,12 @@ body.app.resizing { cursor: col-resize; user-select: none; }
 .sbpill:hover { background: var(--sel-strong); color: var(--ink); }
 .sbpill.on { background: var(--accent); color: light-dark(#fff, #06140d); }
 .sbpill.on small { color: inherit; opacity: .85; }
-.sb-foot { padding: 10px 12px 12px 16px; display: grid; gap: 6px; }
-.sb-tools { display: flex; justify-content: flex-end; gap: 2px; }
+.sb-foot { padding: 8px 10px 10px 14px; display: flex; align-items: center; gap: 4px; }
+.sb-foot .statusline { flex: 1; align-items: center; }
+.sb-foot #pauseBtn { margin-top: 0; }
+/* Two short lines at most; the full text is in the tooltip. */
+.sb-foot #status { gap: 0; }
+.sb-tools { display: flex; flex: none; gap: 0; }
 .sb-tools .iconbtn { color: var(--faint); }
 
 /* Indexing status: lines in the sidebar, one line under the list. */
@@ -517,7 +521,7 @@ html.glass .sb-over .sidebar { background: light-dark(rgb(246 246 244 / .94), rg
 /* Title bar: the view's name, the search in the middle, date and sort after
    it. Room is kept for the window controls (Windows: right, macOS: left). */
 .shell { grid-column: 2; display: grid; grid-template-rows: 60px minmax(0, 1fr); min-height: 0; min-width: 0; }
-.titlebar { -webkit-app-region: drag; display: grid; grid-template-columns: minmax(150px, 1fr) minmax(220px, 540px) minmax(84px, 1fr); align-items: center; gap: 14px; height: 60px; user-select: none;
+.titlebar { -webkit-app-region: drag; display: grid; grid-template-columns: minmax(150px, 1fr) minmax(220px, 540px) minmax(max-content, 1fr); container-type: inline-size; align-items: center; gap: 14px; height: 60px; user-select: none;
   padding-inline-start: 12px; padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 14px); }
 [dir="rtl"] .titlebar { padding-left: 14px; padding-right: 12px; }
 [dir="rtl"] .sb-off .titlebar, [dir="rtl"] .sb-over .titlebar, [dir="rtl"] .welcoming .titlebar { padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 14px); }
@@ -535,7 +539,7 @@ html.glass .sb-over .sidebar { background: light-dark(rgb(246 246 244 / .94), rg
 .titlebar .field #clearBtn { width: 26px; height: 26px; border-radius: 8px; }
 .titlebar .count { padding-inline-end: 2px; }
 .tb-end { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.tbchip { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; border-radius: 10px; }
+.tbchip { display: inline-flex; align-items: center; flex: none; border-radius: 10px; }
 .tbchip.on { background: var(--accent-soft); }
 .tbbtn { background: transparent; color: var(--soft); height: 32px; padding: 0 10px; gap: 6px; font-size: 12.5px; border-radius: 10px; white-space: nowrap; min-width: 0; }
 .tbbtn:hover { background: var(--sel); color: var(--ink); }
@@ -715,11 +719,14 @@ html.glass .toast { background: light-dark(rgb(246 246 244 / .97), rgb(22 22 24 
   body.pv-open #preview { display: block; position: fixed; inset-block: 12px; inset-inline-end: 12px; width: min(460px, calc(100vw - 48px)); z-index: 20;
     background: light-dark(#f1f1ee, #111112); box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
   .pv-close { display: inline-flex; color: var(--soft); flex: none; }
-  .titlebar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  /* The search field keeps a usable width; the view title gives way first. */
+  .titlebar { grid-template-columns: minmax(0, auto) minmax(180px, 1fr) auto; gap: 10px; }
+  .tb-start { min-width: 0; }
   .viewtitle { max-width: 22vw; }
   .tblabel { display: none; }
 }
-@media (max-width: 1180px) { .tbchip:not(.on) .tblabel { display: none; } }
+/* Labels never get cut: below this width an idle menu shows its icon only. */
+@container (max-width: 900px) { .tbchip:not(.on) .tblabel { display: none; } }
 
 /* First run: only the welcome. */
 body.welcoming .sidebar, body.welcoming .tb-end, body.welcoming #sbToggle, body.welcoming .viewtitle, body.welcoming .split, body.welcoming .titlebar .field { visibility: hidden; }
@@ -786,6 +793,7 @@ dialog.setframe .vw-title h2 { font: 500 19px/1.3 var(--serif); }
 .srow.tall { align-items: start; }
 .srow.tall > span:first-child { padding-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .set-sec { animation: none; } }
+@media (max-width: 700px) { .viewtitle { display: none; } }
 @media (max-width: 760px) {
   .set-body { grid-template-columns: 64px minmax(0, 1fr); }
   .set-nav { padding-inline: 10px 4px; }
