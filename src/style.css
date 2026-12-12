@@ -212,7 +212,7 @@ select { font: inherit; padding: 8px 12px; border-radius: 10px; border: 0; backg
 .srow + .srow, #roots + .srow { box-shadow: inset 0 1px 0 var(--sel-strong); }
 .srow > span:first-child { display: flex; color: var(--soft); }
 .stext { display: grid; gap: 2px; }
-.stext > span { font-size: 13.5px; }
+.stext > span { font-size: 13.5px; overflow-wrap: anywhere; }
 .stext small { font-size: 12px; color: var(--soft); line-height: 1.5; overflow-wrap: anywhere; }
 .stext small:empty { display: none; }
 .srow button:not(.iconbtn):not(.switch) { padding: 7px 13px; font-size: 12.5px; }
@@ -263,8 +263,17 @@ html.glass mark { background: light-dark(color-mix(in srgb, var(--accent) 20%, t
 #excludedList { list-style: none; margin: 0; padding: 0; }
 
 /* What's new */
-#news { width: min(560px, 92vw); max-height: 84vh; }
-#news .sheet { max-height: 84vh; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+/* A dialog never grows under the window's caption buttons, and a long one
+   scrolls inside, below its title, so the scroll bar keeps clear of the
+   rounded corners. */
+:root { --dlg-max: calc(min(84vh, 100vh - 2 * env(titlebar-area-height, 0px) - 8px) / var(--z, 1)); }
+dialog:not(.viewer) { max-height: var(--dlg-max); }
+#help, #why { overflow: hidden; }
+#help .sheet, #why .sheet { max-height: var(--dlg-max); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.sheetscroll { display: grid; gap: 18px; align-content: start; min-height: 0; overflow-y: auto; margin-inline-end: -10px; padding-inline-end: 10px;
+  scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / .28) transparent; }
+#news { width: min(560px, 92vw); max-height: var(--dlg-max); }
+#news .sheet { max-height: var(--dlg-max); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
 #newsList { overflow-y: auto; margin-inline-end: -10px; padding-inline-end: 10px; }
 .news { display: grid; gap: 22px; }
 .news section { display: grid; gap: 8px; }
@@ -290,7 +299,10 @@ html.glass mark { background: light-dark(color-mix(in srgb, var(--accent) 20%, t
 .welcome #wfolders { list-style: none; margin: 0; padding: 0; }
 .wnote { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--soft); }
 .wnote svg { flex: none; color: var(--accent); margin-top: 2px; }
+.wnote > [data-icon] { display: flex; flex: none; }
 .wnote[hidden] { display: none; }
+.wnote.warn { color: var(--text); }
+.wnote.warn svg { color: light-dark(#9a6700, #e8b04b); }
 .wactions { display: none; }
 body.welcoming .wactions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: flex-end; align-items: center; gap: 18px;
   padding: 14px max(24px, calc((100% - 600px) / 2)); background: var(--bg); box-shadow: 0 -1px 0 var(--sel-strong); }
@@ -393,8 +405,8 @@ html.glass body.welcoming .wactions { background: light-dark(#f4f4f2, #0a0a0b); 
 .stext > span .badge.off { font-size: 11px; font-weight: 400; }
 
 /* Files Tansu could not read */
-#problems { width: min(640px, 94vw); max-height: 86vh; }
-#problems .sheet { max-height: 86vh; overflow: hidden; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 14px; }
+#problems { width: min(640px, 94vw); max-height: var(--dlg-max); }
+#problems .sheet { max-height: var(--dlg-max); overflow: hidden; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 14px; }
 .probcounts { display: flex; flex-wrap: wrap; gap: 6px; }
 .probcounts:empty { display: none; }
 .pcount { font-size: 12px; color: var(--soft); background: var(--sunk); padding: 4px 10px; border-radius: 999px; white-space: pre; }
@@ -716,7 +728,7 @@ html.glass .toast { background: light-dark(rgb(246 246 244 / .97), rgb(22 22 24 
 @media (max-width: 899px) {
   .split { grid-template-columns: minmax(0, 1fr); padding-inline-end: 6px; }
   .splitter, #preview { display: none; }
-  body.pv-open #preview { display: block; position: fixed; inset-block: 12px; inset-inline-end: 12px; width: min(460px, calc(100vw - 48px)); z-index: 20;
+  body.pv-open #preview { display: block; position: fixed; inset-block: calc(env(titlebar-area-height, 4px) + 8px) 12px; inset-inline-end: 12px; width: min(460px, calc(100vw - 48px)); z-index: 20;
     background: light-dark(#f1f1ee, #111112); box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
   .pv-close { display: inline-flex; color: var(--soft); flex: none; }
   /* The search field keeps a usable width; the view title gives way first. */
@@ -762,7 +774,8 @@ body.app.welcoming { grid-template-columns: 0 minmax(0, 1fr); }
 .fmenu.palette .swatch:has(.c-none) svg { color: var(--ink); }
 
 .sb-nav, .sb-foot, .split, .welcome .wcol, dialog, .notice, .toast { zoom: var(--z); }
-dialog.viewer { width: calc(80vw / var(--z)); height: calc(86vh / var(--z)); }
+/* Tall enough, but never under the window's caption buttons in a short window. */
+dialog.viewer { width: calc(80vw / var(--z)); height: calc(min(86vh, 100vh - 2 * env(titlebar-area-height, 0px) - 8px) / var(--z)); }
 body.dense #results .hit { min-height: 38px; padding-block: 4px; gap: 12px; margin-bottom: 0; border-radius: 10px; }
 body.dense #results .tile { width: 26px; height: 26px; border-radius: 7px; }
 body.dense #results .tile svg { width: 15px; height: 15px; }
@@ -782,8 +795,10 @@ dialog.setframe .vw-title h2 { font: 500 19px/1.3 var(--serif); }
 .set-nav button:hover { background: var(--sel); color: var(--ink); }
 .set-nav button.on { background: var(--row-sel, var(--accent-soft)); color: var(--ink); font-weight: 500; }
 .set-nav button.on svg { color: var(--accent); }
-.set-nav button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.set-main { overflow-y: auto; padding: 4px 32px 40px 20px; scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / .28) transparent; }
+/* A long section name (German, Russian) takes a second line rather than being cut. */
+.set-nav button { height: auto; min-height: 38px; padding-block: 7px; line-height: 1.3; }
+.set-nav button span { overflow-wrap: break-word; }
+.set-main { container: setmain / inline-size; overflow-y: auto; padding: 4px 32px 40px 20px; scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / .28) transparent; }
 .set-sec { max-width: 760px; display: grid; gap: 10px; animation: rise .2s ease both; }
 .set-sec > h2 { margin: 6px 0 8px; font: 500 22px/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); }
 .set-sec > h3 { margin: 16px 0 0; padding-inline-start: 4px; font-size: 12.5px; font-weight: 500; color: var(--soft); }
@@ -793,11 +808,18 @@ dialog.setframe .vw-title h2 { font: 500 19px/1.3 var(--serif); }
 .srow.tall { align-items: start; }
 .srow.tall > span:first-child { padding-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .set-sec { animation: none; } }
+/* In a narrow window a wide control (menu, choices, keys, a worded button)
+   goes under its label instead of crushing it; switches stay on the side. */
+@container setmain (max-width: 520px) {
+  .set-sec .srow > :nth-child(3):is(.selectwrap, .seg, .swatches, .keyset, .keycaps, .value, button:not(.switch):not(.iconbtn)) { grid-column: 2 / -1; justify-self: start; max-width: 100%; }
+  .set-sec .srow > .seg { flex-wrap: wrap; }
+  .tagrow .rowacts { grid-column: 2 / -1; flex-wrap: wrap; margin-inline-start: -11px; }
+}
 @media (max-width: 700px) { .viewtitle { display: none; } }
 @media (max-width: 760px) {
   .set-body { grid-template-columns: 64px minmax(0, 1fr); }
   .set-nav { padding-inline: 10px 4px; }
-  .set-nav button { justify-content: center; padding: 0; }
+  .set-nav button { justify-content: center; padding: 0; height: 38px; }
   .set-nav button span { display: none; }
 }
 
@@ -848,7 +870,7 @@ html.glass .seg button.on { background: light-dark(#fff, rgb(255 255 255 / .12))
 .tagrow .rowacts { display: flex; align-items: center; gap: 4px; }
 .tagrow .rowacts > button:not(.iconbtn) { padding: 6px 11px; font-size: 12px; background: transparent; color: var(--soft); }
 .tagrow .rowacts > button:not(.iconbtn):hover { background: var(--sel-strong); color: var(--ink); }
-.tagrow .rowacts .selectwrap select { font-size: 12px; font-weight: 400; color: var(--soft); padding: 6px 22px 6px 8px; width: 150px; text-align: start; }
+.tagrow .rowacts .selectwrap select { font-size: 12px; font-weight: 400; color: var(--soft); padding: 6px 22px 6px 8px; width: auto; max-width: 240px; text-align: start; }
 .tagrow input { width: 100%; height: 32px; border: 0; outline: 0; border-radius: 8px; padding: 0 10px; background: var(--field-focus); color: var(--ink); font: 400 13px var(--sans); }
 .tagpal { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 6px; }
 .tagpal button { width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 8px; background: transparent; position: relative; }
@@ -904,9 +926,18 @@ button, .field, .chip, .sbrow, .sbpill, .hit, .lhit { transition: background var
 
 #preview { border-radius: 20px; background-image: var(--sheen-top); box-shadow: var(--inner-light); }
 html.glass #preview { background: var(--sheen-top), var(--sheen); box-shadow: var(--inner-light), 0 10px 34px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .28)); }
+/* In a narrow window the preview floats over the list: an opaque pane, as the dialogs. */
+@media (max-width: 899px) { body.pv-open #preview, html.glass body.pv-open #preview { background: var(--sheen-top), var(--pane); box-shadow: var(--inner-light), var(--deeper); backdrop-filter: blur(30px) saturate(1.5); } }
 .sidebar { background-image: var(--sheen-top); }
 .card { border-radius: 14px; box-shadow: var(--inner-light); }
 html.glass .card, html.glass .field, html.glass .chip.on, html.glass .tile, html.glass .pv-acts > button:not(.primary), html.glass .iconbtn:not(.small), html.glass kbd { box-shadow: var(--inner-light); }
+/* Light theme: raised controls stand on white with a soft drop shadow, so they do
+   not melt into the cream background. Dark keeps its tinted fills. */
+:root { --lift: inset 0 1px 0 light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .09)), 0 1px 2px light-dark(rgb(0 0 0 / .09), transparent), 0 2px 10px light-dark(rgb(0 0 0 / .05), transparent); }
+.ttile:not(.on), .sbpill:not(.on), #results .tile, .hchips .chip, .kindchips .chip:not(.on), .pill.k-known, .pv-mode { background: light-dark(#fff, var(--sel)); box-shadow: var(--lift); }
+.pv-acts:not(.more) > button:not(.primary), html.glass .pv-acts:not(.more) > button:not(.primary) { background: light-dark(#fff, var(--raised)); box-shadow: var(--lift); }
+.card, .field, .iconbtn:not(.small), kbd, html.glass .card, html.glass .field, html.glass .iconbtn:not(.small), html.glass kbd { box-shadow: var(--lift); }
+@media (min-width: 900px) { #preview { box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .06), transparent), 0 10px 40px light-dark(rgb(0 0 0 / .08), transparent); } }
 html.glass .hit.sel, html.glass .lhit.sel, html.glass .field:focus-within { box-shadow: var(--inner-light), var(--deep); }
 
 dialog, .menu, .notice, .sb-over .sidebar { background: var(--sheen-top), var(--pane); box-shadow: var(--inner-light), var(--deeper); }

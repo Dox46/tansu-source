@@ -1,0 +1,63 @@
+{
+ "out": "rec/tmp-light",
+ "size": [
+  1920,
+  1080
+ ],
+ "steps": [
+  {
+   "clear": "main"
+  },
+  {
+   "type": "budget",
+   "ms": 20
+  },
+  {
+   "wait": 2600
+  },
+  {
+   "shot": "rec/stills/app-light.png"
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "tag:Housing rating:>=3",
+   "ms": 20
+  },
+  {
+   "wait": 2600
+  },
+  {
+   "shot": "rec/stills/tags-light.png"
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "lake at sunset",
+   "ms": 20
+  },
+  {
+   "wait": 3500
+  },
+  {
+   "shot": "rec/stills/photos.png"
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "js": "document.getElementById('helpWhy').click();setTimeout(()=>document.getElementById('whyPick').click(),400)"
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "shot": "rec/stills/why-full.png"
+  }
+ ]
+}

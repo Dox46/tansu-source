@@ -1,0 +1,70 @@
+{
+ "out": "rec/quick",
+ "size": [
+  1920,
+  1080
+ ],
+ "steps": [
+  {
+   "launcher": "show"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "rec": "launcher"
+  },
+  {
+   "wait": 700
+  },
+  {
+   "type": "rental",
+   "into": "launcher",
+   "ms": 110
+  },
+  {
+   "wait": 1700
+  },
+  {
+   "clear": "launcher"
+  },
+  {
+   "type": "12*24+7",
+   "into": "launcher",
+   "ms": 110
+  },
+  {
+   "wait": 1600
+  },
+  {
+   "clear": "launcher"
+  },
+  {
+   "type": "3 km to miles",
+   "into": "launcher",
+   "ms": 80
+  },
+  {
+   "wait": 1600
+  },
+  {
+   "clear": "launcher"
+  },
+  {
+   "type": ":",
+   "into": "launcher",
+   "ms": 250
+  },
+  {
+   "type": "party",
+   "into": "launcher",
+   "ms": 130
+  },
+  {
+   "wait": 1900
+  },
+  {
+   "rec": "off"
+  }
+ ]
+}

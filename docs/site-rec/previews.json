@@ -1,0 +1,128 @@
+{
+ "out": "rec/previews",
+ "size": [
+  1920,
+  1080
+ ],
+ "steps": [
+  {
+   "rec": "main"
+  },
+  {
+   "wait": 600
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "rental contract",
+   "ms": 45
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2100
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "Project report Q3",
+   "ms": 45
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2100
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "Budget 2027",
+   "ms": 45
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2100
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "Product roadmap",
+   "ms": 45
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2100
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "forecast",
+   "ms": 45
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2100
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "rec": "off"
+  }
+ ]
+}

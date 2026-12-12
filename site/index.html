@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tansu: find any file by what is inside it</title>
-  <meta name="description" content="Tansu is a free desktop app for Windows, macOS and Linux that finds files by what is inside them, in any language. Everything stays on your computer.">
+  <meta name="description" content="Tansu is a free, open-source desktop app for Windows, macOS and Linux that finds files by what is inside them, in any language. Everything stays on your computer.">
   <link rel="canonical" href="https://dox46.github.io/tansu/">
   <link rel="alternate" hreflang="en" href="https://dox46.github.io/tansu/">
   <link rel="alternate" hreflang="fr" href="https://dox46.github.io/tansu/fr/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tansu">
   <meta property="og:title" content="Tansu: find any file by what is inside it">
-  <meta property="og:description" content="Free, private search for your computer. Words in PDFs, Office files, e-mails, scans and photos, in any language. Nothing leaves your computer.">
+  <meta property="og:description" content="Free, private and open-source search for your computer. Words in PDFs, Office files, e-mails, scans and photos, in any language. Nothing leaves your computer.">
   <meta property="og:url" content="https://dox46.github.io/tansu/">
   <meta property="og:image" content="https://dox46.github.io/tansu/media/og.png">
   <meta property="og:image:width" content="1200">
@@ -42,7 +42,8 @@
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#privacy">Privacy</a>
       <a href="#download">Download</a>
-      <a class="hide-xs" href="https://github.com/Dox46/tansu/releases">Releases</a>
+      <a class="hide-sm" href="#quick">Quick bar</a>
+      <a class="hide-xs" href="https://github.com/Dox46/tansu-source">Source</a>
       <span class="lang">
         <span aria-current="true" lang="en" title="English">EN</span>
         <a href="fr/" hreflang="fr" lang="fr" title="Français">FR</a>
@@ -57,7 +58,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <h1 class="display" id="hero-title">Find any file by what is inside it.</h1>
-      <p class="lede">Tansu reads your documents, e-mails, scans and photos, and finds the one you need from a few words or a description, in any language. It is free, and everything stays on your computer.</p>
+      <p class="lede">Tansu reads your documents, e-mails, scans and photos, and finds the one you need from a few words or a description, in any language. It is free and open source, and everything stays on your computer.</p>
       <div class="actions">
         <a class="button" data-dl href="https://github.com/Dox46/tansu/releases/latest"
            data-win="Download for Windows" data-mac="Download for macOS" data-linux="Download for Linux" data-other="Download Tansu" data-mobile="Download Tansu">
@@ -77,13 +78,13 @@
     <div class="hero-stage dark">
       <div class="wrap">
         <figure class="media">
-          <video muted loop playsinline preload="none" poster="media/hero-poster.webp" width="1920" height="1200"
-                 aria-label="Tansu's main window: a search for a rental contract, the results, and the PDF shown at the page that matched.">
+          <video muted loop playsinline preload="none" poster="media/hero-poster.webp" width="1600" height="900"
+                 aria-label="Tansu in use: “rental contract” is typed, the PDF opens in the large preview, then the window switches from dark to light and searches “budget”.">
             <source src="media/hero.webm" type="video/webm">
             <source src="media/hero.mp4" type="video/mp4">
           </video>
           <button class="playpause" type="button" data-play="Play video" data-pause="Pause video" aria-label="Play video"></button>
-          <div class="placeholder"><span><b>Main window</b>A search, its results, and the matching PDF page in the preview.</span></div>
+          <div class="placeholder"><span><b>Main window</b>A search, its preview, then light mode.</span></div>
         </figure>
       </div>
     </div>
@@ -116,8 +117,8 @@
         </div>
         <div>
           <h3 class="h4">Scans and screenshots</h3>
-          <p>Receipts, whiteboards and scanned contracts, read page by page with the OCR built into Windows.</p>
-          <p class="ext">.png .jpg .tif, scanned PDFs (Windows)</p>
+          <p>Receipts, whiteboards and scanned contracts, read with the text recognition of your system.</p>
+          <p class="ext">.png .jpg .tif, scanned PDFs (Windows, Linux)</p>
         </div>
         <div>
           <h3 class="h4">Photos</h3>
@@ -142,8 +143,8 @@
             <p>Your words are matched against names and text. A multilingual model also finds documents about the same subject, even when they use other words or another language.</p>          </div>
         </div>
         <figure class="media shadow">
-          <img src="media/meaning.webp" width="1600" height="1000" loading="lazy" decoding="async"
-               alt="Results for a search by meaning, with documents that use other words than the query.">
+          <img src="media/meaning.webp" width="1920" height="1080" loading="lazy" decoding="async"
+               alt="A search for “lease agreement for a flat” that finds a rental contract and a French “bail”, matched by meaning.">
           <div class="placeholder"><span><b>Search by meaning</b>Results that match the idea of the query, not its exact words.</span></div>
         </figure>
       </div>
@@ -157,8 +158,8 @@
           </div>
         </div>
         <figure class="media shadow">
-          <img src="media/photos.webp" width="1600" height="1000" loading="lazy" decoding="async"
-               alt="Photos found by the description “lake at sunset”.">
+          <img src="media/photos.webp" width="1920" height="1080" loading="lazy" decoding="async"
+               alt="Photos found by the description “lake at sunset”, in light mode.">
           <div class="placeholder"><span><b>Photo search</b>Pictures found from a short description.</span></div>
         </figure>
       </div>
@@ -167,15 +168,62 @@
         <div>
           <h3 class="h3">Read the words in pictures.</h3>
           <div class="prose">
-            <p>Screenshots, scans and photos of documents are read with the OCR engine built into Windows, and so are scanned PDFs, page by page. A receipt or a whiteboard is found by what is written on it.</p>
-            <p class="small muted">Windows only for now. It runs offline.</p>
+            <p>Screenshots, scans and photos of documents are read offline, so a receipt or a whiteboard is found by what is written on it. Scans open as images, with their recognised text marked as such.</p>
+            <p class="small muted">Windows: the built-in OCR, scanned PDFs included. macOS: the Vision engine, images only. Linux: Tesseract, if it is installed.</p>
           </div>
         </div>
         <figure class="media shadow">
-          <img src="media/ocr.webp" width="1600" height="1000" loading="lazy" decoding="async"
-               alt="A scanned receipt found by a word printed on it, with the word marked.">
+          <img src="media/ocr.webp" width="1920" height="1080" loading="lazy" decoding="async"
+               alt="A scanned receipt found by the words “grocery receipt”, shown as an image with its recognised text below.">
           <div class="placeholder"><span><b>Text in images</b>A scanned receipt found by a word printed on it.</span></div>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- The window -->
+  <section class="section tone" id="window" aria-labelledby="window-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The window</p>
+        <h2 class="h2" id="window-title">Three panes, everything in reach.</h2>
+        <p class="lede">Places, file types, tags and folders on the left. Results in the middle. Every action for the selected file on the right.</p>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <div>
+            <h3 class="h3">Coloured tags, stars and notes.</h3>
+            <div class="prose">
+              <p>Tag any file and give each tag a colour. Rate it from one to five stars, and keep a private note with it. Tags and stars show in the results, and the sidebar lists your tags and your top-rated files.</p>
+              <p class="small muted">Search them too: <code>tag:</code>, <code>rating:</code> and <code>has:note</code>.</p>
+            </div>
+          </div>
+          <figure class="media shadow">
+            <img src="media/tags-light.webp" width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="The search “tag:Housing rating:>=3” finds a rental contract. On the right, its tags Housing, Harbour Street move and Alex Morgan, four stars, and a note.">
+            <div class="placeholder"><span><b>Tags, stars and notes</b>A file with its tags, rating and note.</span></div>
+          </figure>
+        </div>
+        <div class="row flip">
+          <div>
+            <h3 class="h3">Light or dark.</h3>
+            <div class="prose">
+              <p>Tansu follows your system, or stays light or dark as you choose in Settings. Panes are translucent and lit from above, with soft depth and springy motion.</p>
+            </div>
+          </div>
+          <figure class="media shadow">
+            <img src="media/app-light.webp" width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="Tansu in light mode: a search for “budget” with spreadsheets, a report and an e-mail, and the selected workbook's text on the right.">
+            <div class="placeholder"><span><b>Light mode</b>The same window, in light.</span></div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="items" style="margin-top:clamp(4.5rem,9vw,7rem)">
+        <div><h3 class="h4">Live</h3><p>Files are tracked as they change: new and edited files show up within seconds.</p></div>
+        <div><h3 class="h4">Saved searches</h3><p>Keep a search, filters included, and find it in the sidebar.</p></div>
+        <div><h3 class="h4">Settings backup</h3><p>Settings, favourites and saved searches in one file, to restore later or on another computer. Notes go in only if you ask, encrypted with a passphrase.</p></div>
       </div>
     </div>
   </section>
@@ -185,10 +233,11 @@
     <div class="wrap">
       <div class="split">
         <div>
-          <p class="eyebrow">Quick search</p>
-          <h2 class="h2" id="quick-title">One shortcut, over any window.</h2>
+          <p class="eyebrow">Quick bar</p>
+          <h2 class="h2" id="quick-title">One shortcut for files, apps and more.</h2>
           <div class="prose" style="margin-top:1.25rem">
-            <p>Press the shortcut wherever you are, type a few words, press Enter. The bar is only as tall as its results and gets out of the way when you are done.</p>
+            <p>Press the shortcut over any window and type. Besides your files, the bar opens apps, does sums, converts units and time zones, finds emoji and searches the web.</p>
+            <p>Mark favourites, and give any item an alias or a hotkey of its own. Clipboard history is there if you turn it on, and copies from password managers are never kept.</p>
           </div>
         </div>
         <dl class="keys">
@@ -196,17 +245,17 @@
           <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Move through the results and open one.</dd></div>
           <div><dt><kbd>→</kbd></dt><dd>See the selected file large, in a window of its own.</dd></div>
           <div><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Show the file in its folder.</dd></div>
-          <div><dt><kbd>Tab</kbd></dt><dd>Continue in the main window.</dd></div>
+          <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Every action for the selected item.</dd></div>
         </dl>
       </div>
       <figure class="media">
-        <video muted loop playsinline preload="none" poster="media/quick-poster.webp" width="1920" height="1200"
-               aria-label="The quick-search bar opened over a desktop. A few words are typed, then the right arrow shows the selected file large.">
+        <video muted loop playsinline preload="none" poster="media/quick-poster.webp" width="1280" height="720"
+               aria-label="The quick bar finds a rental contract, works out 12 × 24 + 7, converts 3 km to miles and searches emoji for “party”.">
           <source src="media/quick.webm" type="video/webm">
           <source src="media/quick.mp4" type="video/mp4">
         </video>
         <button class="playpause" type="button" data-play="Play video" data-pause="Pause video" aria-label="Play video"></button>
-        <div class="placeholder"><span><b>Quick-search bar</b>Opened over the desktop, then the large preview with the right arrow.</span></div>
+        <div class="placeholder"><span><b>Quick bar</b>Opened over the desktop, then the large preview with the right arrow.</span></div>
       </figure>
     </div>
   </section>
@@ -217,17 +266,17 @@
       <div class="section-head">
         <p class="eyebrow">Previews</p>
         <h2 class="h2" id="previews-title">See the file as it looks, before you open it.</h2>
-        <p class="lede">The preview beside the results shows the real thing, at the place your words were found. Switch to Text to see every match marked.</p>
+        <p class="lede">Press Preview and the file opens in a large frame, as it really looks, at the place your words were found. Switch to Text to see every match marked.</p>
       </div>
 
       <figure class="media shadow">
-        <video muted loop playsinline preload="none" poster="media/previews-poster.webp" width="1920" height="1200"
-               aria-label="Going through results: a PDF page, a Word document, a spreadsheet, slides and code in colour, each in the preview.">
+        <video muted loop playsinline preload="none" poster="media/previews-poster.webp" width="1600" height="900"
+               aria-label="Five searches, each opened in the preview frame: a PDF, a Word report, a spreadsheet, slides and a TypeScript file in colour.">
           <source src="media/previews.webm" type="video/webm">
           <source src="media/previews.mp4" type="video/mp4">
         </video>
         <button class="playpause" type="button" data-play="Play video" data-pause="Pause video" aria-label="Play video"></button>
-        <div class="placeholder"><span><b>Previews</b>A PDF, a Word document, a spreadsheet, slides and code, one after the other.</span></div>
+        <div class="placeholder"><span><b>Preview frame</b>A PDF, a Word document, a spreadsheet, slides and code.</span></div>
       </figure>
 
       <div class="items" style="margin-top:clamp(3rem,6vw,4.5rem)">
@@ -248,32 +297,53 @@
           <li><kbd>Ctrl</kbd> <kbd>F</kbd> finds words in the file shown, and Enter goes to the next one.</li>
           <li><strong>Similar files</strong> shows documents about the same subject, in any language, and pictures that look alike. Copies of the same file come first.</li>
           <li><strong>Search in this folder</strong> keeps your words and looks only where that file is.</li>
-          <li><strong>Pin</strong> the files you come back to: they stay at the top of the start screen, next to recent files and searches.</li>
+          <li><strong>Save</strong> the files you come back to: they are listed under Saved, next to recent files and searches.</li>
           <li><strong>Drag a result</strong> into an e-mail, a chat or a folder to drop the file itself.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Filters -->
-  <section class="section" style="padding-top:0" aria-labelledby="filters-title">
+  <!-- Search syntax -->
+  <section class="section" id="syntax" style="padding-top:0" aria-labelledby="filters-title">
     <div class="wrap row">
       <div>
-        <p class="eyebrow">Filters</p>
+        <p class="eyebrow">Search syntax</p>
         <h2 class="h3" id="filters-title">Narrow it down as you type.</h2>
         <div class="prose">
-          <p>Filter by type and date with a click, or add operators to the search box. They are the same in every interface language.</p>
+          <p>Filter by type and date with a click, or write it in the search box. Space means and, <code>OR</code> means or, quotes keep an exact phrase, and a minus leaves something out. Operators are the same in every interface language.</p>
         </div>
-        <p class="ops" aria-label="Operators"><code>type:</code> <code>ext:</code> <code>modified:</code> <code>size:</code> <code>in:</code> <code>name:</code> <code>content:</code> <code>-word</code></p>
+        <p class="ops" aria-label="Operators"><code>OR</code> <code>"…"</code> <code>( )</code> <code>-word</code> <code>type:</code> <code>ext:</code> <code>modified:</code> <code>created:</code> <code>size:</code> <code>in:</code> <code>name:</code> <code>content:</code> <code>tag:</code> <code>rating:</code> <code>has:</code></p>
       </div>
       <div class="query">
         <dl>
           <div><dt><code>invoice ext:pdf modified:30d</code></dt><dd>PDF invoices changed in the last 30 days.</dd></div>
+          <div><dt><code>(invoice OR receipt) -draft "net margin"</code></dt><dd>Invoices or receipts with the exact phrase, leaving out drafts.</dd></div>
+          <div><dt><code>tag:clients rating:&gt;=4 -has:note</code></dt><dd>Files tagged clients, rated four stars or more, with no note.</dd></div>
+          <div><dt><code>type:sheet created:2026-01..2026-03</code></dt><dd>Spreadsheets created from January to March 2026.</dd></div>
           <div><dt><code>type:sheet size:&gt;2mb in:"Clients/2026"</code></dt><dd>Spreadsheets over 2 MB in a Clients/2026 folder.</dd></div>
-          <div><dt><code>report -draft name:budget</code></dt><dd>Reports with “budget” in the name, leaving out drafts.</dd></div>
-          <div><dt><code>type:email content:"net margin"</code></dt><dd>Saved e-mails that contain the exact phrase.</dd></div>
         </dl>
       </div>
+    </div>
+  </section>
+
+  <!-- Tansu Island -->
+  <section class="section dark" id="island" aria-labelledby="island-title">
+    <div class="wrap row flip">
+      <div>
+        <p class="eyebrow">Tansu Island · Windows</p>
+        <h2 class="h2" id="island-title">A dynamic island at the top of the screen.</h2>
+        <div class="prose" style="margin-top:1.25rem">
+          <p>Music with lyrics, timers, weather, clipboard, notes, calendar, a file shelf and more, in a pill that opens when you need it.</p>
+          <p>It is off until you turn it on in Settings, then starts and stops with Tansu.</p>
+          <p class="small muted">Windows 10 and 11. Tansu Island is based on <a href="https://github.com/Fuwni/dynamic-island-windows">Atoll</a> by mykolaichechelnytskyi, under the MIT licence. The pictures are Atoll's own screenshots.</p>
+        </div>
+      </div>
+      <figure class="media">
+        <img src="media/island.webp" width="1600" height="900" loading="lazy" decoding="async"
+             alt="Two island panels from Atoll's screenshots: a music player with lyrics beside it, and a Pomodoro timer at 24:59.">
+        <div class="placeholder"><span><b>Tansu Island</b>The music and timer panels.</span></div>
+      </figure>
     </div>
   </section>
 
@@ -292,7 +362,7 @@
             <li>Your files, and the text Tansu reads in them.</li>
             <li>The index, in Tansu's data folder.</li>
             <li>Your recent searches and files. Clear forgets them.</li>
-            <li>Text read from images: the Windows OCR engine works offline.</li>
+            <li>Text read from images: your system's text recognition works offline.</li>
           </ul>
         </div>
         <div class="fact">
@@ -309,7 +379,7 @@
           <p>This website has no cookies and no analytics. It asks GitHub for the latest version, to link the right file.</p>
         </div>
       </div>
-      <p class="small muted" style="margin-top:2rem">Apart from these downloads and the update check, Tansu makes no network requests: no telemetry, no crash reports, no account.</p>
+      <p class="small muted" style="margin-top:2rem">Apart from these downloads and the update check, Tansu makes no network requests: no telemetry, no crash reports, no account. A web search from the quick bar opens your browser. Tansu Island, if you turn it on, goes online only for the features you use, such as weather (Open-Meteo) and lyrics (LRCLIB).</p>
     </div>
   </section>
 
@@ -363,7 +433,7 @@
             </div>
           </div>
           <figure class="media shadow">
-            <img src="media/why.webp" width="1600" height="1000" loading="lazy" decoding="async"
+            <img src="media/why.webp" width="1440" height="810" loading="lazy" decoding="async"
                  alt="The “Why can't I find a file?” window explaining that a file is in an excluded folder, with a button to include it.">
             <div class="placeholder"><span><b>Why can't I find a file?</b>The explanation for one file, with the fix.</span></div>
           </figure>
@@ -376,7 +446,7 @@
             </div>
           </div>
           <figure class="media shadow">
-            <img src="media/unreadable.webp" width="1600" height="1000" loading="lazy" decoding="async"
+            <img src="media/unreadable.webp" width="1440" height="810" loading="lazy" decoding="async"
                  alt="The list of files that could not be read, each with its reason and buttons to open it, show it in its folder or try again.">
             <div class="placeholder"><span><b>Files that could not be read</b>Each with its reason, and Try again.</span></div>
           </figure>
@@ -395,13 +465,28 @@
     </div>
   </section>
 
+  <!-- Open source -->
+  <section class="section" id="source" aria-labelledby="source-title">
+    <div class="wrap row">
+      <div>
+        <p class="eyebrow">Open source</p>
+        <h2 class="h2" id="source-title">Free, and open to read.</h2>
+      </div>
+      <div class="prose">
+        <p>Tansu's code is public under the GNU General Public License v3.0. You can read it, build it, change it and share it, as long as what you share stays open too.</p>
+        <p><a class="link-arrow" href="https://github.com/Dox46/tansu-source">Source code on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        <p class="small muted">The open-source components Tansu includes keep their own licences; they are listed in the app, in Settings.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Download -->
   <section class="section" id="download" aria-labelledby="download-title">
     <div class="wrap">
       <div class="download-head section-head" style="max-width:none">
         <div>
           <h2 class="h2" id="download-title">Download Tansu</h2>
-          <p class="lede" style="margin-top:1rem">Free for personal and professional use. No account, no ads.</p>
+          <p class="lede" style="margin-top:1rem">Free for personal and professional use. No account, no ads. Open source under GPL-3.0.</p>
         </div>
         <p class="version" data-version data-template="Version {v}, released {d}" hidden></p>
       </div>
@@ -427,7 +512,7 @@
             </details>
           </div>
           <ol class="steps">
-            <li>Open <strong>Tansu-Setup.exe</strong> and follow the installer.</li>
+            <li>Open <strong>Tansu-Setup-<var>version</var>.exe</strong> and follow the installer.</li>
             <li>Tansu is not code-signed yet, so SmartScreen may say “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
             <li>Choose the folders Tansu may read. Then press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> anywhere to search.</li>
           </ol>
@@ -501,7 +586,8 @@
         <h2 class="h2" id="limits-title">What Tansu doesn't do, yet.</h2>
       </div>
       <ul class="limits">
-        <li><h3 class="h4">Read text in images on macOS and Linux</h3><p>OCR uses the engine built into Windows. On macOS and Linux, pictures are found by name, and by description when photo search is on.</p></li>
+        <li><h3 class="h4">Read every scan on every system</h3><p>On macOS, text in images is read, but scanned PDFs are not. On Linux, text recognition needs Tesseract, and scanned PDFs also need poppler-utils.</p></li>
+        <li><h3 class="h4">Bring the island to macOS and Linux</h3><p>Tansu Island is built on Windows technology and runs on Windows only.</p></li>
         <li><h3 class="h4">Feel equally polished everywhere</h3><p>Tansu is developed and tested on Windows. The macOS and Linux builds come from the same code, but they have been tried far less. Reports help.</p></li>
         <li><h3 class="h4">Come with a signature</h3><p>The builds are not code-signed yet, so Windows and macOS warn on first launch. The steps above show how to go on, and each file's SHA-256 checksum is shown under its button so you can check your download.</p></li>
         <li><h3 class="h4">Search online accounts</h3><p>Tansu searches files on your computer and on drives you connect. Webmail, online documents and cloud-only files are out of reach, except by name. Saved e-mails (.eml, .msg) are searched.</p></li>
@@ -571,7 +657,8 @@
         <ul>
           <li><a href="https://github.com/Dox46/tansu/releases">Releases</a></li>
           <li><a href="https://github.com/Dox46/tansu/releases">What's new</a></li>
-          <li><a href="https://github.com/Dox46/tansu/blob/main/LICENSE">Licence</a></li>
+          <li><a href="https://github.com/Dox46/tansu-source">Source code</a></li>
+          <li><a href="https://github.com/Dox46/tansu/blob/main/LICENSE">Licence: GPL-3.0</a></li>
           <li><a href="https://github.com/Dox46/tansu/issues">Report a problem</a></li>
         </ul>
       </div>
@@ -579,6 +666,8 @@
         <h2>This site</h2>
         <ul>
           <li><a href="#features">Features</a></li>
+          <li><a href="#quick">Quick bar</a></li>
+          <li><a href="#island">Tansu Island</a></li>
           <li><a href="#privacy">Privacy</a></li>
           <li><a href="#download">Download</a></li>
           <li><a href="#faq">Questions</a></li>
@@ -586,7 +675,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Dox46. Free to use; all rights reserved. This site sets no cookies and uses no analytics.</p>
+    <p class="legal">© 2026 Dox46. Free and open source under the GNU GPL v3.0. Tansu Island is based on <a href="https://github.com/Fuwni/dynamic-island-windows">Atoll</a> (MIT). This site sets no cookies and uses no analytics.</p>
   </div>
 </footer>
 </body>

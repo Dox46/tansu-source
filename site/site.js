@@ -225,4 +225,67 @@
 
   // Links without a found file keep pointing at the releases page.
   document.querySelectorAll("[data-asset]:not([href])").forEach((el) => (el.href = RELEASES));
+
+  /* ---------- Motion: glass header, reveal on scroll, tilt, parallax ---------- */
+  // Everything here is decoration: without JS, or with reduced motion, the page is complete and still.
+
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header && header.classList.toggle("is-stuck", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const still = () => reduceMotion.matches;
+
+  // Reveal: blocks rise into place once, as they enter the screen.
+  const revealables = document.querySelectorAll(
+    ".section-head, .row > *, .items > *, .split > *, .facts > *, .platform, .limits li, .faq details, .query, .hero-stage .media, .section > .wrap > .media, .ui-langs"
+  );
+  if ("IntersectionObserver" in window && !still()) {
+    document.documentElement.classList.add("motion");
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target;
+        // Siblings that arrive together come in one after the other.
+        const i = [...el.parentElement.children].indexOf(el);
+        el.style.setProperty("--d", Math.min(i, 5) * 70 + "ms");
+        el.classList.add("is-in");
+        seen.unobserve(el);
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    revealables.forEach((el) => { el.classList.add("reveal"); seen.observe(el); });
+  }
+
+  // Tilt: app shots lean a little toward the pointer, then spring back.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".media").forEach((m) => {
+      m.addEventListener("pointermove", (e) => {
+        if (still()) return;
+        const r = m.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        m.style.setProperty("--rx", (-y * 3).toFixed(2) + "deg");
+        m.style.setProperty("--ry", (x * 4).toFixed(2) + "deg");
+        m.classList.add("is-tilting");
+      });
+      m.addEventListener("pointerleave", () => {
+        m.style.setProperty("--rx", "0deg");
+        m.style.setProperty("--ry", "0deg");
+        m.classList.remove("is-tilting");
+      });
+    });
+  }
+
+  // Parallax: the hero shot drifts up slightly slower than the page.
+  const stage = document.querySelector(".hero-stage .media");
+  if (stage) {
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      if (still()) return stage.style.removeProperty("--py");
+      const y = Math.min(window.scrollY, window.innerHeight);
+      stage.style.setProperty("--py", (y * -0.06).toFixed(1) + "px");
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  }
 })();

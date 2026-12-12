@@ -8,6 +8,7 @@ const en = {
   islandSettingsHint: "Themes, widgets, music and everything else the island does.",
   islandOpen: "Open island settings",
   islandMissing: "The island is not part of this copy of Tansu.",
+  islandBlocked: "Another island is already running on this computer (Atoll, perhaps), so Tansu Island can't start. Quit it, then turn the island on again.",
   islandCredit: "Based on Atoll by mykolaichechelnytskyi (MIT).",
 };
 
@@ -21,6 +22,7 @@ const fr: Record<IslandKey, string> = {
   islandSettingsHint: "Thèmes, widgets, musique et tout ce que fait l'île.",
   islandOpen: "Ouvrir les réglages de l'île",
   islandMissing: "L'île n'est pas incluse dans cette copie de Tansu.",
+  islandBlocked: "Une autre île tourne déjà sur cet ordinateur (Atoll, peut-être), Tansu Island ne peut donc pas démarrer. Quittez-la, puis rallumez l'île.",
   islandCredit: "Basée sur Atoll de mykolaichechelnytskyi (MIT).",
 };
 
@@ -32,6 +34,7 @@ const es: Record<IslandKey, string> = {
   islandSettingsHint: "Temas, widgets, música y todo lo demás que hace la isla.",
   islandOpen: "Abrir los ajustes de la isla",
   islandMissing: "La isla no viene en esta copia de Tansu.",
+  islandBlocked: "Ya hay otra isla abierta en este ordenador (quizá Atoll), así que Tansu Island no puede iniciarse. Ciérrala y vuelve a activar la isla.",
   islandCredit: "Basada en Atoll de mykolaichechelnytskyi (MIT).",
 };
 
@@ -43,6 +46,7 @@ const pt: Record<IslandKey, string> = {
   islandSettingsHint: "Temas, widgets, música e tudo o mais que a ilha faz.",
   islandOpen: "Abrir configurações da ilha",
   islandMissing: "A ilha não faz parte desta cópia do Tansu.",
+  islandBlocked: "Outra ilha já está em execução neste computador (talvez o Atoll), por isso o Tansu Island não pode iniciar. Feche-a e ative a ilha de novo.",
   islandCredit: "Baseada no Atoll de mykolaichechelnytskyi (MIT).",
 };
 
@@ -54,6 +58,7 @@ const de: Record<IslandKey, string> = {
   islandSettingsHint: "Designs, Widgets, Musik und alles andere, was die Insel kann.",
   islandOpen: "Einstellungen der Insel öffnen",
   islandMissing: "Die Insel ist in dieser Tansu-Kopie nicht enthalten.",
+  islandBlocked: "Auf diesem Computer läuft bereits eine andere Insel (vielleicht Atoll), daher kann Tansu Island nicht starten. Beenden Sie sie und schalten Sie die Insel erneut ein.",
   islandCredit: "Basiert auf Atoll von mykolaichechelnytskyi (MIT).",
 };
 
@@ -65,6 +70,7 @@ const ru: Record<IslandKey, string> = {
   islandSettingsHint: "Темы, виджеты, музыка и всё остальное, что умеет остров.",
   islandOpen: "Открыть настройки острова",
   islandMissing: "В этой копии Tansu острова нет.",
+  islandBlocked: "На этом компьютере уже работает другой остров (возможно, Atoll), поэтому Tansu Island не может запуститься. Закройте его и снова включите остров.",
   islandCredit: "Основано на Atoll от mykolaichechelnytskyi (MIT).",
 };
 
@@ -76,6 +82,7 @@ const ar: Record<IslandKey, string> = {
   islandSettingsHint: "السمات والأدوات والموسيقى وكل ما تفعله الجزيرة.",
   islandOpen: "فتح إعدادات الجزيرة",
   islandMissing: "الجزيرة غير موجودة في هذه النسخة من Tansu.",
+  islandBlocked: "توجد جزيرة أخرى تعمل بالفعل على هذا الحاسوب (ربما Atoll)، لذا لا يمكن تشغيل Tansu Island. أغلقها ثم شغّل الجزيرة مرة أخرى.",
   islandCredit: "مبنية على Atoll من mykolaichechelnytskyi (MIT).",
 };
 
@@ -87,6 +94,7 @@ const hi: Record<IslandKey, string> = {
   islandSettingsHint: "थीम, विजेट, संगीत और आइलैंड की बाकी सभी चीज़ें।",
   islandOpen: "आइलैंड की सेटिंग्स खोलें",
   islandMissing: "Tansu की इस कॉपी में आइलैंड शामिल नहीं है।",
+  islandBlocked: "इस कंप्यूटर पर पहले से एक और आइलैंड चल रहा है (शायद Atoll), इसलिए Tansu Island शुरू नहीं हो सकता। उसे बंद करें, फिर आइलैंड दोबारा चालू करें।",
   islandCredit: "mykolaichechelnytskyi के Atoll पर आधारित (MIT)।",
 };
 
@@ -98,6 +106,7 @@ const zh: Record<IslandKey, string> = {
   islandSettingsHint: "主题、小组件、音乐以及灵动岛的其他一切。",
   islandOpen: "打开灵动岛设置",
   islandMissing: "此 Tansu 副本不包含灵动岛。",
+  islandBlocked: "这台电脑上已有另一个灵动岛在运行（可能是 Atoll），因此 Tansu Island 无法启动。请先退出它，再重新开启灵动岛。",
   islandCredit: "基于 mykolaichechelnytskyi 的 Atoll（MIT）。",
 };
 
@@ -109,6 +118,7 @@ const ja: Record<IslandKey, string> = {
   islandSettingsHint: "テーマ、ウィジェット、音楽など、アイランドのすべて。",
   islandOpen: "アイランドの設定を開く",
   islandMissing: "この Tansu にはアイランドが含まれていません。",
+  islandBlocked: "このコンピューターでは別のアイランド（Atoll など）がすでに動いているため、Tansu Island を起動できません。そちらを終了してから、もう一度アイランドをオンにしてください。",
   islandCredit: "mykolaichechelnytskyi による Atoll がベース（MIT）。",
 };
 
@@ -120,6 +130,7 @@ const ko: Record<IslandKey, string> = {
   islandSettingsHint: "테마, 위젯, 음악 등 아일랜드의 모든 것.",
   islandOpen: "아일랜드 설정 열기",
   islandMissing: "이 Tansu에는 아일랜드가 포함되어 있지 않습니다.",
+  islandBlocked: "이 컴퓨터에서 이미 다른 아일랜드(Atoll일 수 있음)가 실행 중이라 Tansu Island를 시작할 수 없습니다. 그 앱을 종료한 뒤 아일랜드를 다시 켜세요.",
   islandCredit: "mykolaichechelnytskyi의 Atoll 기반 (MIT).",
 };
 
@@ -131,6 +142,7 @@ const id: Record<IslandKey, string> = {
   islandSettingsHint: "Tema, widget, musik, dan semua hal lain yang dilakukan pulau.",
   islandOpen: "Buka pengaturan pulau",
   islandMissing: "Pulau tidak disertakan dalam salinan Tansu ini.",
+  islandBlocked: "Pulau lain sudah berjalan di komputer ini (mungkin Atoll), jadi Tansu Island tidak bisa dimulai. Tutup pulau itu, lalu nyalakan lagi pulau ini.",
   islandCredit: "Berdasarkan Atoll oleh mykolaichechelnytskyi (MIT).",
 };
 

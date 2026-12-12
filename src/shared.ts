@@ -7,7 +7,7 @@ import {
   FolderLock, Image, Monitor, Music, Video, FileDown, House, ScanText, Shapes, ArrowLeft, FolderX, Mail, Eye, TextSearch, FolderSearch, Pin, PinOff, ChevronUp,
   Pause, Play, BatteryLow, Gamepad2, FileX, FileQuestionMark, FileSearch, RotateCcw, Wrench, Unplug,
   Files, Clock, PanelLeft, ArrowUpDown, ScrollText, Sheet, CodeXml, Star, Tag as TagIcon, Trash, Plus, Bookmark, BookmarkCheck, Maximize2, ListPlus, Ellipsis, Archive, Pencil,
-  Sun, Moon, Palette, SlidersHorizontal, Gauge, Tags, Info, ArrowUp, ArrowDown, Merge, Upload, ClipboardList, Eraser, Globe, ALargeSmall, Rows3, Rows2, History, Hand, Lock, Smile, Calculator, AppWindow, Link, Command, Layers, ListFilter, TextQuote, Sparkles,
+  Sun, Moon, Palette, SlidersHorizontal, Gauge, Tags, Info, ArrowUp, ArrowDown, Merge, Upload, ClipboardList, Eraser, Globe, ALargeSmall, Rows3, Rows2, History, Hand, Lock, Smile, Calculator, AppWindow, Link, Command, Layers, ListFilter, TextQuote, Sparkles, TriangleAlert,
   BookmarkPlus, AtSign, Timer, PanelTop, StickyNote, CloudSun, Ruler, Cpu, Volume2, BatteryMedium, MapPin, type IconNode,
 } from "lucide";
 
@@ -35,7 +35,7 @@ export type UpdateState = {
   url?: string;
 };
 export type Theme = "system" | "light" | "dark";
-export type IslandState = { supported: boolean; installed: boolean; enabled: boolean; running: boolean };
+export type IslandState = { supported: boolean; installed: boolean; enabled: boolean; running: boolean; blocked?: boolean };
 export type VoiceState = "absent" | "downloading" | "available" | "loading" | "ready" | "failed";
 export type AppState = {
   stats: Stats; progress: Progress; semantic: "waiting" | "loading" | "ready" | "failed" | "off"; semantic_error: string; embedding: number;
@@ -127,7 +127,7 @@ const ICONS: Record<string, IconNode> = {
   FolderLock, Image, Monitor, Music, Video, FileDown, House, ScanText, Shapes, ArrowLeft, FolderX, Mail, Eye, TextSearch, FolderSearch, Pin, PinOff, ChevronUp,
   Pause, Play, BatteryLow, Gamepad2, FileX, FileQuestionMark, FileSearch, RotateCcw, Wrench, Unplug,
   Files, Clock, PanelLeft, ArrowUpDown, ScrollText, Sheet, CodeXml, Star, Tag: TagIcon, Trash, Plus, Bookmark, BookmarkCheck, Maximize2, ListPlus, Ellipsis, Archive, Pencil,
-  Sun, Moon, Palette, SlidersHorizontal, Gauge, Tags, Info, ArrowUp, ArrowDown, Merge, Upload, ClipboardList, Eraser, Globe, ALargeSmall, Rows3, Rows2, History, Hand, Lock, Smile, Calculator, AppWindow, Link, Command, Layers, ListFilter, TextQuote, Sparkles,
+  Sun, Moon, Palette, SlidersHorizontal, Gauge, Tags, Info, ArrowUp, ArrowDown, Merge, Upload, ClipboardList, Eraser, Globe, ALargeSmall, Rows3, Rows2, History, Hand, Lock, Smile, Calculator, AppWindow, Link, Command, Layers, ListFilter, TextQuote, Sparkles, TriangleAlert,
   BookmarkPlus, AtSign, Timer, PanelTop, StickyNote, CloudSun, Ruler, Cpu, Volume2, BatteryMedium, MapPin,
 };
 export function icon(name: string, size = 18) {

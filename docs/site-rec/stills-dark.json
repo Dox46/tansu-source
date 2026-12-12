@@ -1,0 +1,78 @@
+{
+ "out": "rec/tmp-dark",
+ "size": [
+  1920,
+  1080
+ ],
+ "steps": [
+  {
+   "clear": "main"
+  },
+  {
+   "type": "rental contract",
+   "ms": 20
+  },
+  {
+   "wait": 2600
+  },
+  {
+   "shot": "rec/stills/app-dark.png"
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2200
+  },
+  {
+   "shot": "rec/stills/preview-frame.png"
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 600
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "lease agreement for a flat",
+   "ms": 20
+  },
+  {
+   "wait": 3500
+  },
+  {
+   "shot": "rec/stills/meaning.png"
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "grocery receipt",
+   "ms": 20
+  },
+  {
+   "wait": 3000
+  },
+  {
+   "shot": "rec/stills/ocr.png"
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "js": "document.querySelector('.statlink').click()"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "rec/stills/unreadable-full.png"
+  }
+ ]
+}

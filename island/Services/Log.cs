@@ -2,7 +2,7 @@ using System.IO;
 
 namespace DynamicIsland.Services;
 
-/// <summary>Tiny log at %LOCALAPPDATA%\DynamicIsland\log.txt for "it didn't work" moments.</summary>
+/// <summary>Tiny log at %LOCALAPPDATA%\Tansu\island\log.txt for "it didn't work" moments. It names the app Tansu Island, as people see it.</summary>
 public static class Log
 {
     internal static string FilePath { get; set; } = Path.Combine(TansuHost.Local, "log.txt");
@@ -31,6 +31,7 @@ public static class Log
         {
             var secret = _secret;
             if (secret.Length > 0) message = message.Replace(secret, "<key>");
+            message = TansuHost.Brand(message);
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
             if (File.Exists(FilePath) && new FileInfo(FilePath).Length > 512 * 1024) File.Delete(FilePath);
             File.AppendAllText(FilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {message}{Environment.NewLine}");

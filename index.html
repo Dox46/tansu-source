@@ -214,6 +214,7 @@
             <section class="set-sec" data-sec="island" hidden>
               <h2 data-t="secIsland"></h2>
               <p id="islandMissing" class="wnote" hidden><span data-icon="Info"></span><span data-t="islandMissing"></span></p>
+              <p id="islandBlocked" class="wnote warn" role="status" hidden><span data-icon="TriangleAlert"></span><span data-t="islandBlocked"></span></p>
               <div class="card">
                 <div class="srow">
                   <span data-icon="PanelTop"></span>
@@ -521,6 +522,7 @@
           <h2 data-t="help"></h2>
           <button value="close" class="iconbtn small" data-icon="X" data-label="close"></button>
         </div>
+        <div class="sheetscroll">
         <p class="hint" data-t="helpIntro"></p>
         <dl id="ops" class="ops"></dl>
         <div class="card">
@@ -534,6 +536,7 @@
             <div class="stext"><span data-t="problemsTitle"></span><small data-t="problemsIntro"></small></div>
             <button type="button" id="helpProblems" data-t="open"></button>
           </div>
+        </div>
         </div>
       </form>
     </dialog>
@@ -560,12 +563,14 @@
           <h2 data-t="whyTitle"></h2>
           <button value="close" class="iconbtn small" data-icon="X" data-label="close"></button>
         </div>
+        <div class="sheetscroll">
         <p class="hint" data-t="whyIntro"></p>
         <div class="whypick">
           <button type="button" id="whyPick" class="primary" data-icon="FileSearch"><span data-t="whyChoose"></span></button>
           <small data-t="whyDrop"></small>
         </div>
         <div id="whyResult" class="whyres" hidden></div>
+        </div>
       </form>
     </dialog>
 

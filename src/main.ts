@@ -2931,6 +2931,7 @@ const islandSwitch = $<HTMLButtonElement>("islandSwitch");
 const islandSettingsBtn = $<HTMLButtonElement>("islandSettingsBtn");
 function showIsland(st: IslandState) {
   $("islandMissing").hidden = st.installed;
+  $("islandBlocked").hidden = !st.blocked;
   islandSwitch.disabled = !st.installed;
   setSwitch(islandSwitch, st.enabled);
   islandSettingsBtn.disabled = !st.installed;

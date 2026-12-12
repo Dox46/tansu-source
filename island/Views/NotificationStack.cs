@@ -71,6 +71,7 @@ public sealed class NotificationStack : StackPanel
     // a background, if only a see-through one: where a closed card was, the cursor must still be "on the stack"
     // (without it the empty place was nothing, the stack thought the cursor had left and shrank under it)
     private readonly Grid _list = new() { ClipToBounds = false, Background = Brushes.Transparent };
+    private readonly ScrollViewer _scroll;
     private readonly TextBlock _title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
     private readonly System.Windows.Documents.Run _count = new();
     private readonly Button _toggle = new() { Padding = new Thickness(10, 3, 10, 3), FontSize = 12, Focusable = false };
@@ -111,7 +112,17 @@ public sealed class NotificationStack : StackPanel
         Grid.SetColumn(_toggle, 2);
         head.Children.Add(_toggle);
         Children.Add(head);
-        Children.Add(_list);
+        // Many notifications scroll inside a capped area instead of stretching the island down the screen.
+        _scroll = new ScrollViewer
+        {
+            Content = _list,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            PanningMode = PanningMode.VerticalOnly,
+            Focusable = false,
+            MaxHeight = Math.Clamp(SystemParameters.WorkArea.Height * 0.5, 240, 460),
+        };
+        Children.Add(_scroll);
         Background = Brushes.Transparent;
         Visibility = Visibility.Collapsed;
         MouseEnter += (_, _) => { _hovered = true; Relayout(); };
@@ -285,6 +296,7 @@ public sealed class NotificationStack : StackPanel
         _count.Text = laid.Count.ToString();
         _toggle.Visibility = laid.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
         _toggle.Content = open ? L.T("Свернуть") : L.T("Показать все");
+        if (!open) _scroll.ScrollToTop();
         _clear.Visibility = laid.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         bool held = Held && !double.IsNaN(_list.Height) && height < _list.Height - .5;
         if (held) height = _list.Height;

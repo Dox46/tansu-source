@@ -21,8 +21,11 @@ const MAC = process.platform === "darwin";
 const LINUX = process.platform === "linux";
 const platform = require("./platform.cjs");
 const island = require("./island.cjs");
+const winState = require("./window-state.cjs");
 // CI smoke test of the packaged app (see electron/smoke.cjs); off otherwise.
-const smoke = process.env.TANSU_SMOKE ? require("./smoke.cjs").attach() : null;
+const smoke = process.env.TANSU_SMOKE ? require("./smoke.cjs").attach()
+  // Development aid: records the website's videos from a script (electron/recorder.cjs).
+  : process.env.TANSU_REC ? require("./recorder.cjs").attach() : null;
 // Under Wayland, global shortcuts go through the desktop portal (GNOME 48+,
 // KDE): Electron uses it only when asked. X11 is not affected.
 if (LINUX && platform.linuxSession() === "wayland") app.commandLine.appendSwitch("enable-features", "GlobalShortcutsPortal");
@@ -338,9 +341,12 @@ function titleBar() {
 
 function createWindow() {
   const t = nativeTheme.shouldUseDarkColors ? THEME.dark : THEME.light;
+  const MIN = { width: 560, height: 440 };
+  const place = process.env.TANSU_SHOT ? null : winState.initial(readPrefs, { width: 1180, height: 760 }, MIN);
   win = new BrowserWindow({
     width: 1180,
     height: 760,
+    ...place?.bounds,
     minWidth: 560,
     minHeight: 440,
     show: false,
@@ -360,9 +366,10 @@ function createWindow() {
   const hidden = startedHidden();
   win.once("ready-to-show", () => {
     if (process.env.TANSU_SHOT) win.showInactive();
-    else if (!hidden || shownOnce) win.show();
+    else if (!hidden || shownOnce) winState.reveal(win, () => win.show());
     shownOnce = true;
   });
+  if (place) winState.track(win, writePrefs, place, MIN);
   // Development aid: TANSU_SHOT=<png> [TANSU_SHOT_QUERY=<text>] [TANSU_SHOT_SIZE=<w>x<h>] saves a picture of the window and quits.
   if (process.env.TANSU_SHOT) {
     const size = /^(\d+)x(\d+)$/.exec(process.env.TANSU_SHOT_SIZE || "");

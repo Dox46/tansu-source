@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 const META_OFF: &str = "builtin_off";
 const META_PURGED: &str = "builtin_purged";
 /// Raise when the list grows, so files the new rules cover are removed once.
-const PURGE_VERSION: &str = "1";
+const PURGE_VERSION: &str = "2";
 
 /// Folder names left out wherever they are; two names mean one inside the other.
 const APP_DIRS: &[&[&str]] = &[
@@ -94,9 +94,10 @@ pub fn rules(pl: &Places) -> Vec<Rule> {
         if let Some(t) = &pl.temp {
             under("%TEMP%", t.clone());
         }
-        // Jump-list and shortcut files Windows rewrites every time a file is opened.
+        // Program data, caches and package stores. Windows normally hides AppData,
+        // but on some PCs it is not, and a home-folder scan would then take it all in.
         if let Some(h) = &pl.home {
-            under("%APPDATA%\\Microsoft\\Windows\\Recent", h.join(r"AppData\Roaming\Microsoft\Windows\Recent"));
+            under("%USERPROFILE%\\AppData", h.join("AppData"));
         }
         if let Some(l) = &pl.local_app_data {
             let base = folded(&l.join("Packages"));
@@ -258,7 +259,8 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn temp_and_store_app_caches_on_windows() {
-        let ex = Excluder::new(&win(), &[]);
+        // With the whole-AppData rule off, the finer rules still apply on their own.
+        let ex = Excluder::new(&win(), &[r"%USERPROFILE%\AppData".to_string()]);
         assert!(ex.excludes(Path::new(r"C:\Users\ana\AppData\Local\Temp\x\report.pdf")));
         assert!(ex.excludes(Path::new(r"C:\Users\ana\AppData\Local\Packages\Microsoft.Windows.Photos_8w\AC\INetCache\a.jpg")));
         assert!(ex.excludes(Path::new(r"C:\Users\ana\AppData\Local\Packages\App_1\LocalCache\Roaming\x.json")));
@@ -266,7 +268,10 @@ mod tests {
         assert!(!ex.excludes(Path::new(r"C:\Users\ana\AppData\Local\Templates\x.docx")));
         // %TEMP% is the same folder here: listed once.
         assert_eq!(rules(&win()).iter().filter(|r| r.id.contains("Temp")).count(), 1);
-        assert!(ex.excludes(Path::new(r"C:\Users\ana\AppData\Roaming\Microsoft\Windows\Recent\CustomDestinations\5dae3c0c.customDestinations-ms")));
+        let all = Excluder::new(&win(), &[]);
+        assert!(all.excludes(Path::new(r"C:\Users\ana\AppData\Roaming\Microsoft\Windows\Recent\CustomDestinations\5dae3c0c.customDestinations-ms")));
+        assert!(all.excludes(Path::new(r"C:\Users\ana\AppData\Local\pnpm\store\v3\files\00\abc")));
+        assert!(!all.excludes(Path::new(r"C:\Users\ana\Documents\notes.md")));
     }
 
     #[test]

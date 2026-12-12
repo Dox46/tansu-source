@@ -1,0 +1,53 @@
+{
+ "out": "rec/hero",
+ "size": [
+  1920,
+  1080
+ ],
+ "steps": [
+  {
+   "rec": "main"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "type": "rental contract",
+   "ms": 85
+  },
+  {
+   "wait": 2200
+  },
+  {
+   "js": "setTimeout(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Preview').click(),50)"
+  },
+  {
+   "wait": 2600
+  },
+  {
+   "js": "document.getElementById('viewer').close()"
+  },
+  {
+   "wait": 700
+  },
+  {
+   "js": "document.getElementById('themeBtn').click()"
+  },
+  {
+   "wait": 1400
+  },
+  {
+   "clear": "main"
+  },
+  {
+   "type": "budget",
+   "ms": 95
+  },
+  {
+   "wait": 2600
+  },
+  {
+   "rec": "off"
+  }
+ ]
+}
