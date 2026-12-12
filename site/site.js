@@ -278,6 +278,34 @@
   // Links without a found file keep pointing at the releases page.
   document.querySelectorAll("[data-asset]:not([href])").forEach((el) => (el.href = RELEASES));
 
+  /* ---------- Tabs: what you can find ---------- */
+  // Without JS every panel shows, one after the other. With JS, one at a time;
+  // arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern).
+  document.querySelectorAll("[data-tabs]").forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const show = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t));
+      t.addEventListener("keydown", (e) => {
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        show(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    box.classList.add("is-ready");
+    show(tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]);
+  });
+
   /* ---------- Motion: glass header, reveal on scroll, tilt, parallax ---------- */
   // Everything here is decoration: without JS, or with reduced motion, the page is complete and still.
 
@@ -290,7 +318,7 @@
 
   // Reveal: blocks rise into place once, as they enter the screen.
   const revealables = document.querySelectorAll(
-    ".section-head, .row > *, .items > *, .split > *, .facts > *, .platform, .limits li, .faq details, .query, .hero-stage .media, .section > .wrap > .media, .ui-langs, .pillar, .tour-card, .tile, .page-head .wrap > *"
+    ".section-head, .row > *, .items > *, .split > *, .facts > *, .platform, .limits li, .faq details, .query, .hero-stage .media, .section > .wrap > .media, .ui-langs, .tile, .page-head .wrap > *, .step, .ex, .num-grid li, .more-card"
   );
   if ("IntersectionObserver" in window && !still()) {
     document.documentElement.classList.add("motion");

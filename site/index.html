@@ -43,7 +43,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href="./" aria-label="Tansu, home">
-      <img src="favicon.png" width="28" height="28" alt="">
+      <svg class="mark" viewBox="0 0 180 180" width="28" height="28" aria-hidden="true"><rect width="180" height="180" rx="44" fill="#070707"/><rect x="42" y="60" width="102" height="12" rx="6" fill="#f2f2ef"/><rect x="54" y="84" width="78" height="12" rx="6" fill="#f2f2ef"/><rect x="66" y="108" width="48" height="12" rx="6" fill="#4cc38a"/></svg>
       Tansu
     </a>
     <nav class="nav" aria-label="Main">
@@ -113,53 +113,180 @@
       </div>
     </div>
   </section>
-  <section class="section pillars" aria-labelledby="pillars-title">
+  <section class="section how" id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <h2 class="visually-hidden" id="pillars-title">Three things it does well.</h2>
-      <div class="pillar-grid">
-        <div class="pillar">
-          <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg></span>
-          <h3 class="h3">Finds files by what is inside</h3>
-          <p>The words inside PDFs, Office files, e-mails and scans, not only the file names.</p>
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2" id="how-title">Three steps, then just search.</h2>
+      </div>
+      <ol class="steps-grid">
+        <li class="step">
+          <figure class="media"><img src="media/step-folders.webp" width="1650" height="990" loading="lazy" decoding="async" alt="Tansu settings, Search section: the Demo folder is indexed and an Archive folder is excluded."></figure>
+          <span class="step-num">01</span>
+          <h3 class="h3">Choose your folders</h3>
+          <p>Pick the folders Tansu may read on its welcome screen. Add or exclude folders in Settings at any time.</p>
+        </li>
+        <li class="step">
+          <figure class="media"><img src="media/step-background.webp" width="1650" height="990" loading="lazy" decoding="async" alt="Tansu settings, Indexing section: pause indexing, pause on battery, pause during full-screen apps."></figure>
+          <span class="step-num">02</span>
+          <h3 class="h3">Tansu reads them on your PC</h3>
+          <p>It reads the text inside each file and keeps its index on your computer. It pauses on battery and during games, and keeps up as files change.</p>
+        </li>
+        <li class="step">
+          <figure class="media"><img src="media/meaning.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="A search for “lease agreement for a flat” that finds a rental contract and a French lease, matched by meaning."></figure>
+          <span class="step-num">03</span>
+          <h3 class="h3">Search the way you remember</h3>
+          <p>Type words, a phrase, what it was about, or describe a photo. Each result opens in a large preview.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="section tone showcase" id="find" aria-labelledby="show-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What you can find</p>
+        <h2 class="h2" id="show-title">Whatever you saved, found by what is in it.</h2>
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Kinds of files">
+          <button type="button" role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="true">Documents</button>
+          <button type="button" role="tab" id="tab-scans" aria-controls="panel-scans" aria-selected="false" tabindex="-1">Scanned papers</button>
+          <button type="button" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1">Photos</button>
+          <button type="button" role="tab" id="tab-mail" aria-controls="panel-mail" aria-selected="false" tabindex="-1">E-mails</button>
+          <button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">Code and notes</button>
         </div>
-        <div class="pillar">
-          <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
-          <h3 class="h3">Understands what you mean</h3>
-          <p>Search by meaning in any language, or describe a photo: “lake at sunset”.</p>
+        <div class="tab-panel" role="tabpanel" id="panel-docs" aria-labelledby="tab-docs" tabindex="0">
+          <div class="tab-text">
+            <h3 class="h3">Documents</h3>
+            <p>PDFs, Word, Excel, PowerPoint, OpenDocument, EPUB and CSV, old formats included. The words you type are marked in the result.</p>
+            <p class="ext">.pdf .docx .doc .xlsx .pptx .odt .epub .csv</p>
+          </div>
+          <figure class="media"><img src="media/app-dark.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="A search for “rental contract” that finds the PDF and the renewal letter, with tags, stars and a note."></figure>
         </div>
-        <div class="pillar">
-          <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h3 class="h3">Stays on your PC</h3>
-          <p>No account, no cloud, no telemetry. The index lives on your computer.</p>
+        <div class="tab-panel" role="tabpanel" id="panel-scans" aria-labelledby="tab-scans" tabindex="0">
+          <div class="tab-text">
+            <h3 class="h3">Scanned papers</h3>
+            <p>Receipts, letters and whiteboards are read with the text recognition built into Windows, so a scan is found by what is printed on it.</p>
+            <p class="ext">.png .jpg .tif, scanned PDFs (Windows)</p>
+          </div>
+          <figure class="media"><img src="media/ocr.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="A scanned receipt found by the words “grocery receipt”, with its recognised text below."></figure>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" tabindex="0">
+          <div class="tab-text">
+            <h3 class="h3">Photos</h3>
+            <p>Describe a picture, such as “lake at sunset”, in any language. Photo search is optional and turned on in Settings.</p>
+            <p class="ext">.jpg .png .webp .bmp .tif</p>
+          </div>
+          <figure class="media"><img src="media/photos.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="Photos found by the description “lake at sunset”, in light mode."></figure>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-mail" aria-labelledby="tab-mail" tabindex="0">
+          <div class="tab-text">
+            <h3 class="h3">E-mails</h3>
+            <p>Saved messages are searched by subject, sender, recipients, date, text and the names of their attachments.</p>
+            <p class="ext">.eml .msg (Outlook)</p>
+          </div>
+          <figure class="media"><img src="media/mail.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="A search for “team offsite” that finds a saved e-mail, with its sender and text in the side panel."></figure>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" tabindex="0">
+          <div class="tab-text">
+            <h3 class="h3">Code and notes</h3>
+            <p>Source code, notes, data files, subtitles and web pages, and the files inside .zip archives, with code shown in colour.</p>
+            <p class="ext">.md .json .py .rs .ts .html .srt .zip</p>
+          </div>
+          <figure class="media"><img src="media/code.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="A search for “forecast” that finds a TypeScript file, with its tags and the matching comment."></figure>
         </div>
       </div>
     </div>
   </section>
-  <section class="section dark tour" aria-labelledby="tour-title">
+  <section class="section examples" aria-labelledby="ex-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">A closer look</p>
-        <h2 class="h2" id="tour-title">One calm window for all your files.</h2>
+        <p class="eyebrow">Built for</p>
+        <h2 class="h2" id="ex-title">The file you half remember.</h2>
       </div>
-      <div class="tour-grid">
-        <a class="tour-card big" href="features.html">
-          <figure class="media">
-            <img src="media/previews-poster.webp" width="1920" height="1152" loading="lazy" decoding="async" alt="The Tansu window with a contract open in the large preview.">
-          </figure>
-          <span class="tour-text"><span class="h3">See the file before you open it</span><span class="link-arrow">All features <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+      <div class="ex-grid">
+        <div class="ex">
+          <h3 class="h4">A clause in a contract</h3>
+          <p class="ex-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>rental contract deposit</span></p>
+          <p>The clause you remember, in a PDF whose name you forgot.</p>
+        </div>
+        <div class="ex">
+          <h3 class="h4">A figure in a report</h3>
+          <p class="ex-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>budget client visits</span></p>
+          <p>The spreadsheet or report that mentions it, with the words marked.</p>
+        </div>
+        <div class="ex">
+          <h3 class="h4">A photo from a trip</h3>
+          <p class="ex-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>lake at sunset</span></p>
+          <p>Describe the picture. No tags or albums needed.</p>
+        </div>
+        <div class="ex">
+          <h3 class="h4">An old e-mail</h3>
+          <p class="ex-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>team offsite agenda</span></p>
+          <p>A saved message, by its sender, subject or what was said.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section dark priv-band" aria-labelledby="priv-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Privacy</p>
+        <h2 class="h2" id="priv-title">Your files never leave your computer.</h2>
+      </div>
+      <ol class="num-grid">
+        <li><span class="step-num">01</span><h3 class="h3">No account, no telemetry</h3><p>Nothing to sign up for, and nothing about you is sent anywhere.</p></li>
+        <li><span class="step-num">02</span><h3 class="h3">The index stays here</h3><p>What Tansu reads is stored in its data folder on your PC, and searched there.</p></li>
+        <li><span class="step-num">03</span><h3 class="h3">Online twice, for clear reasons</h3><p>To download its models once, and to check GitHub for a new version.</p></li>
+      </ol>
+      <p class="band-link"><a class="link-arrow" href="privacy.html">How Tansu handles your data <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+    </div>
+  </section>
+  <section class="section more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Also in Tansu</p>
+        <h2 class="h2" id="more-title">Two more ways to reach your things.</h2>
+      </div>
+      <div class="more-grid">
+        <a class="more-card" href="quick-bar.html">
+          <figure class="media"><img src="media/tour-quick.webp" width="1320" height="792" loading="lazy" decoding="async" alt="The quick bar answering 12 × 24 + 7."></figure>
+          <span class="h3">The quick bar</span>
+          <span class="more-text">One shortcut, anywhere: files, apps, a calculator, emoji, your clipboard and the web.</span>
+          <span class="link-arrow">See the quick bar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="tour-card" href="quick-bar.html">
-          <figure class="media">
-            <img src="media/tour-quick.webp" width="1320" height="792" loading="lazy" decoding="async" alt="The Tansu quick bar on a dark background, answering a calculation.">
-          </figure>
-          <span class="tour-text"><span class="h3">One shortcut for everything</span><span class="link-arrow">The quick bar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+        <a class="more-card" href="island.html">
+          <figure class="media"><img src="media/island.webp" width="2560" height="1536" loading="lazy" decoding="async" alt="Four Tansu Island panels on demo data: music, a timer, the home page and the weather."></figure>
+          <span class="h3">Tansu Island</span>
+          <span class="more-text">Music, timers, weather and more, in a pill at the top of the screen. Windows only.</span>
+          <span class="link-arrow">See Tansu Island <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="tour-card" href="island.html">
-          <figure class="media">
-            <img src="media/island.webp" width="2560" height="1536" loading="lazy" decoding="async" alt="Four Tansu Island panels on demo data: music, a timer, the home page and the weather.">
-          </figure>
-          <span class="tour-text"><span class="h3">Tansu Island, on Windows</span><span class="link-arrow">Tansu Island <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
-        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section tone faq-short" aria-labelledby="faqs-title">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <h2 class="h2" id="faqs-title">Questions</h2>
+        <p><a class="link-arrow" href="help.html">All questions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is Tansu really free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Yes, for personal and professional use, on as many of your computers as you like. There is no account, no paid version and no advertising. Tansu is free and open source under the GNU GPL v3: you can read, change and share its <a href="https://github.com/Dox46/tansu-source">source code</a>.</p></div>
+        </details>
+        <details>
+          <summary>Why does Windows warn me when I install it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Tansu is not code-signed yet, so SmartScreen may say “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer asks nothing else: a short progress bar, then Tansu opens on its welcome screen, where you choose the folders. You can check the file against its SHA-256 in the download section first.</p></div>
+        </details>
+        <details>
+          <summary>Does Tansu send my files or searches anywhere?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>No. Tansu goes online only to download its models once, from Hugging Face, and to check GitHub Releases for updates. See <a href="privacy.html">Privacy</a>.</p></div>
+        </details>
+        <details>
+          <summary>Which folders does it read?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Only the ones you choose on the welcome screen. You can add or exclude folders in Settings at any time. In code projects, folders listed in .gitignore are skipped.</p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -194,7 +321,7 @@
     <div class="footer-grid">
       <div>
         <a class="wordmark" href="./">
-          <img src="favicon.png" width="28" height="28" alt="">
+          <svg class="mark" viewBox="0 0 180 180" width="28" height="28" aria-hidden="true"><rect width="180" height="180" rx="44" fill="#070707"/><rect x="42" y="60" width="102" height="12" rx="6" fill="#f2f2ef"/><rect x="54" y="84" width="78" height="12" rx="6" fill="#f2f2ef"/><rect x="66" y="108" width="48" height="12" rx="6" fill="#4cc38a"/></svg>
           Tansu
         </a>
         <p>A <span class="jp" lang="ja">箪笥</span> is a Japanese chest of drawers: one calm place where your things are kept in order. Tansu does the same for what is inside your files.</p>
