@@ -823,27 +823,7 @@ function render(keepScroll = false) {
     renderPreview();
     return;
   }
-  if (home && (hits.length || pinned.length || history().length)) {
-    const past = history();
-    if (past.length) {
-      const h = heading(t("recentSearches"));
-      const clear = document.createElement("button");
-      clear.className = "hclear";
-      clear.textContent = t("clearHistory");
-      clear.onclick = () => { store.set("history", null); render(); };
-      h.append(clear);
-      const chips = document.createElement("div");
-      chips.className = "hchips";
-      for (const text of past) {
-        const c = document.createElement("button");
-        c.className = "chip";
-        c.dir = "auto";
-        c.append(icon("Search", 14), text);
-        c.onclick = () => { q.value = text; q.focus(); runSearch(); };
-        chips.append(c);
-      }
-      results.append(h, chips);
-    }
+  if (home && (hits.length || pinned.length)) {
     if (pinned.length) {
       results.append(heading(t("saved"), pinned.length));
       for (const h of sorted(pinned)) results.append(row(h, words));
@@ -1810,6 +1790,73 @@ function onInput() {
 }
 q.addEventListener("input", onInput);
 clearBtn.onclick = () => { q.value = ""; q.focus(); runSearch(); };
+
+// Past searches are never shown on their own: only as suggestions while typing,
+// gone as soon as the field is left, like the search box of a browser.
+const suggest = document.createElement("div");
+suggest.id = "qSuggest";
+suggest.className = "qsuggest";
+suggest.setAttribute("role", "listbox");
+suggest.hidden = true;
+q.closest(".field")!.append(suggest);
+let suggestAt = -1;
+function suggestions(): string[] {
+  const typed = q.value.trim().toLocaleLowerCase();
+  if (!typed) return [];
+  return history().filter((x) => { const l = x.toLocaleLowerCase(); return l !== typed && l.includes(typed); }).slice(0, 5);
+}
+function drawSuggest() {
+  const list = document.activeElement === q ? suggestions() : [];
+  suggestAt = Math.min(suggestAt, list.length - 1);
+  suggest.replaceChildren(...list.map((text, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dir = "auto";
+    b.setAttribute("role", "option");
+    b.setAttribute("aria-selected", String(i === suggestAt));
+    b.className = i === suggestAt ? "on" : "";
+    b.append(icon("History", 14), text);
+    b.onmousedown = (e) => { e.preventDefault(); pickSuggest(text); };
+    return b;
+  }));
+  suggest.hidden = !list.length;
+}
+function pickSuggest(text: string) {
+  q.value = text;
+  suggestAt = -1;
+  suggest.hidden = true;
+  onInput();
+}
+q.addEventListener("input", () => { suggestAt = -1; drawSuggest(); });
+q.addEventListener("focus", drawSuggest);
+q.addEventListener("blur", () => { suggest.hidden = true; suggestAt = -1; });
+q.addEventListener("keydown", (e) => {
+  if (suggest.hidden) return;
+  const n = suggest.children.length;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (e.key === "ArrowUp" && suggestAt < 0) return;
+    suggestAt = e.key === "ArrowDown" ? Math.min(n - 1, suggestAt + 1) : suggestAt - 1;
+    drawSuggest();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  } else if (e.key === "Enter" && suggestAt >= 0) {
+    pickSuggest(suggestions()[suggestAt]);
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  } else if (e.key === "Escape") {
+    suggest.hidden = true;
+    suggestAt = -1;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+}, true);
+// Coming back to the window starts clean: no search left from last time.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !q.value) return;
+  q.value = "";
+  suggest.hidden = true;
+  onInput();
+});
 
 const report = (e: unknown) => (status.textContent = String(e).replace(/^Error: /, ""));
 // Kept on this computer only, in the app's own storage; "Clear" forgets them.

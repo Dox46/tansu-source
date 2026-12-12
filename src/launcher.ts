@@ -1237,9 +1237,10 @@ window.tansu.onLauncherShown(async () => {
   closePanel();
   applyLang();
   setPlaceholder();
-  if (mode !== "root") { mode = "root"; enterMode("root", q.value); }
+  // Opens empty every time, as Spotlight does: nothing left from the last search.
+  q.value = "";
+  if (mode !== "root") { mode = "root"; enterMode("root", ""); }
   q.focus();
-  q.select();
   document.body.classList.remove("appear");
   void document.body.offsetWidth;
   document.body.classList.add("appear");
