@@ -10,7 +10,7 @@ The website (`site/index.html`, `site/fr/index.html`) is laid out around the fil
 - **Ratio 5:3**: the frames on the page are 5:3 (`.media` in `site/style.css`), the shape of the maximized window.
 - **Screenshots**: WebP, quality 90, at native size (1920 × 1152; dialogs a 1120 × 672 crop around the dialog). Under 300 KB each.
 - **Videos**: native 1920 × 1152, 30 fps, no sound, MP4 (H.264, `-tune animation`, CRF 18 to 19) and WebM (VP9, CRF 26 to 27), each under 4 MB, plus a WebP poster.
-- One set of media serves both the English and the French page. No credit lines for third-party code in visible text: licences live in `island/LICENSE` and `build/THIRD-PARTY-NOTICES.txt`.
+- The site has seven pages (index, features, quick-bar, island, privacy, download, help), English in `site/` and French in `site/fr/`. One set of media serves both languages. The island page also uses `island-music`, `island-timer`, `island-weather` and `island-home.webp` (one snapshot each, 1600 × 960 on the dark band colour); the home tour uses `tour-quick.webp`, a crop of the quick-bar poster. No credit lines for third-party code in visible text: licences live in `island/LICENSE` and `build/THIRD-PARTY-NOTICES.txt`.
 
 ## The list
 

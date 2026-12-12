@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help · Tansu</title>
+  <meta name="description" content="Answers to common questions about Tansu, and what it does not do yet.">
+  <link rel="canonical" href="https://dox46.github.io/tansu/help.html">
+  <link rel="alternate" hreflang="en" href="https://dox46.github.io/tansu/help.html">
+  <link rel="alternate" hreflang="fr" href="https://dox46.github.io/tansu/fr/help.html">
+  <link rel="alternate" hreflang="x-default" href="https://dox46.github.io/tansu/help.html">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tansu">
+  <meta property="og:title" content="Help · Tansu">
+  <meta property="og:description" content="Answers to common questions about Tansu, and what it does not do yet.">
+  <meta property="og:url" content="https://dox46.github.io/tansu/help.html">
+  <meta property="og:image" content="https://dox46.github.io/tansu/media/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Tansu window in dark mode: a search for “rental contract” and the files that match.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Help · Tansu">
+  <meta name="twitter:description" content="Answers to common questions about Tansu, and what it does not do yet.">
+  <meta name="twitter:image" content="https://dox46.github.io/tansu/media/og.png">
+  <meta name="twitter:image:alt" content="The Tansu window in dark mode: a search for “rental contract” and the files that match.">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/lora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="help">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="./" aria-label="Tansu, home">
+      <img src="favicon.png" width="28" height="28" alt="">
+      Tansu
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="features.html">Features</a>
+      <a href="quick-bar.html">Quick bar</a>
+      <a href="island.html">Island</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="help.html" aria-current="page">Help</a>
+    </nav>
+    <div class="header-end">
+      <span class="lang">
+        <span aria-current="true" lang="en" title="English">EN</span>
+        <a href="fr/help.html" hreflang="fr" lang="fr" title="Français">FR</a>
+      </span>
+      <a class="button nav-dl" href="download.html">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow">Help</p>
+      <h1 class="display" id="page-title">Questions and answers.</h1>
+      <p class="lede">Common questions, and what Tansu does not do yet. Something else? <a href="https://github.com/Dox46/tansu-source/issues">Report a bug</a>.</p>
+    </div>
+  </section>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head visually-hidden">
+        <h2 class="h2" id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is Tansu really free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Yes, for personal and professional use, on as many of your computers as you like. There is no account, no paid version and no advertising. Tansu is free and open source under the GNU GPL v3: you can read, change and share its <a href="https://github.com/Dox46/tansu-source">source code</a>.</p></div>
+        </details>
+        <details>
+          <summary>Why does Windows warn me when I install it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Tansu is not code-signed yet, so SmartScreen may say “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer asks nothing else: a short progress bar, then Tansu opens on its welcome screen, where you choose the folders. You can check the file against its SHA-256 in the download section first.</p></div>
+        </details>
+        <details>
+          <summary>Does Tansu send my files or searches anywhere?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>No. Tansu goes online only to download its models once, from Hugging Face, and to check GitHub Releases for updates. See <a href="privacy.html">Privacy</a>.</p></div>
+        </details>
+        <details>
+          <summary>Which folders does it read?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Only the ones you choose on the welcome screen. You can add or exclude folders in Settings at any time. In code projects, folders listed in .gitignore are skipped.</p></div>
+        </details>
+        <details>
+          <summary>Will it slow my computer down?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>The first reading of your folders takes a while; after that, Tansu only reads what changes. It pauses on battery and, on Windows, while something is full screen. You can also pause it from the status line. Searching works the whole time.</p></div>
+        </details>
+        <details>
+          <summary>Can I use it with the keyboard only?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Yes. Open the bar with the shortcut, move with the arrows, open with Enter. In the main window, <kbd>Ctrl</kbd> <kbd>K</kbd> focuses the search box, <kbd>Ctrl</kbd> <kbd>Enter</kbd> shows the file in its folder and <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd> copies its path. On macOS, Command replaces Ctrl.</p></div>
+        </details>
+        <details>
+          <summary>What does the name mean?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>A tansu (<span lang="ja">箪笥</span>) is a Japanese chest of drawers, where things are kept in order and found again.</p></div>
+        </details>
+        <details>
+          <summary>How can I help?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Tell us what works and what doesn't, especially on macOS and Linux, in the <a href="https://github.com/Dox46/tansu-source/issues">GitHub issues</a>. Bug reports and ideas are welcome there.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="section tone" id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Honest limits</p>
+        <h2 class="h2" id="limits-title">What Tansu doesn't do, yet.</h2>
+      </div>
+      <ul class="limits">
+        <li><h3 class="h4">Read scans on macOS and Linux</h3><p>Text recognition in images and scanned PDFs is Windows only for now. On macOS and Linux, those files are found by name.</p></li>
+        <li><h3 class="h4">Bring the island to macOS and Linux</h3><p>Tansu Island is built on Windows technology and runs on Windows only.</p></li>
+        <li><h3 class="h4">Feel equally polished everywhere</h3><p>Tansu is developed and tested on Windows. The macOS and Linux builds come from the same code, but they have been tried far less. Reports help.</p></li>
+        <li><h3 class="h4">Come with a signature</h3><p>The builds are not code-signed yet, so Windows and macOS warn on first launch. The download page shows how to go on, and each file's SHA-256 checksum is shown under its button so you can check your download.</p></li>
+        <li><h3 class="h4">Search online accounts</h3><p>Tansu searches files on your computer and on drives you connect. Webmail, online documents and cloud-only files are out of reach, except by name. Saved e-mails (.eml, .msg) are searched.</p></li>
+        <li><h3 class="h4">Listen to audio and video</h3><p>Sound and video files are found by name and play in the preview, but what is said in them is not transcribed.</p></li>
+        <li><h3 class="h4">Open locked files</h3><p>Password-protected documents cannot be read. Tansu lists them with the reason, so you know where to look.</p></li>
+        <li><h3 class="h4">Sync between computers</h3><p>Each computer keeps its own index. Nothing is shared and nothing is uploaded.</p></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="./">
+          <img src="favicon.png" width="28" height="28" alt="">
+          Tansu
+        </a>
+        <p>A <span class="jp" lang="ja">箪笥</span> is a Japanese chest of drawers: one calm place where your things are kept in order. Tansu does the same for what is inside your files.</p>
+      </div>
+      <div>
+        <h2>Tansu</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="quick-bar.html">Quick bar</a></li>
+          <li><a href="island.html">Island</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="help.html">Help</a></li>
+          <li><a href="download.html">Download</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/Dox46/tansu/releases">Release notes</a></li>
+          <li><a href="https://github.com/Dox46/tansu-source">Source code</a></li>
+          <li><a href="https://github.com/Dox46/tansu/blob/main/LICENSE">Licence: GPL-3.0</a></li>
+          <li><a href="https://github.com/Dox46/tansu-source/issues">Report a bug</a></li>
+          <li><a href="fr/help.html" hreflang="fr" lang="fr">Français</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Dox46. Free and open source under the GNU GPL v3.0. This site sets no cookies and uses no analytics.</p>
+  </div>
+</footer>
+</body>
+</html>

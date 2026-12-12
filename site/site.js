@@ -115,7 +115,7 @@
     const label = el.querySelector("[data-label]");
     const text = el.dataset[os] || el.dataset.other;
     if (label && text) label.textContent = text;
-    if (os === "mobile" || os === "other") el.href = "#download";
+    if (os === "mobile" || os === "other") el.href = "download.html";
   });
   // No file to name on a phone or an unknown system: no version line under the button.
   if (os === "mobile" || os === "other") document.querySelectorAll("[data-dl-meta]").forEach((el) => el.remove());
@@ -245,7 +245,9 @@
     }
   };
 
-  if (window.fetch && location.protocol !== "file:" || window.fetch && document.documentElement.dataset.api === "on") {
+  // Only pages with a download button ask GitHub.
+  const wantsRelease = document.querySelector("[data-dl], [data-asset]");
+  if (wantsRelease && window.fetch && (location.protocol !== "file:" || document.documentElement.dataset.api === "on")) {
     fetch(API, { headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer" })
       .then((r) => (r.ok ? r.json() : null))
       .then(fill)
@@ -288,7 +290,7 @@
 
   // Reveal: blocks rise into place once, as they enter the screen.
   const revealables = document.querySelectorAll(
-    ".section-head, .row > *, .items > *, .split > *, .facts > *, .platform, .limits li, .faq details, .query, .hero-stage .media, .section > .wrap > .media, .ui-langs"
+    ".section-head, .row > *, .items > *, .split > *, .facts > *, .platform, .limits li, .faq details, .query, .hero-stage .media, .section > .wrap > .media, .ui-langs, .pillar, .tour-card, .tile, .page-head .wrap > *"
   );
   if ("IntersectionObserver" in window && !still()) {
     document.documentElement.classList.add("motion");

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidentialité · Tansu</title>
+  <meta name="description" content="Tansu n’a ni compte, ni télémétrie, ni serveur à lui. Vos fichiers, l’index et vos recherches restent sur votre ordinateur.">
+  <link rel="canonical" href="https://dox46.github.io/tansu/fr/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://dox46.github.io/tansu/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://dox46.github.io/tansu/fr/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://dox46.github.io/tansu/privacy.html">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tansu">
+  <meta property="og:title" content="Confidentialité · Tansu">
+  <meta property="og:description" content="Tansu n’a ni compte, ni télémétrie, ni serveur à lui. Vos fichiers, l’index et vos recherches restent sur votre ordinateur.">
+  <meta property="og:url" content="https://dox46.github.io/tansu/fr/privacy.html">
+  <meta property="og:image" content="https://dox46.github.io/tansu/media/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La fenêtre de Tansu en mode sombre : une recherche « rental contract » et les fichiers trouvés.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Confidentialité · Tansu">
+  <meta name="twitter:description" content="Tansu n’a ni compte, ni télémétrie, ni serveur à lui. Vos fichiers, l’index et vos recherches restent sur votre ordinateur.">
+  <meta name="twitter:image" content="https://dox46.github.io/tansu/media/og.png">
+  <meta name="twitter:image:alt" content="La fenêtre de Tansu en mode sombre : une recherche « rental contract » et les fichiers trouvés.">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/lora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-page="privacy">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="./" aria-label="Tansu, accueil">
+      <img src="../favicon.png" width="28" height="28" alt="">
+      Tansu
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="features.html">Fonctions</a>
+      <a href="quick-bar.html">Barre rapide</a>
+      <a href="island.html">Island</a>
+      <a href="privacy.html" aria-current="page">Confidentialité</a>
+      <a href="help.html">Aide</a>
+    </nav>
+    <div class="header-end">
+      <span class="lang">
+        <a href="../privacy.html" hreflang="en" lang="en" title="English">EN</a>
+        <span aria-current="true" lang="fr" title="Français">FR</span>
+      </span>
+      <a class="button nav-dl" href="download.html">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow">Confidentialité</p>
+      <h1 class="display" id="page-title">Vos fichiers restent à vous.</h1>
+      <p class="lede">Tansu travaille sur votre ordinateur, pour vous seul. Voici ce qui reste chez vous, et les rares fois où il se connecte.</p>
+    </div>
+  </section>
+  <section class="section tone" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head visually-hidden">
+        <h2 class="h2" id="privacy-title">Vos fichiers restent sur votre ordinateur.</h2>
+        <p class="lede">Pas de compte, pas de télémétrie, pas de serveur à lui. Vos fichiers, l'index et vos recherches ne quittent jamais la machine.</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <h3 class="h3">Reste ici</h3>
+          <ul class="ticks">
+            <li>Vos fichiers, et le texte que Tansu y lit.</li>
+            <li>L'index, dans le dossier de données de Tansu.</li>
+            <li>Vos recherches et fichiers récents. «&nbsp;Effacer&nbsp;» les oublie.</li>
+            <li>Le texte lu dans les images&nbsp;: la reconnaissance de texte de votre système fonctionne hors ligne.</li>
+          </ul>
+        </div>
+        <div class="fact">
+          <h3 class="h3">Téléchargé une fois</h3>
+          <p>Les modèles viennent de Hugging Face la première fois qu'ils servent, puis se chargent depuis le disque, sans réseau.</p>
+          <ul class="ticks">
+            <li>Recherche par le sens&nbsp;: EmbeddingGemma 300M, au premier démarrage.<br><code>onnx-community/embeddinggemma-300m-ONNX</code></li>
+            <li>Recherche dans les photos, seulement si vous l'activez&nbsp;: CLIP ViT-B/32, environ 470&nbsp;Mo.</li>
+          </ul>
+        </div>
+        <div class="fact">
+          <h3 class="h3">Mises à jour</h3>
+          <p>Tansu demande à GitHub Releases s'il existe une nouvelle version. C'est la seule autre connexion qu'il établit.</p>
+          <p>Ce site n'a ni cookies ni statistiques. Il demande à GitHub la dernière version, pour proposer le bon fichier.</p>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:2rem">En dehors de ces téléchargements et de la recherche de mises à jour, Tansu n'établit aucune connexion&nbsp;: ni télémétrie, ni rapports de plantage, ni compte. Une recherche web depuis la barre rapide ouvre votre navigateur. Tansu Island, si vous l'activez, ne se connecte que pour les fonctions que vous utilisez, comme la météo (Open-Meteo) et les paroles (LRCLIB).</p>
+    </div>
+  </section>
+  <section class="section" id="source" aria-labelledby="source-title">
+    <div class="wrap row">
+      <div>
+        <p class="eyebrow">Open source</p>
+        <h2 class="h2" id="source-title">Gratuit, et lisible par tous.</h2>
+      </div>
+      <div class="prose">
+        <p>Le code de Tansu est public, sous licence GNU General Public License v3.0. Vous pouvez le lire, le compiler, le modifier et le partager, à condition que ce que vous partagez reste ouvert aussi.</p>
+        <p><a class="link-arrow" href="https://github.com/Dox46/tansu-source">Le code source sur GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        <p class="small muted">Les composants open source inclus dans Tansu gardent leur propre licence&nbsp;; ils sont listés dans l'application, dans les Réglages.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="./">
+          <img src="../favicon.png" width="28" height="28" alt="">
+          Tansu
+        </a>
+        <p>Un <span class="jp" lang="ja">箪笥</span> est une commode japonaise&nbsp;: un endroit calme où chaque chose est rangée. Tansu fait de même pour le contenu de vos fichiers.</p>
+      </div>
+      <div>
+        <h2>Tansu</h2>
+        <ul>
+          <li><a href="features.html">Fonctions</a></li>
+          <li><a href="quick-bar.html">Barre rapide</a></li>
+          <li><a href="island.html">Island</a></li>
+          <li><a href="privacy.html">Confidentialité</a></li>
+          <li><a href="help.html">Aide</a></li>
+          <li><a href="download.html">Télécharger</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="https://github.com/Dox46/tansu/releases" hreflang="en">Notes de version</a></li>
+          <li><a href="https://github.com/Dox46/tansu-source" hreflang="en">Code source</a></li>
+          <li><a href="https://github.com/Dox46/tansu/blob/main/LICENSE" hreflang="en">Licence&nbsp;: GPL-3.0</a></li>
+          <li><a href="https://github.com/Dox46/tansu-source/issues" hreflang="en">Signaler un bug</a></li>
+          <li><a href="../privacy.html" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Dox46. Gratuit et open source sous licence GNU GPL v3.0. Ce site ne dépose aucun cookie et n'utilise aucune statistique de visite.</p>
+  </div>
+</footer>
+</body>
+</html>
