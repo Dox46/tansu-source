@@ -288,4 +288,41 @@
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
   }
+
+  // Hero: a search typed live, then its files. Wide screens only; still when motion is reduced.
+  const demo = document.querySelector(".hero-demo");
+  if (demo && demo.dataset.demo) {
+    const runs = JSON.parse(demo.dataset.demo);
+    const qEl = demo.querySelector(".hd-q");
+    const list = demo.querySelector(".hd-list");
+    const ICONS = {
+      pdf: ["#e5877a", '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'],
+      doc: ["#8ab4f8", '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>'],
+      mail: ["#c3b3f0", '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'],
+      img: ["#f0a3c8", '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>'],
+      sheet: ["#8fd3ab", '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>'],
+    };
+    const row = ([kind, name, snip]) => {
+      const [color, paths] = ICONS[kind] || ICONS.doc;
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="hd-ico" style="color:${color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></span><span class="hd-name"></span><span class="hd-snip">${snip}</span>`;
+      li.querySelector(".hd-name").textContent = name;
+      return li;
+    };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const show = (run) => { qEl.textContent = run.q; list.replaceChildren(...run.r.map(row)); list.querySelectorAll("li").forEach((li) => li.classList.add("in")); };
+    if (reduceMotion.matches) show(runs[0]);
+    else (async () => {
+      for (let i = 0; ; i = (i + 1) % runs.length) {
+        const run = runs[i];
+        list.replaceChildren(); qEl.textContent = "";
+        for (const ch of run.q) { qEl.textContent += ch; await wait(55 + Math.random() * 45); }
+        await wait(260);
+        const items = run.r.map(row); list.replaceChildren(...items);
+        for (const li of items) { await wait(90); li.classList.add("in"); }
+        await wait(3600);
+        while (document.hidden) await wait(500);
+      }
+    })();
+  }
 })();

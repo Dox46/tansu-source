@@ -56,7 +56,8 @@
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
       <h1 class="display" id="hero-title">Find any file by what is inside it.</h1>
       <p class="lede">Tansu reads your documents, e-mails, scans and photos, and finds the one you need from a few words or a description, in any language. It is free and open source, and everything stays on your computer.</p>
       <div class="actions">
@@ -73,6 +74,11 @@
          data-linux="AppImage or .deb, 64-bit. Less tested than Windows."
          data-mobile="Tansu is a desktop app for Windows, macOS and Linux."
          data-other="Windows 10 and 11, macOS 13.4 or later, Linux. Free, with no account.">Windows 10 and 11, macOS 13.4 or later, Linux. Free, with no account.</p>
+      </div>
+      <div class="hero-demo" aria-hidden="true" data-demo='[{"q": "rental contract", "r": [["pdf", "Rental contract - Harbour Street.pdf", "Residential <mark>Rental Contract</mark>, Flat 3B, 14 Harbour Street"], ["doc", "Rental contract renewal.docx", "… the <mark>contract</mark> renews for twelve months from 1 February"], ["mail", "Re: keys and deposit.eml", "Deposit of £1,150 as set out in the <mark>rental</mark> agreement"]]}, {"q": "lake at sunset", "r": [["img", "IMG_2041.jpg", "Photo: a <mark>lake</mark> with mountains at <mark>sunset</mark>"], ["img", "Holiday 2025 - 14.jpg", "Photo: orange sky over calm water"], ["doc", "Trip notes.md", "… we watched the <mark>sunset</mark> from the <mark>lake</mark> house"]]}, {"q": "electricity bill March", "r": [["pdf", "Invoice 0324 - Volta Energy.pdf", "<mark>Electricity</mark> — billing period 1–31 <mark>March</mark> 2026"], ["sheet", "Household budget 2026.xlsx", "<mark>Electricity</mark> 84.20 · Water 31.00 · Internet 29.99"], ["mail", "Your March statement.eml", "Your <mark>bill</mark> for <mark>March</mark> is ready"]]}]'>
+        <div class="hd-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="hd-q"></span><span class="hd-caret"></span></div>
+        <ul class="hd-list"></ul>
+      </div>
     </div>
 
     <div class="hero-stage dark">

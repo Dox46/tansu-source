@@ -56,7 +56,8 @@
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
       <h1 class="display" id="hero-title">Retrouvez un fichier par ce qu'il contient.</h1>
       <p class="lede">Tansu lit vos documents, e-mails, scans et photos, et retrouve celui qu'il vous faut à partir de quelques mots ou d'une description, dans toutes les langues. Il est gratuit et open source, et tout reste sur votre ordinateur.</p>
       <div class="actions">
@@ -73,6 +74,11 @@
          data-linux="AppImage ou .deb, 64 bits. Moins testé que Windows."
          data-mobile="Tansu est une application de bureau pour Windows, macOS et Linux."
          data-other="Windows 10 et 11, macOS 13.4 ou plus récent, Linux. Gratuit, sans compte.">Windows 10 et 11, macOS 13.4 ou plus récent, Linux. Gratuit, sans compte.</p>
+      </div>
+      <div class="hero-demo" aria-hidden="true" data-demo='[{"q": "contrat de location", "r": [["pdf", "Contrat de location - rue du Port.pdf", "<mark>Contrat de location</mark> d&#39;habitation, appartement 3B"], ["doc", "Renouvellement bail.docx", "… le <mark>contrat</mark> est renouvelé pour douze mois à partir du 1er février"], ["mail", "Re: clés et caution.eml", "Caution de 1 150 € comme prévu au <mark>contrat</mark>"]]}, {"q": "lac au coucher du soleil", "r": [["img", "IMG_2041.jpg", "Photo : un <mark>lac</mark> et des montagnes au <mark>coucher du soleil</mark>"], ["img", "Vacances 2025 - 14.jpg", "Photo : ciel orange au-dessus d&#39;une eau calme"], ["doc", "Notes de voyage.md", "… on a regardé le <mark>coucher du soleil</mark> depuis la maison du <mark>lac</mark>"]]}, {"q": "facture électricité mars", "r": [["pdf", "Facture 0324 - Volta Énergie.pdf", "<mark>Électricité</mark> — période du 1er au 31 <mark>mars</mark> 2026"], ["sheet", "Budget du foyer 2026.xlsx", "<mark>Électricité</mark> 84,20 · Eau 31,00 · Internet 29,99"], ["mail", "Votre relevé de mars.eml", "Votre <mark>facture</mark> de <mark>mars</mark> est disponible"]]}]'>
+        <div class="hd-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="hd-q"></span><span class="hd-caret"></span></div>
+        <ul class="hd-list"></ul>
+      </div>
     </div>
 
     <div class="hero-stage dark">
