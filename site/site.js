@@ -117,6 +117,8 @@
     if (label && text) label.textContent = text;
     if (os === "mobile" || os === "other") el.href = "#download";
   });
+  // No file to name on a phone or an unknown system: no version line under the button.
+  if (os === "mobile" || os === "other") document.querySelectorAll("[data-dl-meta]").forEach((el) => el.remove());
   document.querySelectorAll("[data-req]").forEach((el) => {
     const text = el.dataset[os] || el.dataset.other;
     if (text) el.textContent = text;
@@ -200,18 +202,45 @@
     if (hero) document.querySelectorAll("[data-dl]").forEach((el) => (el.href = hero.browser_download_url));
 
     const tag = String(release.tag_name || "").replace(/^v/i, "");
+    // A release can carry older files for some systems (macOS and Linux may lag
+    // behind Windows): each file says its own version, read from its name.
+    const verOf = (asset) => ((/(\d+\.\d+\.\d+)/.exec(asset.name) || [])[1] || tag);
+    const fmt = (opts) => {
+      try { return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, opts).format(new Date(release.published_at)); }
+      catch (_) { return ""; }
+    };
+    const short = release.published_at ? fmt({ day: "numeric", month: "short", year: "numeric" }) : "";
+    const long = release.published_at ? fmt({ day: "numeric", month: "long", year: "numeric" }) : "";
+    const describe = (el, asset, extra) => {
+      const v = verOf(asset);
+      el.textContent = (v === tag ? el.dataset.template : el.dataset.templateOld)
+        .replace("{v}", v).replace("{s}", mb(asset.size)).replace("{d}", extra.d || "")
+        .replace(/\s*·\s*$/, "");
+    };
+    if (hero) document.querySelectorAll("[data-dl-meta]").forEach((el) => describe(el, hero, { d: short }));
+    document.querySelectorAll("[data-ver]").forEach((el) => {
+      const asset = found[el.dataset.ver];
+      if (asset) describe(el, asset, { d: long });
+    });
     const version = document.querySelector("[data-version]");
     if (version && tag) {
       let date = "";
       if (release.published_at) {
         try {
-          date = new Intl.DateTimeFormat(lang, { year: "numeric", month: "long", day: "numeric" }).format(new Date(release.published_at));
+          date = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { year: "numeric", month: "long", day: "numeric" }).format(new Date(release.published_at));
         } catch (_) { /* keep it empty */ }
       }
       version.textContent = (version.dataset.template || "Version {v}")
         .replace("{v}", tag)
         .replace("{d}", date)
         .replace(/\s*[·,]\s*$/, "");
+      if (version.dataset.linkText) {
+        const all = document.createElement("a");
+        all.href = "https://github.com/Dox46/tansu/releases";
+        all.textContent = version.dataset.linkText;
+        if (lang !== "en") all.hreflang = "en";
+        version.append(" · ", all);
+      }
       version.hidden = false;
     }
   };
@@ -221,6 +250,27 @@
       .then((r) => (r.ok ? r.json() : null))
       .then(fill)
       .catch(() => { /* no release yet, offline or rate limited: the links go to the releases page */ });
+  }
+
+  // After a click on a file: what to do next, for that system (the download itself goes on).
+  const done = document.getElementById("dl-done");
+  if (done) {
+    const close = () => { done.hidden = true; done.classList.remove("is-open"); };
+    const sys = (el) => {
+      const k = el.dataset.asset || os;
+      return k === "deb" ? "linux" : k === "mac-intel" ? "mac" : k;
+    };
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-dl], [data-asset]");
+      if (!el || !/\/releases\/download\//.test(el.href)) return;   // the releases page: GitHub explains
+      const which = sys(el);
+      done.querySelectorAll("[data-for]").forEach((ol) => (ol.hidden = ol.dataset.for !== which));
+      done.hidden = false;
+      requestAnimationFrame(() => done.classList.add("is-open"));
+    });
+    done.querySelector(".dl-close").addEventListener("click", close);
+    done.querySelector(".dl-more a").addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !done.hidden) close(); });
   }
 
   // Links without a found file keep pointing at the releases page.

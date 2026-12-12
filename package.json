@@ -135,10 +135,16 @@
     },
     "nsis": {
       "artifactName": "Tansu-Setup-${version}.${ext}",
-      "oneClick": false,
+      "oneClick": true,
       "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
+      "runAfterFinish": true,
       "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tansu",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "Tansu",
+      "deleteAppDataOnUninstall": false,
       "include": "build/installer.nsh"
     },
     "publish": [

@@ -22,11 +22,18 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="The Tansu window in dark mode: a search for “rental contract” and the files that match.">
+  <meta name="twitter:title" content="Tansu: find any file by what is inside it">
+  <meta name="twitter:description" content="Free, private and open-source search for your computer. Words in PDFs, Office files, e-mails, scans and photos, in any language. Nothing leaves your computer.">
+  <meta name="twitter:image" content="https://dox46.github.io/tansu/media/og.png">
+  <meta name="twitter:image:alt" content="The Tansu window in dark mode: a search for “rental contract” and the files that match.">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/lora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tansu", "url": "https://dox46.github.io/tansu/", "description": "A desktop app that finds files by what is inside them: documents, e-mails, scans and photos, in any language. Everything stays on the computer.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11, macOS 13.4 or later, Linux", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/Dox46/tansu/releases/latest", "image": "https://dox46.github.io/tansu/media/og.png", "screenshot": "https://dox46.github.io/tansu/media/app-dark.webp", "inLanguage": "en"}</script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -68,12 +75,20 @@
         </a>
         <a class="link-arrow" href="#download">Other platforms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
+      <p class="dl-meta" data-dl-meta data-template="Version {v} · {s} · {d}" data-template-old="Version {v} · {s}"></p>
       <p class="req small muted" data-req
-         data-win="Windows 10 or 11, 64-bit. Free, with no account."
-         data-mac="macOS 13.4 or later. Not code-signed yet: see the install steps below."
+         data-win="Windows 10 or 11, 64-bit."
+         data-mac="macOS 13.4 or later, Apple silicon. Not code-signed yet: see the install steps below."
          data-linux="AppImage or .deb, 64-bit. Less tested than Windows."
          data-mobile="Tansu is a desktop app for Windows, macOS and Linux."
-         data-other="Windows 10 and 11, macOS 13.4 or later, Linux. Free, with no account.">Windows 10 and 11, macOS 13.4 or later, Linux. Free, with no account.</p>
+         data-other="Windows 10 and 11, macOS 13.4 or later, Linux.">Windows 10 and 11, macOS 13.4 or later, Linux.</p>
+      <ul class="trust" aria-label="Why you can trust it">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span><a href="https://github.com/Dox46/tansu-source">Open source, GPL-3.0</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></svg><span>No account</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg><span>No telemetry</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01"/><path d="M10 16h.01"/></svg><span>Stays on your PC</span></li>
+      </ul>
       </div>
       <div class="hero-demo" aria-hidden="true" data-demo='[{"q": "rental contract", "r": [["pdf", "Rental contract - Harbour Street.pdf", "Residential <mark>Rental Contract</mark>, Flat 3B, 14 Harbour Street"], ["doc", "Rental contract renewal.docx", "… the <mark>contract</mark> renews for twelve months from 1 February"], ["mail", "Re: keys and deposit.eml", "Deposit of £1,150 as set out in the <mark>rental</mark> agreement"]]}, {"q": "lake at sunset", "r": [["img", "IMG_2041.jpg", "Photo: a <mark>lake</mark> with mountains at <mark>sunset</mark>"], ["img", "Holiday 2025 - 14.jpg", "Photo: orange sky over calm water"], ["doc", "Trip notes.md", "… we watched the <mark>sunset</mark> from the <mark>lake</mark> house"]]}, {"q": "electricity bill March", "r": [["pdf", "Invoice 0324 - Volta Energy.pdf", "<mark>Electricity</mark> — billing period 1–31 <mark>March</mark> 2026"], ["sheet", "Household budget 2026.xlsx", "<mark>Electricity</mark> 84.20 · Water 31.00 · Internet 29.99"], ["mail", "Your March statement.eml", "Your <mark>bill</mark> for <mark>March</mark> is ready"]]}]'>
         <div class="hd-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="hd-q"></span><span class="hd-caret"></span></div>
@@ -93,6 +108,28 @@
           <div class="placeholder"><span><b>Main window</b>A search, its preview, then light mode.</span></div>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- What's new -->
+  <section class="section news" id="new" aria-labelledby="new-title">
+    <div class="wrap news-grid">
+      <div class="section-head">
+        <p class="eyebrow">Tansu 0.8.0</p>
+        <h2 class="h2" id="new-title">What's new</h2>
+        <p class="lede">The biggest update so far. It is out for Windows; the macOS and Linux downloads are still version 0.7.1 for now.</p>
+        <p><a class="link-arrow" href="https://github.com/Dox46/tansu/releases/tag/v0.8.0">Full release notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+      </div>
+      <ul class="ticks news-list">
+        <li>Open source, under the GPL-3.0 licence.</li>
+        <li>A three-pane window, in light or dark.</li>
+        <li>Coloured tags, star ratings and private notes on any file.</li>
+        <li>A large preview. Scans open as images.</li>
+        <li>A quick bar: apps, calculator, units, emoji, clipboard history and web search.</li>
+        <li>Tansu Island, a dynamic island at the top of the screen (Windows).</li>
+        <li>Live tracking: changes show up within seconds.</li>
+        <li>More search syntax: OR, "exact phrases", tag:, rating: and date ranges.</li>
+      </ul>
     </div>
   </section>
 
@@ -494,12 +531,13 @@
           <h2 class="h2" id="download-title">Download Tansu</h2>
           <p class="lede" style="margin-top:1rem">Free for personal and professional use. No account, no ads. Open source under GPL-3.0.</p>
         </div>
-        <p class="version" data-version data-template="Version {v}, released {d}" hidden></p>
+        <p class="version" data-version data-link-text="All versions" data-template="Version {v}, released {d}" hidden></p>
       </div>
 
       <div class="platforms">
         <div class="platform" data-platform="win">
           <h3 class="h3">Windows</h3>
+          <p class="ver" data-ver="win" data-template="Version {v} · {d}" data-template-old="Version {v}. The 0.8.0 features are on Windows only for now."></p>
           <p class="req">Windows 10 or 11, 64-bit</p>
           <div class="actions">
             <a class="button" data-asset="win" href="https://github.com/Dox46/tansu/releases/latest">
@@ -518,15 +556,16 @@
             </details>
           </div>
           <ol class="steps">
-            <li>Open <strong>Tansu-Setup-<var>version</var>.exe</strong> and follow the installer.</li>
+            <li>Open <strong>Tansu-Setup-<var>version</var>.exe</strong>.</li>
             <li>Tansu is not code-signed yet, so SmartScreen may say “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-            <li>Choose the folders Tansu may read. Then press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> anywhere to search.</li>
+            <li>There is nothing to choose: it installs in a few seconds and Tansu opens by itself. On the welcome screen, choose the folders Tansu may read. Then press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> anywhere to search.</li>
           </ol>
         </div>
 
         <div class="platform" data-platform="mac">
           <h3 class="h3">macOS</h3>
-          <p class="req">macOS 13.4 or later</p>
+          <p class="ver" data-ver="mac" data-template="Version {v} · {d}" data-template-old="Version {v}. The 0.8.0 features are on Windows only for now."></p>
+          <p class="req">macOS 13.4 or later, Apple silicon</p>
           <div class="actions">
             <a class="button" data-asset="mac" href="https://github.com/Dox46/tansu/releases/latest">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
@@ -553,6 +592,7 @@
 
         <div class="platform" data-platform="linux">
           <h3 class="h3">Linux</h3>
+          <p class="ver" data-ver="linux" data-template="Version {v} · {d}" data-template-old="Version {v}. The 0.8.0 features are on Windows only for now."></p>
           <p class="req">64-bit, AppImage or .deb</p>
           <div class="actions">
             <a class="button" data-asset="linux" href="https://github.com/Dox46/tansu/releases/latest">
@@ -616,6 +656,10 @@
           <div class="answer"><p>Yes, for personal and professional use, on as many of your computers as you like. There is no account, no paid version and no advertising. Tansu is free and open source under the GNU GPL v3: you can read, change and share its <a href="https://github.com/Dox46/tansu-source">source code</a>.</p></div>
         </details>
         <details>
+          <summary>Why does Windows warn me when I install it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <div class="answer"><p>Tansu is not code-signed yet, so SmartScreen may say “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer asks nothing else: a short progress bar, then Tansu opens on its welcome screen, where you choose the folders. You can check the file against its SHA-256 in the download section first.</p></div>
+        </details>
+        <details>
           <summary>Does Tansu send my files or searches anywhere?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
           <div class="answer"><p>No. Tansu goes online only to download its models once, from Hugging Face, and to check GitHub Releases for updates. See <a href="#privacy">Privacy</a>.</p></div>
         </details>
@@ -641,11 +685,20 @@
         </details>
         <details>
           <summary>How can I help?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
-          <div class="answer"><p>Tell us what works and what doesn't, especially on macOS and Linux, in the <a href="https://github.com/Dox46/tansu/issues">GitHub issues</a>. Bug reports and ideas are welcome there.</p></div>
+          <div class="answer"><p>Tell us what works and what doesn't, especially on macOS and Linux, in the <a href="https://github.com/Dox46/tansu-source/issues">GitHub issues</a>. Bug reports and ideas are welcome there.</p></div>
         </details>
       </div>
     </div>
   </section>
+  <aside class="dl-done" id="dl-done" aria-labelledby="dl-done-title" aria-live="polite" hidden>
+    <button class="dl-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <p class="dl-done-title" id="dl-done-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Your download has started</span></p>
+    <ol class="dl-steps" data-for="win" hidden><li>Open <strong>Tansu-Setup</strong> from your Downloads folder.</li><li>Tansu is not code-signed yet. If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li><li>It installs in a few seconds and opens by itself. On the welcome screen, choose the folders Tansu may read, then press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> to search.</li></ol>
+    <ol class="dl-steps" data-for="mac" hidden><li>Open the <strong>.dmg</strong> and drag Tansu to Applications.</li><li>Tansu is not signed yet. The first time, right-click Tansu in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again.</li><li>Choose the folders Tansu may read, then press <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> to search.</li></ol>
+    <ol class="dl-steps" data-for="linux" hidden><li>Make the AppImage executable and start it: <code>chmod +x Tansu-*.AppImage</code>, or install the .deb with <code>sudo apt install ./tansu_*.deb</code>.</li><li>Choose the folders Tansu may read, and search.</li></ol>
+    <p class="dl-more">Not started? <a href="#download">Pick the file yourself</a>, or check its SHA-256 there.</p>
+  </aside>
+
 </main>
 
 <footer class="site-footer dark">
@@ -661,11 +714,12 @@
       <div>
         <h2>Project</h2>
         <ul>
-          <li><a href="https://github.com/Dox46/tansu/releases">Releases</a></li>
-          <li><a href="https://github.com/Dox46/tansu/releases">What's new</a></li>
+          <li><a href="https://github.com/Dox46/tansu/releases/latest">Release notes</a></li>
+          <li><a href="https://github.com/Dox46/tansu/releases">All versions</a></li>
           <li><a href="https://github.com/Dox46/tansu-source">Source code</a></li>
           <li><a href="https://github.com/Dox46/tansu/blob/main/LICENSE">Licence: GPL-3.0</a></li>
-          <li><a href="https://github.com/Dox46/tansu/issues">Report a problem</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="https://github.com/Dox46/tansu-source/issues">Report a bug</a></li>
         </ul>
       </div>
       <div>
