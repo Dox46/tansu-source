@@ -420,7 +420,7 @@ const preferences = () => ({
 
 const LAUNCHER_WIDTH = 750;
 const LAUNCHER_BAR = 58;
-const LAUNCHER_OPEN = 474;
+const LAUNCHER_OPEN = 420;
 
 function createLauncher() {
   const t = nativeTheme.shouldUseDarkColors ? THEME.dark : THEME.light;
