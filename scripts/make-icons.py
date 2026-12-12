@@ -56,8 +56,8 @@ def main() -> None:
         at(256).save(ROOT / ico, sizes=[(s, s) for s in ico_sizes],
                      append_images=[at(s) for s in ico_sizes[:-1]])
     for name, size in (("build/tray.png", 16), ("build/tray@1.5x.png", 24), ("build/tray@2x.png", 32),
-                       ("src/assets/logo.png", 128), ("src/assets/logo-small.png", 64)):
-        # The site keeps the earlier three-bar mark as its favicon, by the owner's choice.
+                       ("src/assets/logo.png", 128), ("src/assets/logo-small.png", 64),
+                       ("site/favicon.png", 64), ("site/apple-touch-icon.png", 180)):
         at(size).save(ROOT / name)
 
 
