@@ -1,9 +1,5 @@
 {
  "out": "rec/quick",
- "size": [
-  1920,
-  1080
- ],
  "steps": [
   {
    "launcher": "show"

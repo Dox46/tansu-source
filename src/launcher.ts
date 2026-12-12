@@ -970,7 +970,7 @@ function drawFoot() {
 
 const BAR_H = 58;
 const FOOT_H = 42;
-const DEFAULT_H = 470;
+const DEFAULT_H = 474;
 let curH = BAR_H;
 let anim = 0;
 function showBody(open: boolean) {
@@ -979,15 +979,14 @@ function showBody(open: boolean) {
   document.body.classList.toggle("open", open);
   requestAnimationFrame(fit);
 }
+// Fixed size once open, like Raycast (750 x 474): the list scrolls inside instead
+// of the window growing down the screen. Only an open action panel may need more.
 function targetHeight() {
   if (body.hidden) return BAR_H;
   const max = Math.round(screen.availHeight * 0.7);
-  let content = list.scrollHeight;
-  if (mode === "clip" && !side.hidden) content = Math.max(content, 420);
-  if (mode === "emoji") content = Math.max(content, 380);
-  let h = BAR_H + content + FOOT_H;
+  let h = DEFAULT_H;
   if (panelOpen) h = Math.max(h, BAR_H + panel.offsetHeight + FOOT_H + 20);
-  return Math.min(max, Math.max(DEFAULT_H, h));
+  return Math.min(max, h);
 }
 function fit() {
   const target = targetHeight();

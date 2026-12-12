@@ -25,7 +25,7 @@ The search engine is written in Rust (`crates/tansu-core`); the interface is an 
 - **Gentle indexing**: pauses on battery and, on Windows, while a full-screen app, game or presentation is in front. Searching keeps working while files are indexed.
 - **Robust index**: checked at start; a damaged index is set aside and rebuilt, keeping your folders.
 - **Drives and cloud folders**: files on a disconnected drive are marked "Not connected" and read again when the drive comes back. OneDrive and iCloud files that are not on the computer are found by name and never downloaded by indexing.
-- **Tansu Island (Windows, optional)**: a Dynamic Island at the top of the screen (music and lyrics, weather, timers, screenshots, clipboard, widgets, themes and more), turned on in Settings > Island. It is [Atoll](https://github.com/Fuwni/dynamic-island-windows), shipped inside Tansu and started and stopped by it.
+- **Tansu Island (Windows, optional)**: a Dynamic Island at the top of the screen (music and lyrics, weather, timers, screenshots, clipboard, widgets, themes and more), turned on in Settings > Island. Tansu starts and stops it.
 - **Automatic updates** from the GitHub Releases of the public repository.
 - **Interface in 12 languages**: English, French, Spanish, Portuguese, German, Russian, Arabic, Hindi, Chinese, Japanese, Korean and Indonesian.
 
@@ -145,7 +145,7 @@ crates/tansu-core/    Rust engine: indexing, text extraction, search, models
   src/index.rs        Folder scanning and indexing
   src/service.rs      Service the Electron app talks to
 electron/             Electron main process and preload script (island.cjs starts and stops Tansu Island)
-island/               Tansu Island: Atoll 2.4.0 (C# WPF, .NET 10, MIT), vendored with Tansu's changes
+island/               Tansu Island (C# WPF, .NET 10, MIT licence), vendored with Tansu's changes
 src/                  Interface (TypeScript): main window, quick-search bar, preview
 index.html            Main window
 launcher.html         Quick-search bar
@@ -234,14 +234,4 @@ Installers and the website are published from the repository `Dox46/tansu`.
 
 ## Credits
 
-Tansu Island is based on **Atoll** by mykolaichechelnytskyi (https://github.com/Fuwni/dynamic-island-windows), under the MIT licence:
-
-> Copyright (c) 2026 mykolaichechelnytskyi
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-The full text is in [`island/LICENSE`](island/LICENSE) and in the third-party notices shipped with the app.
+The licences of the open-source code Tansu includes, Tansu Island's included, are in `build/THIRD-PARTY-NOTICES.txt` (shipped with the app) and `island/LICENSE`.

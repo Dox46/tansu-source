@@ -10,7 +10,6 @@ namespace DynamicIsland.Services;
 public static class TansuHost
 {
     public const string Name = "Tansu Island";
-    public const string Credit = "Based on Atoll by mykolaichechelnytskyi (MIT)";
     public const string ReleasesPage = "https://github.com/Dox46/tansu/releases";
 
     public static string Roaming { get; } = Folder("TANSU_ISLAND_DATA", Environment.SpecialFolder.ApplicationData);

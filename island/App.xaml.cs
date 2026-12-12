@@ -30,7 +30,11 @@ public partial class App : Application
             return;
         }
 
-        _mutex = new Mutex(true, "DynamicIsland.SingleInstance", out bool created);
+        bool pictures = false;
+#if DEBUG
+        pictures = e.Args.Contains("--snapshot");   // README / website pictures: run beside an island already open
+#endif
+        _mutex = new Mutex(true, pictures ? "DynamicIsland.Snapshot" : "DynamicIsland.SingleInstance", out bool created);
         if (created && e.Args.Contains("--quit")) { Shutdown(); return; }   // nothing running to quit
         if (!created && e.Args.Contains("--restart"))
         {

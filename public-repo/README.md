@@ -14,7 +14,7 @@ Website: https://dox46.github.io/tansu/ · Source code: https://github.com/Dox46
 - Coloured tags, star ratings and private notes on any file. Saved searches.
 - The preview opens in a large frame. Light and dark mode.
 - A quick bar: apps, calculator, units and time zones, emoji, clipboard history (off until you turn it on; copies from password managers are never kept), web search, favourites, and an alias or hotkey for any item.
-- Tansu Island (Windows): a dynamic island at the top of the screen, with music and lyrics, timers, weather, clipboard, notes, calendar, file shelf and more. Based on [Atoll](https://github.com/Fuwni/dynamic-island-windows) by mykolaichechelnytskyi (MIT).
+- Tansu Island (Windows): a dynamic island at the top of the screen, with music and lyrics, timers, weather, clipboard, notes, calendar, file shelf and more.
 - Files are tracked live. Search syntax: `OR`, `"exact phrases"`, `tag:`, `rating:`, `has:`, `created:` and date ranges such as `modified:2026-01..2026-03`.
 - Text recognition on macOS (images) and Linux (Tesseract), as well as Windows.
 - A new logo and a liquid glass design. Settings backup and restore.
@@ -59,6 +59,6 @@ Open an [issue](https://github.com/Dox46/tansu/issues). Say which system you use
 
 ## Licence
 
-Tansu is free and open source under the [GNU General Public License v3.0 or later](LICENSE). The source code is at [Dox46/tansu-source](https://github.com/Dox46/tansu-source). The open-source components it includes keep their own licences; they are listed in the app (Settings, "Licences"). Tansu Island is based on [Atoll](https://github.com/Fuwni/dynamic-island-windows), under the MIT licence.
+Tansu is free and open source under the [GNU General Public License v3.0 or later](LICENSE). The source code is at [Dox46/tansu-source](https://github.com/Dox46/tansu-source). The open-source components it includes keep their own licences; they are listed in the app (Settings, "Licences").
 
 © 2026 Dox46

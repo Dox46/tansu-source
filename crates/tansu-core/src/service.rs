@@ -145,6 +145,15 @@ impl Service {
             db::set_meta(&reader, db::META_REPAIRED, &crate::index::now().to_string())?;
         }
         let repaired_at = db::get_meta(&reader, db::META_REPAIRED).and_then(|v| v.parse().ok()).unwrap_or(0);
+        // Not only when an index run starts: a paused index (on battery, a game in
+        // full screen) would otherwise keep showing files a new rule covers.
+        // Off the start path: a first purge can remove a hundred thousand files.
+        let purge_path = db_path.clone();
+        std::thread::spawn(move || {
+            if let Err(e) = db::open(&purge_path).and_then(|c| crate::builtin::migrate(&c)) {
+                eprintln!("built-in exclusions purge: {e}");
+            }
+        });
         Ok(Arc::new(Self {
             indexer: Indexer::new(db_path.clone(), worker_exe),
             db_path,

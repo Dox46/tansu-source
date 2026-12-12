@@ -41,7 +41,7 @@ jobs:
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
 
-      # Tansu Island (island/, Atoll): Windows only.
+      # Tansu Island (island/): Windows only.
       - name: Set up .NET (Tansu Island)
         if: runner.os == 'Windows'
         uses: actions/setup-dotnet@v4

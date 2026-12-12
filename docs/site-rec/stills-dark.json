@@ -1,9 +1,5 @@
 {
  "out": "rec/tmp-dark",
- "size": [
-  1920,
-  1080
- ],
  "steps": [
   {
    "clear": "main"

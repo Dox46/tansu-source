@@ -1511,14 +1511,6 @@
                               Content="Проверять обновления автоматически"/>
                   </StackPanel>
                 </Border>
-                <!-- Tansu Island: the credit for Atoll, which this build is -->
-                <Border Style="{StaticResource Tile}" Margin="0,0,0,10">
-                  <StackPanel>
-                    <TextBlock Text="Tansu Island" FontSize="13"/>
-                    <TextBlock x:Name="AboutCredit" Style="{StaticResource Muted}" Margin="0,2,0,0" TextWrapping="Wrap"
-                               Text="Based on Atoll by mykolaichechelnytskyi (MIT)"/>
-                  </StackPanel>
-                </Border>
                 <Border Style="{StaticResource Tile}" Margin="0,0,0,10">
                   <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="ЗАПУСК" Margin="0,0,0,10"/>

@@ -1,4 +1,4 @@
-// Tansu Island: Atoll (island/, MIT), built by scripts/build-island.ps1 and
+// Tansu Island (island/, MIT), built by scripts/build-island.ps1 and
 // shipped in resources/island on Windows. Tansu starts it when the switch in
 // Settings > Island is on and stops it when the switch goes off or Tansu
 // quits. The island also closes itself if the Tansu process that started it

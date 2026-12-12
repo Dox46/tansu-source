@@ -418,9 +418,9 @@ const preferences = () => ({
   spellcheck: false,
 });
 
-const LAUNCHER_WIDTH = 744;
+const LAUNCHER_WIDTH = 750;
 const LAUNCHER_BAR = 58;
-const LAUNCHER_OPEN = 400;
+const LAUNCHER_OPEN = 474;
 
 function createLauncher() {
   const t = nativeTheme.shouldUseDarkColors ? THEME.dark : THEME.light;

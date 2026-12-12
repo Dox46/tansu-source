@@ -24,7 +24,6 @@ public partial class MainWindow
         if (!Updater.AllowSelfUpdate)
         {
             AutostartSwitch.Visibility = UninstallButton.Visibility = TelegramButton.Visibility = Visibility.Collapsed;
-            AboutCredit.Text = TansuHost.Credit;
         }
         AutoUpdateSwitch.IsChecked = _settings.AutoUpdateCheck;
         if (AppPackage.IsPackaged || !Updater.AllowSelfUpdate) { UpdatesTile.Visibility = Visibility.Collapsed; return; }   // the Store updates it

@@ -4,7 +4,8 @@
 //   TANSU_REC=<script.json>  turns this on; the app quits when the script ends
 //   TANSU_DATA=<dir>         demo data only (required)
 //
-// The script is { "out": "<dir>", "size": [1920, 1080], "steps": [...] }.
+// The script is { "out": "<dir>", "steps": [...] }; optional "size": [w, h] (CSS
+// pixels) and "scale" override the window's normal size and scaling.
 // Steps run in order:
 //   { "wait": ms }                         pause (frames keep coming while recording)
 //   { "rec": "main" | "launcher" | "off" } start or stop capturing that window
@@ -26,28 +27,30 @@ const log = (...a) => console.error("[rec]", ...a);
 
 function attach() {
   if (!process.env.TANSU_DATA) throw new Error("TANSU_REC needs TANSU_DATA (demo data)");
-  // One device pixel per CSS pixel, so a frame is exactly the requested size.
-  app.commandLine.appendSwitch("force-device-scale-factor", "1");
+  // The window opens as it normally does (maximized on a first start, at the
+  // display's own scaling) and is captured at its native pixels, 1:1.
+  // "scale" in the script forces another device scale factor (not for the website).
+  try {
+    const scale = Number(JSON.parse(fs.readFileSync(process.env.TANSU_REC, "utf8")).scale);
+    if (scale) app.commandLine.appendSwitch("force-device-scale-factor", String(scale));
+  } catch { /* run() reports a bad script */ }
   return { run };
 }
 
 async function run({ getWin, getLauncher }) {
   const script = JSON.parse(fs.readFileSync(process.env.TANSU_REC, "utf8"));
   const out = script.out;
-  const [w, h] = script.size || [1920, 1080];
   fs.mkdirSync(out, { recursive: true });
   const frames = [];
   let target = null;
   let t0 = 0;
 
   const win = getWin();
-  win.setContentSize(w, h);
-  win.center();
+  if (script.size) { win.unmaximize(); win.setContentSize(...script.size); win.center(); }
   win.webContents.setBackgroundThrottling(false);
   if (win.webContents.isLoading()) await new Promise((r) => win.webContents.once("did-finish-load", r));
   await delay(script.settle ?? 6000);
-  if (win.isMaximized()) win.unmaximize();
-  win.setContentSize(w, h); // again: a saved window size may have been applied meanwhile
+  if (script.size) { win.unmaximize(); win.setContentSize(...script.size); } // a saved size may have been applied meanwhile
   await delay(500);
 
   const wc = (into) => (into === "launcher" ? getLauncher() : getWin()).webContents;
@@ -98,7 +101,7 @@ async function run({ getWin, getLauncher }) {
   target = null;
   clearInterval(timer);
   while (busy) await delay(20);
-  fs.writeFileSync(path.join(out, "frames.json"), JSON.stringify({ size: [w, h], frames }, null, 1));
+  fs.writeFileSync(path.join(out, "frames.json"), JSON.stringify({ frames }, null, 1));
   log(`${frames.length} frames in ${out}`);
   app.exit(0);
 }

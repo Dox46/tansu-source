@@ -314,7 +314,7 @@ kbd {
 .media {
   position: relative;
   margin: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 5 / 3;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--tone-2);
