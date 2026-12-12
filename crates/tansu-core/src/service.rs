@@ -445,6 +445,17 @@ impl Service {
                 self.kick();
                 Value::Null
             }
+            "builtin_list" => json!(crate::builtin::list(&*self.lock_reader()?)),
+            "builtin_set" => {
+                let on = p.get("on").and_then(Value::as_bool).ok_or_else(|| anyhow!("missing on"))?;
+                let n = crate::builtin::set(&*self.lock_reader()?, &s("id")?, on)?;
+                if !on {
+                    // What it covered is found by the next scan.
+                    self.indexer.cancel.store(true, Ordering::SeqCst);
+                    self.kick();
+                }
+                json!({ "removed": n })
+            }
             "add_folder" | "remove_folder" => {
                 let path = s("path")?;
                 let conn = self.lock_reader()?;
@@ -516,18 +527,6 @@ impl Service {
                     "fullscreen" => self.set_pause(|g| g.fullscreen = on),
                     _ => self.set_pause(|g| g.user = on),
                 }
-                Value::Null
-            }
-            "media_watch" => {
-                crate::notch::watch_media(p.get("on").and_then(Value::as_bool).unwrap_or(false))?;
-                Value::Null
-            }
-            "media_cmd" => {
-                crate::notch::media_cmd(&s("cmd")?)?;
-                Value::Null
-            }
-            "fullscreen_watch" => {
-                crate::notch::watch_fullscreen(p.get("on").and_then(Value::as_bool).unwrap_or(false));
                 Value::Null
             }
             "pause_watch" => {
@@ -853,12 +852,7 @@ pub(crate) fn fullscreen_now() -> bool {
 
 #[cfg(windows)]
 fn fullscreen_app() -> bool {
-    use windows::Win32::UI::Shell::{SHQueryUserNotificationState, QUNS_BUSY, QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN};
-    // SAFETY: takes no input and only writes the value it returns.
-    match unsafe { SHQueryUserNotificationState() } {
-        Ok(s) => s == QUNS_BUSY || s == QUNS_RUNNING_D3D_FULL_SCREEN || s == QUNS_PRESENTATION_MODE,
-        Err(_) => false,
-    }
+    crate::fullscreen::probe().on
 }
 
 #[cfg(feature = "voice")]
@@ -898,15 +892,6 @@ pub fn serve(data_dir: PathBuf) -> Result<()> {
         std::thread::Builder::new().name("fullscreen".into()).spawn(move || fs.watch_fullscreen())?;
     }
     let out = Arc::new(Mutex::new(std::io::stdout()));
-    {
-        let out = out.clone();
-        crate::notch::set_emitter(move |v| {
-            if let Ok(mut o) = out.lock() {
-                let _ = writeln!(o, "{v}");
-                let _ = o.flush();
-            }
-        });
-    }
     {
         let mut o = out.lock().map_err(|_| anyhow!("stdout"))?;
         writeln!(o, "{}", json!({"event": "ready"}))?;

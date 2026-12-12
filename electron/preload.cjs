@@ -51,35 +51,9 @@ contextBridge.exposeInMainWorld("tansu", {
   onOpenSaved: (fn) => ipcRenderer.on("open-saved", (_e, id) => fn(String(id))),
   settingsExport: (text) => ipcRenderer.invoke("settings-export", text),
   settingsImport: () => ipcRenderer.invoke("settings-import"),
-  notchPrefs: () => ipcRenderer.invoke("notch-prefs"),
-  setNotchPrefs: (patch) => ipcRenderer.invoke("set-notch-prefs", patch),
-});
-
-// The notch window's requests (electron/notch.cjs); answered for it only.
-contextBridge.exposeInMainWorld("tansuNotch", {
-  init: () => ipcRenderer.invoke("notch-init"),
-  setLabels: (l) => ipcRenderer.invoke("notch-labels", l),
-  interactive: (on) => ipcRenderer.invoke("notch-interactive", on),
-  expanded: (on) => ipcRenderer.invoke("notch-expanded", on),
-  handoff: (query) => ipcRenderer.invoke("notch-handoff", query),
-  openMain: () => ipcRenderer.invoke("notch-open-main"),
-  openFile: (p) => ipcRenderer.invoke("notch-open-file", p),
-  shelf: () => ipcRenderer.invoke("notch-shelf-list"),
-  shelfAdd: (paths) => ipcRenderer.invoke("notch-shelf-add", paths),
-  shelfRemove: (p) => ipcRenderer.invoke("notch-shelf-remove", p),
-  shelfClear: () => ipcRenderer.invoke("notch-shelf-clear"),
-  drag: (p) => ipcRenderer.send("notch-drag", p),
-  timerStart: (minutes) => ipcRenderer.invoke("notch-timer-start", minutes),
-  timerCancel: (id) => ipcRenderer.invoke("notch-timer-cancel", id),
-  mediaCmd: (cmd) => ipcRenderer.invoke("notch-media-cmd", cmd),
-  clipOn: () => ipcRenderer.invoke("lx-prefs").then((p) => !!p?.clipboard),
-  clipList: () => ipcRenderer.invoke("lx-clip-list"),
-  clipThumb: (id, size) => ipcRenderer.invoke("lx-clip-thumb", id, size),
-  clipCopy: (id) => ipcRenderer.invoke("lx-clip-copy", id),
-  on: (channel, fn) => {
-    if (!/^notch-(prefs|timers|timer-done|media|busy|shelf|clip-changed)$/.test(channel)) return;
-    ipcRenderer.on(channel, (_e, ...args) => fn(...args));
-  },
+  islandState: () => ipcRenderer.invoke("island-state"),
+  setIsland: (on) => ipcRenderer.invoke("island-set", !!on),
+  islandSettings: () => ipcRenderer.invoke("island-settings"),
 });
 
 // The launcher's own requests (electron/launcher-extras.cjs); answered for

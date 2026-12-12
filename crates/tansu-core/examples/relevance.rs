@@ -25,6 +25,7 @@ fn main() -> Result<()> {
     sem.refresh(&conn)?;
     pics.refresh(&conn)?;
     let (mut hits_all, mut good_all, mut must_all, mut found_all) = (0usize, 0usize, 0usize, 0usize);
+    let (mut top_all, mut top_good) = (0usize, 0usize);
     for line in std::fs::read_to_string(qfile)?.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')) {
         let f: Vec<&str> = line.split('\t').collect();
         let split = |i: usize| -> Vec<String> { f.get(i).map(|s| s.split(';').map(|x| x.trim().to_lowercase()).filter(|x| !x.is_empty()).collect()).unwrap_or_default() };
@@ -34,6 +35,7 @@ fn main() -> Result<()> {
             let doc: i64 = conn.query_row("SELECT id FROM docs WHERE name = ?1", [file], |r| r.get(0))?;
             let hits = tansu_core::search::similar(&conn, doc, &sem.like(doc, 20)?, &pics.like(doc, 20)?, 20)?;
             score(q, &hits, &must, &ok, &mut hits_all, &mut good_all, &mut must_all, &mut found_all);
+            top5(&hits, &must, &ok, &mut top_all, &mut top_good);
             continue;
         }
         let pq = tansu_core::parse_query(q, tansu_core::index::now());
@@ -48,13 +50,24 @@ fn main() -> Result<()> {
         }
         let hits = tansu_core::search(&conn, &pq, 20, r.as_ref(), p.as_ref())?;
         score(q, &hits, &must, &ok, &mut hits_all, &mut good_all, &mut must_all, &mut found_all);
+        top5(&hits, &must, &ok, &mut top_all, &mut top_good);
     }
     println!(
-        "PRECISION {:.3} ({good_all}/{hits_all})  RECALL {:.3} ({found_all}/{must_all})",
+        "PRECISION {:.3} ({good_all}/{hits_all})  TOP-5 PRECISION {:.3} ({top_good}/{top_all})  RECALL {:.3} ({found_all}/{must_all})",
         good_all as f64 / hits_all.max(1) as f64,
+        top_good as f64 / top_all.max(1) as f64,
         found_all as f64 / must_all.max(1) as f64
     );
     Ok(())
+}
+
+/// Of the first five results (what fits on screen), how many are right.
+fn top5(hits: &[tansu_core::Hit], must: &[String], ok: &[String], all: &mut usize, good: &mut usize) {
+    for h in hits.iter().take(5) {
+        let n = h.name.to_lowercase();
+        *all += 1;
+        *good += must.iter().chain(ok).any(|m| n.contains(m.as_str())) as usize;
+    }
 }
 
 #[allow(clippy::too_many_arguments)]

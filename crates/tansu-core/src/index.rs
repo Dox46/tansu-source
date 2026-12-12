@@ -31,7 +31,7 @@ const COMMIT_EVERY: Duration = Duration::from_secs(1);
 
 pub(crate) const SKIP_DIRS: &[&str] = &[
     "node_modules", ".git", ".svn", ".hg", "target", "__pycache__", ".venv", "venv", ".gradle",
-    ".idea", ".vs", "$RECYCLE.BIN", "System Volume Information", ".cache", ".npm", ".pnpm-store",
+    ".idea", ".vs", "System Volume Information", ".cache", ".npm", ".pnpm-store",
 ];
 
 #[derive(Debug, Clone, Default, Serialize)]
@@ -148,8 +148,10 @@ impl Indexer {
         let mut conn = db::open(&self.db_path)?;
         let roots = db::roots(&conn)?;
         let skip = db::excluded(&conn)?;
+        crate::builtin::migrate(&conn)?;
+        let builtin = crate::builtin::Excluder::load(&conn);
 
-        let scan = self.scan(&roots, &skip);
+        let scan = self.scan(&roots, &skip, &builtin);
         if self.cancel.load(Ordering::SeqCst) {
             self.set(|p| p.phase = "idle".into());
             return Ok(());
@@ -204,7 +206,8 @@ impl Indexer {
         self.cancel.store(false, Ordering::SeqCst);
         let mut conn = db::open(&self.db_path)?;
         let roots = db::roots(&conn)?;
-        let mut rules = crate::watch::Rules::new(&roots, &db::excluded(&conn)?, self.db_path.parent());
+        let builtin = crate::builtin::Excluder::load(&conn);
+        let mut rules = crate::watch::Rules::new(&roots, &db::excluded(&conn)?, self.db_path.parent()).with_builtin(builtin.clone());
         let mut touched: HashMap<PathBuf, bool> = HashMap::new();
         for (p, deep) in &ch.paths {
             if rules.allows(p) {
@@ -239,7 +242,7 @@ impl Indexer {
             match std::fs::symlink_metadata(p) {
                 Ok(m) if m.is_dir() => {
                     if *deep {
-                        self.walk(p, &skip, &inside, &mut scan);
+                        self.walk(p, &skip, &builtin, &inside, &mut scan);
                         dirs.push(ps.to_owned());
                     }
                 }
@@ -276,7 +279,7 @@ impl Indexer {
         Ok(n)
     }
 
-    fn scan(&self, roots: &[String], skip: &[String]) -> Scan {
+    fn scan(&self, roots: &[String], skip: &[String], builtin: &crate::builtin::Excluder) -> Scan {
         let mut out = Scan::default();
         // A linked file is indexed when what it points to is inside one of
         // the folders, never when it leads elsewhere on the disk.
@@ -288,7 +291,7 @@ impl Indexer {
                 out.offline.push(root.clone());
                 continue;
             }
-            if !self.walk(Path::new(root), skip, &inside, &mut out) {
+            if !self.walk(Path::new(root), skip, builtin, &inside, &mut out) {
                 return out;
             }
         }
@@ -300,8 +303,9 @@ impl Indexer {
         out
     }
 
-    fn walk(&self, start: &Path, skip: &[String], inside: &[PathBuf], out: &mut Scan) -> bool {
+    fn walk(&self, start: &Path, skip: &[String], builtin: &crate::builtin::Excluder, inside: &[PathBuf], out: &mut Scan) -> bool {
         let skip: Vec<PathBuf> = skip.iter().map(|p| PathBuf::from(fold_path(p))).collect();
+        let builtin = builtin.clone();
         let trace = crate::env_os("TRACE").is_some();
         let walker = ignore::WalkBuilder::new(start)
             .hidden(true)
@@ -317,7 +321,7 @@ impl Indexer {
                     return true;
                 }
                 let n = e.file_name().to_string_lossy();
-                if SKIP_DIRS.iter().any(|s| s.eq_ignore_ascii_case(&n)) {
+                if SKIP_DIRS.iter().any(|s| s.eq_ignore_ascii_case(&n)) || builtin.excludes(e.path()) {
                     return false;
                 }
                 skip.is_empty() || !skip.iter().any(|x| PathBuf::from(fold_path(&e.path().to_string_lossy())) == *x)

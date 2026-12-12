@@ -227,9 +227,13 @@ fn search_one(conn: &Connection, q: &Query, limit: usize, semantic: Option<&Rank
     };
     let fused = fuse(&[(1.5, &names), (1.2, &texts), (0.8, sem), (0.8, &pics)]);
 
-    let mut hits = Vec::new();
+    let prose = reads_as_prose(q);
+    // With the nudges below a file can overtake those a little above it, so
+    // a few more are looked at than are kept.
+    let pool = if prose { limit * 3 + 10 } else { limit };
+    let mut kept = Vec::new();
     for (doc, score, chunk, mask) in fused {
-        if hits.len() >= limit {
+        if kept.len() >= pool {
             break;
         }
         if excluded.contains(&doc)
@@ -243,9 +247,58 @@ fn search_one(conn: &Connection, q: &Query, limit: usize, semantic: Option<&Rank
         if !q.accepts(&row.path, &row.ext, row.size, row.mtime, row.ctime) {
             continue;
         }
-        hits.push(make_hit(conn, doc, row, score, chunk, mask, &words)?);
+        let score = if prose { score * kind_weight(&row.ext) * place_weight(&row.path) } else { score };
+        kept.push((doc, row, score, chunk, mask));
     }
-    Ok(hits)
+    kept.sort_by(|a, b| b.2.total_cmp(&a.2));
+    kept.truncate(limit);
+    kept.into_iter().map(|(doc, row, score, chunk, mask)| make_hit(conn, doc, row, score, chunk, mask, &words)).collect()
+}
+
+const PROSE_EXT: &[&str] = &["pdf", "docx", "doc", "odt", "rtf", "md", "txt", "pptx", "ppt", "odp", "epub"];
+const CODE_EXT: &[&str] = &["js", "mjs", "cjs", "ts", "json", "py", "xml", "csv", "log", "ldb", "yml", "yaml", "toml", "ini", "rs", "java", "c", "cpp", "h", "cs", "go", "rb", "php", "sql"];
+
+/// Words someone would say, not code: no filter on the kind of file, and no
+/// identifiers (dots, underscores, camelCase).
+fn reads_as_prose(q: &Query) -> bool {
+    if !q.exts.is_empty() || !q.groups.is_empty() || q.text.trim().is_empty() {
+        return false;
+    }
+    q.text.split_whitespace().all(|w| {
+        let camel = w.chars().zip(w.chars().skip(1)).any(|(a, b)| a.is_lowercase() && b.is_uppercase());
+        !camel && !w.contains(['.', '_', '(', ')', '/', '\\', ':', '=', '{', '}'])
+    })
+}
+
+/// Documents people write over code and data that merely contain the words.
+fn kind_weight(ext: &str) -> f64 {
+    let e = ext.to_ascii_lowercase();
+    if PROSE_EXT.contains(&e.as_str()) {
+        1.15
+    } else if CODE_EXT.contains(&e.as_str()) {
+        0.9
+    } else {
+        1.0
+    }
+}
+
+/// The person's own folders over the folders of apps and tools.
+fn place_weight(path: &str) -> f64 {
+    let mut own = false;
+    for c in std::path::Path::new(path).components() {
+        let c = c.as_os_str().to_string_lossy().to_lowercase();
+        match c.as_str() {
+            "appdata" | "application data" | "application support" | "program files" | "program files (x86)" | "programdata"
+            | "node_modules" | "site-packages" => return 0.95,
+            "documents" | "desktop" | "downloads" | "my documents" => own = true,
+            _ => {}
+        }
+    }
+    if own {
+        1.08
+    } else {
+        1.0
+    }
 }
 
 fn negated_docs(conn: &Connection, q: &Query) -> Result<HashSet<i64>> {
@@ -554,6 +607,18 @@ pub fn stats(conn: &Connection) -> Result<Stats> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn prose_nudges_only_for_natural_queries() {
+        let q = |s: &str| crate::query::parse(s, 0);
+        assert!(reads_as_prose(&q("quantum physics")));
+        for code in ["evolve_state", "QuantumRegister", "arxiv.org", "ext:js quantum", "type:code quantum"] {
+            assert!(!reads_as_prose(&q(code)), "{code}");
+        }
+        assert!(kind_weight("pdf") > kind_weight("txt") - 0.01 && kind_weight("docx") > kind_weight("js"));
+        assert!(place_weight(r"C:\Users\ana\Documents\PHY1007\notes.pdf") > place_weight(r"C:\Users\ana\Zotero\translators\arXiv.js"));
+        assert!(place_weight(r"C:\Users\ana\Zotero\x.js") > place_weight(r"C:\Users\ana\AppData\Roaming\x\y.json"));
+    }
     use crate::text::fts_prepare;
 
     fn db_with(docs: &[(&str, &str)]) -> (tempfile::TempDir, Connection) {

@@ -17,6 +17,10 @@ fn main() -> Result<()> {
         args.remove(0);
     }
     let cmd = args.first().cloned().unwrap_or_default();
+    if cmd == "fullscreen" {
+        println!("{}", serde_json::to_string_pretty(&tansu_core::fullscreen::probe())?);
+        return Ok(());
+    }
     if cmd == "serve" {
         let dir = args.get(1).map(PathBuf::from).unwrap_or_else(|| default_db().parent().unwrap().to_path_buf());
         return tansu_core::service::serve(dir);

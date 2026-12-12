@@ -9,6 +9,6 @@ export default defineConfig({
   build: {
     target: "es2022",
     outDir: "dist",
-    rollupOptions: { input: { main: "index.html", launcher: "launcher.html", peek: "peek.html", notch: "notch.html" } },
+    rollupOptions: { input: { main: "index.html", launcher: "launcher.html", peek: "peek.html" } },
   },
 });

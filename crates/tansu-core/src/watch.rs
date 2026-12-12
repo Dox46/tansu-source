@@ -68,6 +68,8 @@ pub struct Rules {
     data: Option<PathBuf>,
     ignores: HashMap<PathBuf, Option<Gitignore>>,
     in_git: HashMap<PathBuf, bool>,
+    builtin: crate::builtin::Excluder,
+    hidden: HashMap<PathBuf, bool>,
 }
 
 impl Rules {
@@ -78,7 +80,27 @@ impl Rules {
             data: data_dir.map(Path::to_path_buf),
             ignores: HashMap::new(),
             in_git: HashMap::new(),
+            builtin: crate::builtin::Excluder::default(),
+            hidden: HashMap::new(),
         }
+    }
+
+    pub fn with_builtin(mut self, b: crate::builtin::Excluder) -> Self {
+        self.builtin = b;
+        self
+    }
+
+    /// Hidden folders between the root and the path (AppData, for one): a
+    /// scan never enters them, so changes seen inside them are dropped too.
+    #[cfg(windows)]
+    fn hidden_dir(&mut self, d: &Path) -> bool {
+        use std::os::windows::fs::MetadataExt;
+        if let Some(v) = self.hidden.get(d) {
+            return *v;
+        }
+        let v = std::fs::symlink_metadata(d).is_ok_and(|m| m.file_attributes() & 2 != 0);
+        self.hidden.insert(d.to_path_buf(), v);
+        v
     }
 
     pub fn allows(&mut self, p: &Path) -> bool {
@@ -97,8 +119,18 @@ impl Rules {
         if names.iter().any(|n| n.starts_with('.')) || names.last().is_some_and(|n| n.starts_with("~$")) {
             return false;
         }
-        if names.iter().rev().skip(1).any(|n| SKIP_DIRS.iter().any(|s| s.eq_ignore_ascii_case(n))) {
+        if names.iter().rev().skip(1).any(|n| SKIP_DIRS.iter().any(|s| s.eq_ignore_ascii_case(n))) || self.builtin.excludes(p) {
             return false;
+        }
+        #[cfg(windows)]
+        {
+            let mut d = p.parent();
+            while let Some(x) = d.filter(|x| x.starts_with(&root) && *x != root.as_path()) {
+                if self.hidden_dir(x) {
+                    return false;
+                }
+                d = x.parent();
+            }
         }
         let meta = std::fs::symlink_metadata(p).ok();
         #[cfg(windows)]

@@ -8,7 +8,7 @@ import {
   Pause, Play, BatteryLow, Gamepad2, FileX, FileQuestionMark, FileSearch, RotateCcw, Wrench, Unplug,
   Files, Clock, PanelLeft, ArrowUpDown, ScrollText, Sheet, CodeXml, Star, Tag as TagIcon, Trash, Plus, Bookmark, BookmarkCheck, Maximize2, ListPlus, Ellipsis, Archive, Pencil,
   Sun, Moon, Palette, SlidersHorizontal, Gauge, Tags, Info, ArrowUp, ArrowDown, Merge, Upload, ClipboardList, Eraser, Globe, ALargeSmall, Rows3, Rows2, History, Hand, Lock, Smile, Calculator, AppWindow, Link, Command, Layers, ListFilter, TextQuote, Sparkles,
-  BookmarkPlus, AtSign, Timer, PanelTop, type IconNode,
+  BookmarkPlus, AtSign, Timer, PanelTop, StickyNote, CloudSun, Ruler, Cpu, Volume2, BatteryMedium, MapPin, type IconNode,
 } from "lucide";
 
 export type Group = "pdf" | "document" | "sheet" | "slides" | "code" | "text" | "image" | "audio" | "video" | "archive" | "email" | "other";
@@ -35,11 +35,7 @@ export type UpdateState = {
   url?: string;
 };
 export type Theme = "system" | "light" | "dark";
-export type NotchModule = "search" | "status" | "shelf" | "clip" | "media" | "timers";
-export type NotchPrefs = {
-  enabled: boolean; display: "primary" | "cursor"; open: "hover" | "click"; hideFullscreen: boolean;
-  modules: { id: NotchModule; on: boolean }[]; supported: boolean; platform: string; mediaAvailable: boolean;
-};
+export type IslandState = { supported: boolean; installed: boolean; enabled: boolean; running: boolean };
 export type VoiceState = "absent" | "downloading" | "available" | "loading" | "ready" | "failed";
 export type AppState = {
   stats: Stats; progress: Progress; semantic: "waiting" | "loading" | "ready" | "failed" | "off"; semantic_error: string; embedding: number;
@@ -116,8 +112,9 @@ declare global {
       onOpenSaved(fn: (id: string) => void): void;
       settingsExport(text: string): Promise<string | null>;
       settingsImport(): Promise<string | null>;
-      notchPrefs(): Promise<NotchPrefs>;
-      setNotchPrefs(patch: Partial<NotchPrefs>): Promise<NotchPrefs>;
+      islandState(): Promise<IslandState>;
+      setIsland(on: boolean): Promise<IslandState>;
+      islandSettings(): Promise<IslandState>;
     };
   }
 }
@@ -131,7 +128,7 @@ const ICONS: Record<string, IconNode> = {
   Pause, Play, BatteryLow, Gamepad2, FileX, FileQuestionMark, FileSearch, RotateCcw, Wrench, Unplug,
   Files, Clock, PanelLeft, ArrowUpDown, ScrollText, Sheet, CodeXml, Star, Tag: TagIcon, Trash, Plus, Bookmark, BookmarkCheck, Maximize2, ListPlus, Ellipsis, Archive, Pencil,
   Sun, Moon, Palette, SlidersHorizontal, Gauge, Tags, Info, ArrowUp, ArrowDown, Merge, Upload, ClipboardList, Eraser, Globe, ALargeSmall, Rows3, Rows2, History, Hand, Lock, Smile, Calculator, AppWindow, Link, Command, Layers, ListFilter, TextQuote, Sparkles,
-  BookmarkPlus, AtSign, Timer, PanelTop,
+  BookmarkPlus, AtSign, Timer, PanelTop, StickyNote, CloudSun, Ruler, Cpu, Volume2, BatteryMedium, MapPin,
 };
 export function icon(name: string, size = 18) {
   const el = createElement(ICONS[name] ?? File);

@@ -147,6 +147,10 @@ pub fn explain(conn: &Connection, path: &str) -> Result<Explain> {
         out.folder = Some(x);
         return Ok(out);
     }
+    if crate::builtin::Excluder::load(conn).excludes(p) {
+        out.kind = "system";
+        return Ok(out);
+    }
 
     let comps: Vec<_> = p.components().collect();
     let depth = Path::new(&root).components().count().min(comps.len());
@@ -307,6 +311,7 @@ mod tests {
 
         assert_eq!(kind(&conn, &write("node_modules/pkg/readme.md")).kind, "system");
         assert_eq!(kind(&conn, &write("~$draft.docx")).kind, "system");
+        assert_eq!(kind(&conn, &write("App/GPUCache/data_1")).kind, "system");
         let e = kind(&conn, &write(".notes/plan.txt"));
         assert_eq!(e.kind, "hidden");
         assert_eq!(e.folder.as_deref(), root.join(".notes").to_str());

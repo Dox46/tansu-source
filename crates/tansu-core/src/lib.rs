@@ -1,13 +1,14 @@
 //! Tansu: local file search that works in every language.
 
+pub mod builtin;
 pub mod db;
 pub mod diagnose;
 pub mod extract;
 pub mod formats;
+pub mod fullscreen;
 pub mod index;
 pub mod legacy;
 pub mod library;
-pub mod notch;
 pub mod ocr;
 pub mod opendoc;
 pub mod photos;

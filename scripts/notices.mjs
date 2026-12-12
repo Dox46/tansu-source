@@ -169,6 +169,28 @@ function artwork() {
 }
 
 /**
+ * Tansu Island (Windows only): Atoll, the .NET runtime it is published with,
+ * and its NuGet packages. Licence files come from the NuGet cache when there.
+ */
+function islandParts() {
+  if (process.platform !== "win32") return [];
+  const nuget = path.join(process.env.NUGET_PACKAGES || path.join(process.env.USERPROFILE || "", ".nuget", "packages"));
+  const pkg = (id, version, license, url) => ({ name: id, version, license, url, files: licenceFiles(path.join(nuget, id.toLowerCase(), version)) });
+  return [
+    { name: "Atoll", version: "2.4.0 (as Tansu Island)", license: "MIT", url: "https://github.com/Fuwni/dynamic-island-windows",
+      files: [{ name: "LICENSE", text: read(path.join(root, "island", "LICENSE")) }] },
+    { name: ".NET runtime and Windows Desktop runtime", version: "10", license: "MIT", url: "https://github.com/dotnet/runtime", files: [] },
+    pkg("Microsoft.Web.WebView2", "1.0.4314.35", "Microsoft WebView2 SDK licence (BSD-style)", "https://www.nuget.org/packages/Microsoft.Web.WebView2"),
+    pkg("Microsoft.Diagnostics.Tracing.TraceEvent", "4.0.0", "MIT", "https://github.com/microsoft/perfview"),
+    pkg("NAudio.Core", "3.3.0", "MIT", "https://github.com/naudio/NAudio"),
+    pkg("NAudio.Wasapi", "3.3.0", "MIT", "https://github.com/naudio/NAudio"),
+    pkg("NAudio.WinMM", "3.3.0", "MIT", "https://github.com/naudio/NAudio"),
+    pkg("ScreenRecorderLib", "7.0.1", "MIT", "https://github.com/sskodje/ScreenRecorderLib"),
+    pkg("ZXing.Net", "0.16.11", "Apache-2.0", "https://github.com/micjahn/ZXing.Net"),
+  ];
+}
+
+/**
  * Some crates ship no licence file and only name a standard licence (MIT,
  * Apache-2.0...). Its text is printed once, at the end, taken from another
  * component that ships it in a file of its own (LICENSE-MIT, LICENSE-APACHE...).
@@ -232,6 +254,7 @@ function section(title, list, standard, missing) {
 const rust = rustPackages();
 const js = jsPackages();
 const art = artwork();
+const island = islandParts();
 const standardRaw = standardTexts([...rust, ...js]);
 const standard = new Map([...standardRaw].map(([id, text]) => [id, { text, used: false }]));
 const missing = [];
@@ -240,18 +263,19 @@ const body = [
   "Tansu",
   "Third-party notices",
   "",
-  "Tansu is free to use but is not open source; its own licence comes first",
-  "below. Tansu includes the open-source components listed after it. Each one",
-  "remains under its own licence, reproduced here. Electron's and Chromium's",
-  "licences are in LICENSE.electron.txt and LICENSES.chromium.html, installed",
-  "next to this file.",
+  "Tansu is free and open source, under the GNU General Public License v3.0",
+  "or later (GPL-3.0); its licence comes first below. Tansu includes the",
+  "open-source components listed after it. Each one remains under its own",
+  "licence, reproduced here. Electron's and Chromium's licences are in",
+  "LICENSE.electron.txt and LICENSES.chromium.html, installed next to this file.",
   "",
-  RULE, "Tansu licence", RULE, "",
+  RULE, "Tansu licence (GPL-3.0-or-later)", RULE, "",
   read(path.join(root, "LICENSE")), "",
   ...section("Engine (Rust crates)", rust, standard, missing),
   ...section("Native libraries", NATIVE, standard, missing),
   ...section("Interface (JavaScript packages and fonts)", js, standard, missing),
   ...(art.length ? section("Artwork", art, standard, missing) : []),
+  ...(island.length ? section("Tansu Island (Windows): Atoll and its components", island, standard, missing) : []),
 ];
 const used = [...standard].filter(([, s]) => s.used);
 if (used.length) {

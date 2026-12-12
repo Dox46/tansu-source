@@ -10,7 +10,7 @@ import { CHANGELOG } from "./changelog";
 import {
   ctx, icon, GROUP_ICON, HAS_THUMB, nf, fmtSize, fmtDateTime, fmtWhen, dirOf, thumbUrl, marked, plainWords,
   nameRanges, shortDir, IS_MAC, modKey, MOD, keyParts, keyLabel, macKeys, isOffline,
-  type Group, type Hit, type Theme, type Passage, type Preview, type AppState, type Tag, type TagCount, type TagKind, type FileInfo, type Brief, type UpdateState, type Problems, type Explain, type Category, type NotchPrefs, type NotchModule,
+  type Group, type Hit, type Theme, type Passage, type Preview, type AppState, type Tag, type TagCount, type TagKind, type FileInfo, type Brief, type UpdateState, type Problems, type Explain, type Category, type IslandState,
 } from "./shared";
 import { viewKind, renderView } from "./viewer";
 import { openFind, closeFind } from "./find";
@@ -2689,7 +2689,7 @@ if (IS_MAC) document.documentElement.classList.add("mac");
 window.tansu.onSetQuery((v) => { q.value = v; q.focus(); onInput(); });
 
 const setNav = $("setNav");
-const SECTIONS = ["general", "appearance", "notch", "search", "quickbar", "shortcuts", "indexing", "library", "privacy", "about"] as const;
+const SECTIONS = ["general", "appearance", "island", "search", "quickbar", "shortcuts", "indexing", "library", "privacy", "about"] as const;
 type SetSection = (typeof SECTIONS)[number];
 let setSec: SetSection = SECTIONS.includes(store.get("setSec") as SetSection) ? store.get("setSec") as SetSection : "general";
 
@@ -2705,7 +2705,8 @@ function showSection(sec: SetSection) {
   $("setMain").scrollTop = 0;
   if (sec === "library") void drawTagManager();
   if (sec === "quickbar") void drawQuickBar();
-  if (sec === "notch") void drawNotch();
+  if (sec === "island") void drawIsland();
+  if (sec === "search") void drawBuiltin();
   if (sec === "shortcuts") void drawShortcuts();
   if (sec === "privacy") showHistoryInfo();
 }
@@ -2921,44 +2922,39 @@ function smallBtn(iconName: string, label: string, onClick: () => void, disabled
   return b;
 }
 
-const NOTCH_ICON: Record<NotchModule, string> = { search: "Search", status: "Gauge", shelf: "Layers", clip: "ClipboardList", media: "Music", timers: "Timer" };
-const notchSwitch = $<HTMLButtonElement>("notchSwitch");
-const notchFsSwitch = $<HTMLButtonElement>("notchFsSwitch");
-async function setNotch(patch: Partial<NotchPrefs>) {
-  await window.tansu.setNotchPrefs(patch).catch(() => {});
-  void drawNotch();
+// Tansu Island (Atoll, in resources/island): Windows only.
+const islandSwitch = $<HTMLButtonElement>("islandSwitch");
+const islandSettingsBtn = $<HTMLButtonElement>("islandSettingsBtn");
+function showIsland(st: IslandState) {
+  $("islandMissing").hidden = st.installed;
+  islandSwitch.disabled = !st.installed;
+  setSwitch(islandSwitch, st.enabled);
+  islandSettingsBtn.disabled = !st.installed;
 }
-notchSwitch.onclick = () => { if (!notchSwitch.disabled) void setNotch({ enabled: !isOn(notchSwitch) }); };
-notchFsSwitch.onclick = () => void setNotch({ hideFullscreen: !isOn(notchFsSwitch) });
+islandSwitch.onclick = async () => {
+  if (islandSwitch.disabled) return;
+  try { showIsland(await window.tansu.setIsland(!isOn(islandSwitch))); } catch { /* drawn again on the next visit */ }
+};
+islandSettingsBtn.onclick = async () => {
+  try { showIsland(await window.tansu.islandSettings()); } catch { /* not installed */ }
+};
+async function drawIsland() {
+  try { showIsland(await window.tansu.islandState()); } catch { /* not answered */ }
+}
+if (IS_WIN) setNav.querySelector<HTMLElement>('[data-sec="island"]')!.hidden = false;
+else if (setSec === "island") setSec = "general";
 
-async function drawNotch() {
-  let p: NotchPrefs;
-  try { p = await window.tansu.notchPrefs(); } catch { return; }
-  $("notchWayland").hidden = p.supported;
-  notchSwitch.disabled = !p.supported;
-  setSwitch(notchSwitch, p.enabled);
-  setSwitch(notchFsSwitch, p.hideFullscreen);
-  seg("notchScreenSeg", p.display, (v) => void setNotch({ display: v as NotchPrefs["display"] }));
-  seg("notchOpenSeg", p.open, (v) => void setNotch({ open: v as NotchPrefs["open"] }));
-  const list = p.modules;
-  const save = (modules: NotchPrefs["modules"]) => void setNotch({ modules });
-  $("notchModules").replaceChildren(...list.map((m, i) => {
-    const label = t(`nm_${m.id}` as AnyKey);
-    const acts = document.createElement("div");
-    acts.className = "rowacts";
-    const move = (d: number) => { const l = [...list]; [l[i], l[i + d]] = [l[i + d], l[i]]; save(l); };
-    acts.append(
-      smallBtn("ArrowUp", t("moveUp"), () => move(-1), i === 0),
-      smallBtn("ArrowDown", t("moveDown"), () => move(1), i === list.length - 1),
-      switchBtn(m.on, label, () => save(list.map((x) => (x.id === m.id ? { ...x, on: !x.on } : x)))),
-    );
-    return settingRow(icon(NOTCH_ICON[m.id], 18), label, "", acts);
+async function drawBuiltin() {
+  let list: { id: string; on: boolean }[];
+  try { list = await window.tansu.call("builtin_list"); } catch { return; }
+  $("builtinList").replaceChildren(...list.map((r) => {
+    const row = settingRow(icon("FolderX", 18), r.id, "", switchBtn(r.on, r.id, async () => {
+      await window.tansu.call("builtin_set", { id: r.id, on: !r.on }).catch(report);
+      void drawBuiltin();
+    }));
+    row.querySelector(".stext span")?.setAttribute("dir", "ltr");
+    return row;
   }));
-  if (!p.mediaAvailable) {
-    const li = settingRow(icon("Music", 18), t("nm_media"), t("notchMediaMac"), document.createElement("span"));
-    li.classList.add("off");
-    $("notchModules").append(li);
-  }
 }
 
 async function drawQuickBar() {

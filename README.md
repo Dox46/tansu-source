@@ -25,6 +25,7 @@ The search engine is written in Rust (`crates/tansu-core`); the interface is an 
 - **Gentle indexing**: pauses on battery and, on Windows, while a full-screen app, game or presentation is in front. Searching keeps working while files are indexed.
 - **Robust index**: checked at start; a damaged index is set aside and rebuilt, keeping your folders.
 - **Drives and cloud folders**: files on a disconnected drive are marked "Not connected" and read again when the drive comes back. OneDrive and iCloud files that are not on the computer are found by name and never downloaded by indexing.
+- **Tansu Island (Windows, optional)**: a Dynamic Island at the top of the screen (music and lyrics, weather, timers, screenshots, clipboard, widgets, themes and more), turned on in Settings > Island. It is [Atoll](https://github.com/Fuwni/dynamic-island-windows), shipped inside Tansu and started and stopped by it.
 - **Automatic updates** from the GitHub Releases of the public repository.
 - **Interface in 12 languages**: English, French, Spanish, Portuguese, German, Russian, Arabic, Hindi, Chinese, Japanese, Korean and Indonesian.
 
@@ -73,6 +74,7 @@ Prerequisites:
 - [Rust](https://rustup.rs/) stable
 - [Node.js](https://nodejs.org/) 20 or later
 - [pnpm](https://pnpm.io/) 10
+- On Windows, for Tansu Island: the [.NET 10 SDK](https://dotnet.microsoft.com/download) (`pnpm dist:win` runs `scripts/build-island.ps1`, a self-contained `dotnet publish` into `island/publish`)
 - On Linux: a C toolchain, `pkg-config`, `cmake` and `clang` (for example `sudo apt install build-essential pkg-config cmake clang`)
 
 ```sh
@@ -142,7 +144,8 @@ crates/tansu-core/    Rust engine: indexing, text extraction, search, models
   src/search.rs       Ranking
   src/index.rs        Folder scanning and indexing
   src/service.rs      Service the Electron app talks to
-electron/             Electron main process and preload script
+electron/             Electron main process and preload script (island.cjs starts and stops Tansu Island)
+island/               Tansu Island: Atoll 2.4.0 (C# WPF, .NET 10, MIT), vendored with Tansu's changes
 src/                  Interface (TypeScript): main window, quick-search bar, preview
 index.html            Main window
 launcher.html         Quick-search bar
@@ -228,3 +231,17 @@ Installers and the website are published from the repository `Dox46/tansu`.
 - **Releases**: push a tag `vX.Y.Z`. `.github/workflows/release.yml` builds the installers on Windows, macOS and Linux, writes `SHA256SUMS.txt`, and creates a **draft** release with the same tag in `Dox46/tansu` (installers, `.blockmap` and `latest*.yml` for the updater, and the checksums). Review it there and publish it. The app's updater reads the releases of `Dox46/tansu` (`publish` in `package.json`).
 - **Website**: `.github/workflows/pages.yml` ("Publish site") copies `site/` and the files in `public-repo/` to the root of `Dox46/tansu` on every push to `main` that changes them; GitHub Pages serves that repository's `main` branch at https://dox46.github.io/tansu/.
 - Both workflows need the secret `RELEASES_TOKEN`: a fine-grained token with Contents read and write on `Dox46/tansu` only.
+
+## Credits
+
+Tansu Island is based on **Atoll** by mykolaichechelnytskyi (https://github.com/Fuwni/dynamic-island-windows), under the MIT licence:
+
+> Copyright (c) 2026 mykolaichechelnytskyi
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The full text is in [`island/LICENSE`](island/LICENSE) and in the third-party notices shipped with the app.

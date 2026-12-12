@@ -15,7 +15,8 @@
     "notices": "node scripts/notices.mjs",
     "start": "pnpm engine && pnpm build:ui && electron .",
     "dist": "pnpm engine && pnpm build:ui && electron-builder",
-    "dist:win": "pnpm engine && pnpm build:ui && electron-builder --win",
+    "dist:win": "pnpm engine && pnpm island && pnpm build:ui && electron-builder --win",
+    "island": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-island.ps1",
     "dist:mac": "pnpm engine && pnpm build:ui && electron-builder --mac",
     "dist:linux": "pnpm engine && pnpm build:ui && electron-builder --linux",
     "test:platform": "node --test test/platform.test.cjs"
@@ -52,6 +53,7 @@
       "electron/**",
       "dist/**",
       "build/icon.png",
+      "build/tray*.png",
       "package.json"
     ],
     "asar": true,
@@ -68,6 +70,10 @@
         {
           "from": "target/release/tansu.exe",
           "to": "tansu.exe"
+        },
+        {
+          "from": "island/publish",
+          "to": "island"
         }
       ]
     },
@@ -132,7 +138,8 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true
+      "createDesktopShortcut": true,
+      "include": "build/installer.nsh"
     },
     "publish": [
       {

@@ -1,5 +1,9 @@
 # Notch mode for Tansu: research (2026-12-11)
 
+> **Status:** kept as research only. Tansu's own notch was removed; on Windows, Tansu now ships
+> [Atoll](https://github.com/Fuwni/dynamic-island-windows) (MIT) as **Tansu Island** (`island/`,
+> `electron/island.cjs`, Settings > Island).
+
 Goal: an optional notch at the top centre of the screen, turned on in Settings.
 At rest it is a small pill. On hover it opens into a panel with Tansu tools.
 This note lists capabilities only. We build our own design, not a copy of anyone's.

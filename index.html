@@ -93,7 +93,7 @@
           <nav id="setNav" class="set-nav" aria-label="settings">
             <button type="button" data-sec="general" data-icon="SlidersHorizontal"><span data-t="secGeneral"></span></button>
             <button type="button" data-sec="appearance" data-icon="Palette"><span data-t="secAppearance"></span></button>
-            <button type="button" data-sec="notch" data-icon="PanelTop"><span data-t="secNotch"></span></button>
+            <button type="button" data-sec="island" data-icon="PanelTop" hidden><span data-t="secIsland"></span></button>
             <button type="button" data-sec="search" data-icon="Search"><span data-t="searchSection"></span></button>
             <button type="button" data-sec="quickbar" data-icon="Command"><span data-t="secQuickBar"></span></button>
             <button type="button" data-sec="shortcuts" data-icon="Keyboard"><span data-t="secShortcuts"></span></button>
@@ -211,39 +211,22 @@
               </div>
             </section>
 
-            <section class="set-sec" data-sec="notch" hidden>
-              <h2 data-t="secNotch"></h2>
-              <p id="notchWayland" class="wnote" hidden><span data-icon="Info"></span><span data-t="notchWayland"></span></p>
+            <section class="set-sec" data-sec="island" hidden>
+              <h2 data-t="secIsland"></h2>
+              <p id="islandMissing" class="wnote" hidden><span data-icon="Info"></span><span data-t="islandMissing"></span></p>
               <div class="card">
                 <div class="srow">
                   <span data-icon="PanelTop"></span>
-                  <div class="stext"><span data-t="notchEnable"></span><small data-t="notchEnableHint"></small></div>
-                  <button type="button" id="notchSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
+                  <div class="stext"><span data-t="islandEnable"></span><small data-t="islandEnableHint"></small></div>
+                  <button type="button" id="islandSwitch" class="switch" role="switch" aria-checked="false"><i></i></button>
                 </div>
                 <div class="srow">
-                  <span data-icon="Monitor"></span>
-                  <div class="stext"><span data-t="notchScreen"></span><small data-t="notchScreenHint"></small></div>
-                  <div id="notchScreenSeg" class="seg" role="radiogroup">
-                    <button type="button" data-v="primary"><span data-t="notchPrimary"></span></button>
-                    <button type="button" data-v="cursor"><span data-t="notchCursor"></span></button>
-                  </div>
-                </div>
-                <div class="srow">
-                  <span data-icon="Hand"></span>
-                  <div class="stext"><span data-t="notchOpen"></span><small data-t="notchOpenHint"></small></div>
-                  <div id="notchOpenSeg" class="seg" role="radiogroup">
-                    <button type="button" data-v="hover"><span data-t="notchHover"></span></button>
-                    <button type="button" data-v="click"><span data-t="notchClick"></span></button>
-                  </div>
-                </div>
-                <div class="srow">
-                  <span data-icon="Gamepad2"></span>
-                  <div class="stext"><span data-t="notchHideFs"></span><small data-t="notchHideFsHint"></small></div>
-                  <button type="button" id="notchFsSwitch" class="switch" role="switch" aria-checked="true"><i></i></button>
+                  <span data-icon="Settings2"></span>
+                  <div class="stext"><span data-t="islandSettings"></span><small data-t="islandSettingsHint"></small></div>
+                  <button type="button" id="islandSettingsBtn" data-t="islandOpen"></button>
                 </div>
               </div>
-              <h3 data-t="notchModules"></h3>
-              <div class="card"><ul id="notchModules" class="setlist"></ul></div>
+              <p class="wnote"><span data-icon="Info"></span><span data-t="islandCredit"></span></p>
             </section>
 
             <section class="set-sec" data-sec="search" hidden>
@@ -267,6 +250,14 @@
                   <div class="stext"><span data-t="rescan"></span><small id="indexInfo"></small><small id="watchInfo"></small></div>
                   <button type="button" id="rescanBtn" data-t="rescanNow"></button>
                 </div>
+              </div>
+              <h3 data-t="builtinTitle"></h3>
+              <div class="card">
+                <div class="srow">
+                  <span data-icon="ShieldCheck"></span>
+                  <div class="stext"><small data-t="builtinHint"></small></div>
+                </div>
+                <ul id="builtinList"></ul>
               </div>
               <h3 data-t="findingSection"></h3>
               <div class="card">

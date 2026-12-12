@@ -16,7 +16,7 @@ guitar	guitar chords
 weather forecast	forecast.ts	
 resize photos	resize_photos	
 product roadmap	product roadmap	planning notes
-quantum physics		
+quantum physics	phy1007_syllabus;phy1007_notes;phy1007_assignment2;phy1007_unit3;phy1007_exam	phy1007_lab_manual;quantum_sim
 dinosaur		
 football match		
 car insurance		
@@ -44,3 +44,11 @@ tax	tax return 2019	invoice;salary;budget
 ~Invoice AF-2026-0412.pdf		water bill;scan 2026;budget
 ~Guitar chords.txt		
 ~Rental contract renewal.docx	rental contract - harbour	bail appartement
+# Course documents against code and data that merely contain the words (PHY1007_*, Zotero translators)
+wave function	phy1007_notes;phy1007_assignment2	phy1007_syllabus
+photoelectric effect	phy1007_syllabus;phy1007_assignment2	phy1007_lab_manual
+quantum physics lab	phy1007_lab_manual	phy1007_syllabus;phy1007_notes;phy1007_assignment2
+translatorID	arxiv.org;aps physics;iop;nature publishing group;optica	
+evolve_state	quantum_sim	
+ext:js quantum physics	arxiv.org;aps physics;iop;nature publishing group;optica	
+QuantumRegister	quantum_sim	
